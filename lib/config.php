@@ -34,7 +34,7 @@ return [
         ['label' => 'Service de Chauffeur Privé', 'url' => 'https://alpestransport.fr/service-de-chauffeur-prive/'],
         ['label' => 'Événements & Occasions Spéciales', 'url' => 'https://alpestransport.fr/evenements-occasions-speciales/'],
         ['label' => 'Service Touristique', 'url' => '/service-touristique/'],
-        ['label' => 'Voyages d’Affaires', 'url' => 'https://alpestransport.fr/voyages-daffaires/'],
+        ['label' => 'Voyages d’Affaires', 'url' => '/voyages-daffaires/'],
         ['label' => 'Voyages pour Mariages et Événements', 'url' => 'https://alpestransport.fr/voyages-pour-mariages-et-evenements/'],
     ],
 

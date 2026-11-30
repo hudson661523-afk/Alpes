@@ -4412,3 +4412,105 @@ p, h1, h2, h3 { margin-top: 0; }
 @media (max-width:900px){.page-service-chauffeur-prive .scp-intro-grid,.page-service-chauffeur-prive .scp-practical-grid,.page-service-chauffeur-prive .scp-steps-grid,.page-service-chauffeur-prive .scp-faq-grid{grid-template-columns:1fr}.page-service-chauffeur-prive .scp-intro h2,.page-service-chauffeur-prive .scp-faq-head h2{max-width:16ch}.page-service-chauffeur-prive .scp-related-inner{flex-direction:column;align-items:flex-start}.page-service-chauffeur-prive .scp-related-links{justify-content:flex-start}}
 @media (max-width:700px){.page-service-chauffeur-prive .scp-hero{min-height:560px;padding:128px 0 56px}.page-service-chauffeur-prive .scp-hero-lead,.page-service-chauffeur-prive .scp-intro-copy p,.page-service-chauffeur-prive .scp-section-head p,.page-service-chauffeur-prive .scp-practical-copy p,.page-service-chauffeur-prive .scp-steps-copy p,.page-service-chauffeur-prive .scp-info-card p,.page-service-chauffeur-prive .scp-why-card p,.page-service-chauffeur-prive .scp-faq-item p,.page-service-chauffeur-prive .scp-card-body p,.page-service-chauffeur-prive .scp-final-cta-content p{font-size:15px;line-height:1.85}.page-service-chauffeur-prive .scp-usages-grid,.page-service-chauffeur-prive .scp-info-grid,.page-service-chauffeur-prive .scp-why-grid{grid-template-columns:1fr}.page-service-chauffeur-prive .scp-intro h2,.page-service-chauffeur-prive .scp-faq-head h2{max-width:100%}.page-service-chauffeur-prive .scp-practical-media,.page-service-chauffeur-prive .scp-practical-media img{min-height:280px}.page-service-chauffeur-prive .scp-final-cta-content p{max-width:100%}}
 @media (prefers-reduced-motion:reduce){.page-service-chauffeur-prive .scp-card-media img{transition:none}}
+
+
+/* =====================================================
+   SERVICE TOURISTIQUE - page scoped
+===================================================== */
+.page-service-touristique{--st-dark:#15191c;--st-dark-soft:#1d2327;--st-gold:#b99a64;--st-gold-light:#d8c39a;--st-gold-deep:#806536;--st-cream:#f7f5f0;--st-text:#2b3236;--st-muted:#5c6871}
+.page-service-touristique .st-hero{position:relative;min-height:clamp(560px,72vh,760px);display:flex;align-items:flex-end;padding:clamp(140px,18vh,190px) 0 clamp(56px,8vw,88px);background:var(--st-dark);overflow:hidden}
+.page-service-touristique .st-hero-media,.page-service-touristique .st-hero-overlay,.page-service-touristique .nos-final-cta-bg,.page-service-touristique .final-cta-overlay{position:absolute;inset:0}
+.page-service-touristique .st-hero-media img,.page-service-touristique .nos-final-cta-bg img{display:block;width:100%;height:100%;object-fit:cover}
+.page-service-touristique .st-hero-overlay{background:linear-gradient(90deg,rgba(21,25,28,.88) 0%,rgba(21,25,28,.62) 45%,rgba(21,25,28,.38) 100%),linear-gradient(180deg,rgba(21,25,28,.18),rgba(21,25,28,.58))}
+.page-service-touristique .st-hero-content{position:relative;z-index:2;max-width:920px}
+.page-service-touristique .st-hero-title{margin:0 0 22px;font-family:var(--font-serif);font-size:clamp(42px,5.8vw,72px);font-weight:500;line-height:1.05;letter-spacing:-.03em;color:var(--warm-white);text-wrap:balance}
+.page-service-touristique .st-hero-title em,.page-service-touristique .st-steps-copy h2 em,.page-service-touristique .st-final-cta h2 em{font-style:italic;font-weight:400;color:var(--gold-light)}
+.page-service-touristique .st-hero-lead{max-width:680px;margin:0 0 32px;color:rgba(247,245,240,.88);font-size:16px;line-height:1.9}
+.page-service-touristique .st-hero-actions{gap:16px}
+.page-service-touristique .st-intro,.page-service-touristique .st-prep,.page-service-touristique .st-why,.page-service-touristique .st-related{padding:clamp(72px,8vw,112px) 0;background:var(--st-cream)}
+.page-service-touristique .st-intro-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.page-service-touristique .section-kicker{color:var(--st-gold-deep);margin-bottom:18px}
+.page-service-touristique .st-intro h2,.page-service-touristique .st-section-head h2,.page-service-touristique .st-areas-copy h2,.page-service-touristique .st-steps-copy h2,.page-service-touristique .st-faq-head h2,.page-service-touristique .st-related h2,.page-service-touristique .st-final-cta h2{margin:0;font-family:var(--font-serif);font-size:clamp(34px,3.8vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance;color:var(--charcoal)}
+.page-service-touristique .st-intro h2 em,.page-service-touristique .st-section-head h2 em,.page-service-touristique .st-areas-copy h2 em,.page-service-touristique .st-faq-head h2 em,.page-service-touristique .st-related h2 em{font-style:italic;font-weight:400;color:var(--st-gold-deep)}
+.page-service-touristique .st-intro h2{max-width:16ch}
+.page-service-touristique .st-rule{display:block;width:56px;height:1px;margin-top:28px;background:linear-gradient(90deg,var(--st-gold),rgba(185,154,100,.2))}
+.page-service-touristique .st-intro-copy p,.page-service-touristique .st-section-head p,.page-service-touristique .st-areas-copy p,.page-service-touristique .st-steps-copy p,.page-service-touristique .st-info-card p,.page-service-touristique .st-why-card p,.page-service-touristique .st-faq-item p,.page-service-touristique .st-card-body p{color:var(--slate-text);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-service-touristique .st-intro-copy p{margin:0 0 18px;max-width:64ch}
+.page-service-touristique .st-intro-copy p a,.page-service-touristique .st-areas-copy p a{color:var(--st-gold-deep);text-decoration:underline;text-decoration-color:rgba(185,154,100,.45);text-underline-offset:3px}
+.page-service-touristique .st-intro-copy p a:hover,.page-service-touristique .st-areas-copy p a:hover{color:var(--charcoal);text-decoration-color:var(--st-gold)}
+.page-service-touristique .st-points{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0;padding:22px 0 0;list-style:none;border-top:1px solid rgba(185,154,100,.22)}
+.page-service-touristique .st-points li{display:inline-flex;align-items:center;gap:10px;color:var(--charcoal);font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.02em}
+.page-service-touristique .st-point-icon,.page-service-touristique .st-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(185,154,100,.12);color:var(--st-gold-deep);flex:0 0 42px}
+.page-service-touristique .st-point-icon{width:28px;height:28px;flex-basis:28px}
+.page-service-touristique .st-point-icon svg,.page-service-touristique .st-icon svg{width:20px;height:20px}
+.page-service-touristique .st-point-icon svg{width:15px;height:15px}
+.page-service-touristique .st-intro-media{border-radius:16px;overflow:hidden;min-height:420px;line-height:0}
+.page-service-touristique .st-intro-media img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:inherit}
+.page-service-touristique .st-journeys,.page-service-touristique .st-areas,.page-service-touristique .st-faq{padding:clamp(72px,8vw,112px) 0;background:#fff}
+.page-service-touristique .st-steps{padding:clamp(72px,8vw,112px) 0;background:var(--st-dark-soft);color:var(--warm-white)}
+.page-service-touristique .st-section-head{max-width:760px;margin-bottom:clamp(36px,4.5vw,52px)}
+.page-service-touristique .st-section-head p{margin:16px 0 0;max-width:64ch}
+.page-service-touristique .st-center{margin-left:auto;margin-right:auto;text-align:center}
+.page-service-touristique .st-center .section-kicker{justify-content:center}
+.page-service-touristique .st-center .section-kicker::after{content:'';width:28px;height:1px;background:rgba(185,154,100,.55)}
+.page-service-touristique .st-center p{margin-left:auto;margin-right:auto}
+.page-service-touristique .st-journeys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.page-service-touristique .st-card,.page-service-touristique .st-info-card,.page-service-touristique .st-why-card{background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px;overflow:hidden}
+.page-service-touristique .st-card-media{position:relative;aspect-ratio:4/3;overflow:hidden;line-height:0;border-radius:16px 16px 0 0}
+.page-service-touristique .st-card-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+@media (hover:hover){.page-service-touristique .st-card:hover .st-card-media img{transform:scale(1.04)}}
+.page-service-touristique .st-card-body{padding:24px}
+.page-service-touristique .st-card-label{margin:0 0 10px;color:var(--st-gold-deep);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.page-service-touristique .st-card-body h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+.page-service-touristique .st-card-body p{margin:0;font-size:15px;line-height:1.8}
+.page-service-touristique .st-areas-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.page-service-touristique .st-areas-copy p{margin:0 0 18px;max-width:62ch}
+.page-service-touristique .st-areas-copy .service-link{color:var(--st-gold-deep)}
+.page-service-touristique .st-areas-panel{padding:clamp(24px,3vw,36px);background:linear-gradient(180deg,#fffdf9 0%,#f3ede2 100%);border:1px solid rgba(185,154,100,.24);border-radius:16px;box-shadow:0 18px 40px rgba(21,25,28,.05)}
+.page-service-touristique .st-areas-list{list-style:none;margin:0;padding:0;display:grid}
+.page-service-touristique .st-areas-list li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid rgba(21,25,28,.1)}
+.page-service-touristique .st-areas-list li:last-child{padding-bottom:0;border-bottom:0}
+.page-service-touristique .st-areas-list .st-icon{width:52px;height:52px;flex-basis:52px;border:1px solid rgba(185,154,100,.24)}
+.page-service-touristique .st-areas-list .st-icon svg{width:24px;height:24px}
+.page-service-touristique .st-areas-list h3{margin:0 0 8px;color:var(--charcoal);font-family:var(--font-sans);font-size:13px;font-weight:800;letter-spacing:.08em;line-height:1.45;text-transform:uppercase}
+.page-service-touristique .st-areas-list p{margin:0;color:var(--slate-text);font-size:14px;line-height:1.85}
+.page-service-touristique .st-info-grid,.page-service-touristique .st-why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.page-service-touristique .st-info-card,.page-service-touristique .st-why-card{padding:28px}
+.page-service-touristique .st-info-card h3,.page-service-touristique .st-why-card h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:700;line-height:1.45}
+.page-service-touristique .st-info-card p,.page-service-touristique .st-why-card p{margin:0;font-size:15px;line-height:1.85}
+.page-service-touristique .st-steps-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.page-service-touristique .st-steps .section-kicker{color:var(--st-gold-light)}
+.page-service-touristique .st-steps .section-kicker::before{background:rgba(216,195,154,.55)}
+.page-service-touristique .st-steps-copy h2{color:var(--warm-white)}
+.page-service-touristique .st-steps-copy p,.page-service-touristique .st-step-list p{color:rgba(247,245,240,.78);font-size:16px;line-height:1.9}
+.page-service-touristique .st-steps-copy p{margin:18px 0 28px;max-width:58ch}
+.page-service-touristique .st-steps-actions{display:flex;flex-wrap:wrap;gap:16px}
+.page-service-touristique .st-step-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.page-service-touristique .st-step-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:24px 0;border-bottom:1px solid rgba(247,245,240,.12)}
+.page-service-touristique .st-step-list li:last-child{padding-bottom:0;border-bottom:0}
+.page-service-touristique .st-step-num{font-family:var(--font-serif);font-size:32px;line-height:1;color:var(--st-gold-light)}
+.page-service-touristique .st-step-list h3{margin:0 0 8px;color:var(--warm-white);font-family:var(--font-sans);font-size:14px;font-weight:800;letter-spacing:.06em;line-height:1.45;text-transform:uppercase}
+.page-service-touristique .st-step-list p{margin:0;font-size:15px;line-height:1.85}
+.page-service-touristique .st-faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.page-service-touristique .st-faq-head h2{max-width:12ch}
+.page-service-touristique .st-faq-list{border-top:1px solid rgba(21,25,28,.12)}
+.page-service-touristique .st-faq-item{border-bottom:1px solid rgba(21,25,28,.12)}
+.page-service-touristique .st-faq-item summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:600;line-height:1.5}
+.page-service-touristique .st-faq-item summary::-webkit-details-marker{display:none}
+.page-service-touristique .st-faq-item summary::after{content:'+';position:absolute;right:0;top:20px;color:var(--st-gold-deep);font-size:24px;line-height:1}
+.page-service-touristique .st-faq-item[open] summary::after{content:'–'}
+.page-service-touristique .st-faq-item p{margin:0 0 22px;max-width:68ch}
+.page-service-touristique .st-related-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px}
+.page-service-touristique .st-related-links{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:flex-end}
+.page-service-touristique .st-related-links .service-link{font-family:var(--font-sans);font-size:14px;font-weight:600;color:var(--st-gold-deep);border-bottom-color:rgba(128,101,54,.45)}
+.page-service-touristique .st-related-links .service-link:hover,.page-service-touristique .st-related-links .service-link:focus-visible{color:var(--charcoal);border-bottom-color:var(--st-gold-deep)}
+.page-service-touristique .st-related-links .service-link span{color:currentColor}
+.page-service-touristique .st-final-cta .final-cta-overlay{background:linear-gradient(90deg,rgba(21,25,28,.82),rgba(21,25,28,.52))}
+.page-service-touristique .st-final-cta .section-kicker{color:var(--st-gold-light)}
+.page-service-touristique .st-final-cta .section-kicker::before{background:rgba(216,195,154,.55)}
+.page-service-touristique .st-final-cta-content h2{max-width:none;color:var(--warm-white)}
+.page-service-touristique .st-final-cta-content p{max-width:680px;width:100%;margin-inline:0;color:rgba(247,245,240,.86);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+@media (max-width:1100px){.page-service-touristique .st-journeys-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-service-touristique .st-info-grid,.page-service-touristique .st-why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.page-service-touristique .st-intro-grid,.page-service-touristique .st-areas-grid,.page-service-touristique .st-steps-grid,.page-service-touristique .st-faq-grid{grid-template-columns:1fr}.page-service-touristique .st-intro h2,.page-service-touristique .st-faq-head h2{max-width:16ch}.page-service-touristique .st-related-inner{flex-direction:column;align-items:flex-start}.page-service-touristique .st-related-links{justify-content:flex-start}}
+@media (max-width:700px){.page-service-touristique .st-hero{min-height:560px;padding:128px 0 56px}.page-service-touristique .st-hero-lead,.page-service-touristique .st-intro-copy p,.page-service-touristique .st-section-head p,.page-service-touristique .st-areas-copy p,.page-service-touristique .st-steps-copy p,.page-service-touristique .st-info-card p,.page-service-touristique .st-why-card p,.page-service-touristique .st-faq-item p,.page-service-touristique .st-card-body p,.page-service-touristique .st-final-cta-content p{font-size:15px;line-height:1.85}.page-service-touristique .st-journeys-grid,.page-service-touristique .st-info-grid,.page-service-touristique .st-why-grid{grid-template-columns:1fr}.page-service-touristique .st-intro h2,.page-service-touristique .st-faq-head h2{max-width:100%}.page-service-touristique .st-intro-media,.page-service-touristique .st-intro-media img{min-height:280px}.page-service-touristique .st-final-cta-content p{max-width:100%}.page-service-touristique .st-steps-actions .btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.page-service-touristique .st-card-media img{transition:none;transform:none}}

@@ -4514,3 +4514,94 @@ p, h1, h2, h3 { margin-top: 0; }
 @media (max-width:900px){.page-service-touristique .st-intro-grid,.page-service-touristique .st-areas-grid,.page-service-touristique .st-steps-grid,.page-service-touristique .st-faq-grid{grid-template-columns:1fr}.page-service-touristique .st-intro h2,.page-service-touristique .st-faq-head h2{max-width:16ch}.page-service-touristique .st-related-inner{flex-direction:column;align-items:flex-start}.page-service-touristique .st-related-links{justify-content:flex-start}}
 @media (max-width:700px){.page-service-touristique .st-hero{min-height:560px;padding:128px 0 56px}.page-service-touristique .st-hero-lead,.page-service-touristique .st-intro-copy p,.page-service-touristique .st-section-head p,.page-service-touristique .st-areas-copy p,.page-service-touristique .st-steps-copy p,.page-service-touristique .st-info-card p,.page-service-touristique .st-why-card p,.page-service-touristique .st-faq-item p,.page-service-touristique .st-card-body p,.page-service-touristique .st-final-cta-content p{font-size:15px;line-height:1.85}.page-service-touristique .st-journeys-grid,.page-service-touristique .st-info-grid,.page-service-touristique .st-why-grid{grid-template-columns:1fr}.page-service-touristique .st-intro h2,.page-service-touristique .st-faq-head h2{max-width:100%}.page-service-touristique .st-intro-media,.page-service-touristique .st-intro-media img{min-height:280px}.page-service-touristique .st-final-cta-content p{max-width:100%}.page-service-touristique .st-steps-actions .btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.page-service-touristique .st-card-media img{transition:none;transform:none}}
+
+
+/* =====================================================
+   VOYAGES D’AFFAIRES - page scoped
+===================================================== */
+.page-voyages-daffaires{--vda-dark:#15191c;--vda-dark-soft:#1d2327;--vda-gold:#b99a64;--vda-gold-light:#d8c39a;--vda-gold-deep:#806536;--vda-cream:#f7f5f0;--vda-text:#2b3236;--vda-muted:#5c6871}
+.page-voyages-daffaires .vda-hero{position:relative;min-height:clamp(560px,72vh,760px);display:flex;align-items:flex-end;padding:clamp(140px,18vh,190px) 0 clamp(56px,8vw,88px);background:var(--vda-dark);overflow:hidden}
+.page-voyages-daffaires .vda-hero-media,.page-voyages-daffaires .vda-hero-overlay,.page-voyages-daffaires .nos-final-cta-bg,.page-voyages-daffaires .final-cta-overlay{position:absolute;inset:0}
+.page-voyages-daffaires .vda-hero-media img,.page-voyages-daffaires .nos-final-cta-bg img{display:block;width:100%;height:100%;object-fit:cover}
+.page-voyages-daffaires .vda-hero-overlay{background:linear-gradient(90deg,rgba(21,25,28,.88) 0%,rgba(21,25,28,.62) 45%,rgba(21,25,28,.38) 100%),linear-gradient(180deg,rgba(21,25,28,.18),rgba(21,25,28,.58))}
+.page-voyages-daffaires .vda-hero-content{position:relative;z-index:2;max-width:920px}
+.page-voyages-daffaires .vda-hero-title{margin:0 0 22px;font-family:var(--font-serif);font-size:clamp(42px,5.8vw,72px);font-weight:500;line-height:1.05;letter-spacing:-.03em;color:var(--warm-white);text-wrap:balance}
+.page-voyages-daffaires .vda-hero-lead{max-width:680px;margin:0 0 32px;color:rgba(247,245,240,.88);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-voyages-daffaires .vda-hero-actions{gap:16px}
+.page-voyages-daffaires .vda-intro,.page-voyages-daffaires .vda-prep,.page-voyages-daffaires .vda-why,.page-voyages-daffaires .vda-related{padding:clamp(72px,8vw,112px) 0;background:var(--vda-cream)}
+.page-voyages-daffaires .vda-intro-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.page-voyages-daffaires .section-kicker{color:var(--vda-gold-deep);margin-bottom:18px}
+.page-voyages-daffaires .vda-intro h2,.page-voyages-daffaires .vda-section-head h2,.page-voyages-daffaires .vda-steps-copy h2,.page-voyages-daffaires .vda-faq-head h2,.page-voyages-daffaires .vda-related h2,.page-voyages-daffaires .vda-final-cta h2{margin:0;font-family:var(--font-serif);font-size:clamp(34px,3.8vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance;color:var(--charcoal)}
+.page-voyages-daffaires .vda-intro h2 em,.page-voyages-daffaires .vda-section-head h2 em,.page-voyages-daffaires .vda-faq-head h2 em,.page-voyages-daffaires .vda-related h2 em{font-style:italic;font-weight:400;color:var(--vda-gold-deep)}
+.page-voyages-daffaires .vda-steps-copy h2 em,.page-voyages-daffaires .vda-final-cta h2 em{font-style:italic;font-weight:400;color:var(--vda-gold-light)}
+.page-voyages-daffaires .vda-intro h2{max-width:18ch}
+.page-voyages-daffaires .vda-rule{display:block;width:56px;height:1px;margin-top:28px;background:linear-gradient(90deg,var(--vda-gold),rgba(185,154,100,.2))}
+.page-voyages-daffaires .vda-intro-copy p,.page-voyages-daffaires .vda-section-head p,.page-voyages-daffaires .vda-card-body p:not(.vda-card-label),.page-voyages-daffaires .vda-info-card p,.page-voyages-daffaires .vda-why-card p,.page-voyages-daffaires .vda-faq-item p{color:var(--slate-text);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-voyages-daffaires .vda-intro-copy p{margin:0 0 18px;max-width:64ch}
+.page-voyages-daffaires .vda-intro-copy p a,.page-voyages-daffaires .vda-section-head p a,.page-voyages-daffaires .vda-card-body p a{color:var(--vda-gold-deep);text-decoration:underline;text-decoration-color:rgba(185,154,100,.45);text-underline-offset:3px}
+.page-voyages-daffaires .vda-intro-copy p a:hover,.page-voyages-daffaires .vda-section-head p a:hover,.page-voyages-daffaires .vda-card-body p a:hover{color:var(--charcoal);text-decoration-color:var(--vda-gold)}
+.page-voyages-daffaires .vda-points{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0;padding:22px 0 0;list-style:none;border-top:1px solid rgba(185,154,100,.22)}
+.page-voyages-daffaires .vda-points li{display:inline-flex;align-items:center;gap:10px;color:var(--charcoal);font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.02em}
+.page-voyages-daffaires .vda-point-icon,.page-voyages-daffaires .vda-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(185,154,100,.12);color:var(--vda-gold-deep);flex:0 0 42px}
+.page-voyages-daffaires .vda-point-icon{width:28px;height:28px;flex-basis:28px}
+.page-voyages-daffaires .vda-point-icon svg,.page-voyages-daffaires .vda-icon svg{width:20px;height:20px}
+.page-voyages-daffaires .vda-point-icon svg{width:15px;height:15px}
+.page-voyages-daffaires .vda-intro-media{border-radius:16px;overflow:hidden;min-height:420px;line-height:0}
+.page-voyages-daffaires .vda-intro-media img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:inherit}
+.page-voyages-daffaires .vda-journeys,.page-voyages-daffaires .vda-faq{padding:clamp(72px,8vw,112px) 0;background:#fff}
+.page-voyages-daffaires .vda-steps{padding:clamp(72px,8vw,112px) 0;background:var(--vda-dark-soft);color:var(--warm-white)}
+.page-voyages-daffaires .vda-section-head{max-width:760px;margin-bottom:clamp(36px,4.5vw,52px)}
+.page-voyages-daffaires .vda-section-head p{margin:16px 0 0;max-width:64ch}
+.page-voyages-daffaires .vda-center{margin-left:auto;margin-right:auto;text-align:center}
+.page-voyages-daffaires .vda-center .section-kicker{justify-content:center}
+.page-voyages-daffaires .vda-center .section-kicker::after{content:'';width:28px;height:1px;background:rgba(185,154,100,.55)}
+.page-voyages-daffaires .vda-center p{margin-left:auto;margin-right:auto}
+.page-voyages-daffaires .vda-journeys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.page-voyages-daffaires .vda-card,.page-voyages-daffaires .vda-info-card,.page-voyages-daffaires .vda-why-card{background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px;overflow:hidden}
+.page-voyages-daffaires .vda-card-media{position:relative;aspect-ratio:4/3;overflow:hidden;line-height:0;border-radius:16px}
+.page-voyages-daffaires .vda-card-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+@media (hover:hover){.page-voyages-daffaires .vda-card:hover .vda-card-media img{transform:scale(1.04)}}
+.page-voyages-daffaires .vda-card-body{padding:24px}
+.page-voyages-daffaires .vda-card-label{margin:0 0 10px;color:var(--vda-gold-deep);font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.page-voyages-daffaires .vda-card-body h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+.page-voyages-daffaires .vda-card-body p:not(.vda-card-label){margin:0}
+.page-voyages-daffaires .vda-info-grid,.page-voyages-daffaires .vda-why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.page-voyages-daffaires .vda-info-card,.page-voyages-daffaires .vda-why-card{padding:28px}
+.page-voyages-daffaires .vda-info-card h3,.page-voyages-daffaires .vda-why-card h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:700;line-height:1.45}
+.page-voyages-daffaires .vda-info-card p,.page-voyages-daffaires .vda-why-card p{margin:0}
+.page-voyages-daffaires .vda-steps-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.page-voyages-daffaires .vda-steps .section-kicker{color:var(--vda-gold-light)}
+.page-voyages-daffaires .vda-steps .section-kicker::before{background:rgba(216,195,154,.55)}
+.page-voyages-daffaires .vda-steps-copy h2{color:var(--warm-white)}
+.page-voyages-daffaires .vda-steps-copy p,.page-voyages-daffaires .vda-step-list p{color:rgba(247,245,240,.78);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-voyages-daffaires .vda-steps-copy p{margin:18px 0 28px;max-width:58ch}
+.page-voyages-daffaires .vda-steps-actions{display:flex;flex-wrap:wrap;gap:16px}
+.page-voyages-daffaires .vda-step-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.page-voyages-daffaires .vda-step-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:24px 0;border-bottom:1px solid rgba(247,245,240,.12)}
+.page-voyages-daffaires .vda-step-list li:last-child{padding-bottom:0;border-bottom:0}
+.page-voyages-daffaires .vda-step-num{font-family:var(--font-serif);font-size:32px;line-height:1;color:var(--vda-gold-light)}
+.page-voyages-daffaires .vda-step-list h3{margin:0 0 8px;color:var(--warm-white);font-family:var(--font-sans);font-size:14px;font-weight:800;letter-spacing:.06em;line-height:1.45;text-transform:uppercase}
+.page-voyages-daffaires .vda-step-list p{margin:0}
+.page-voyages-daffaires .vda-faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.page-voyages-daffaires .vda-faq-head h2{max-width:14ch}
+.page-voyages-daffaires .vda-faq-list{border-top:1px solid rgba(21,25,28,.12)}
+.page-voyages-daffaires .vda-faq-item{border-bottom:1px solid rgba(21,25,28,.12)}
+.page-voyages-daffaires .vda-faq-item summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:600;line-height:1.5}
+.page-voyages-daffaires .vda-faq-item summary::-webkit-details-marker{display:none}
+.page-voyages-daffaires .vda-faq-item summary::after{content:'+';position:absolute;right:0;top:20px;color:var(--vda-gold-deep);font-size:24px;line-height:1}
+.page-voyages-daffaires .vda-faq-item[open] summary::after{content:'–'}
+.page-voyages-daffaires .vda-faq-item p{margin:0 0 22px;max-width:68ch}
+.page-voyages-daffaires .vda-related-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px}
+.page-voyages-daffaires .vda-related-links{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:flex-end}
+.page-voyages-daffaires .vda-related-links .service-link{font-family:var(--font-sans);font-size:14px;font-weight:600;color:var(--vda-gold-deep);border-bottom-color:rgba(128,101,54,.45)}
+.page-voyages-daffaires .vda-related-links .service-link:hover,.page-voyages-daffaires .vda-related-links .service-link:focus-visible{color:var(--charcoal);border-bottom-color:var(--vda-gold-deep)}
+.page-voyages-daffaires .vda-related-links .service-link span{color:currentColor}
+.page-voyages-daffaires .vda-final-cta .final-cta-overlay{background:linear-gradient(90deg,rgba(21,25,28,.82),rgba(21,25,28,.52))}
+.page-voyages-daffaires .vda-final-cta .section-kicker{color:var(--vda-gold-light)}
+.page-voyages-daffaires .vda-final-cta .section-kicker::before{background:rgba(216,195,154,.55)}
+.page-voyages-daffaires .vda-final-cta-content h2{max-width:none;color:var(--warm-white)}
+.page-voyages-daffaires .vda-final-cta-content p{max-width:680px;width:100%;margin-inline:0;color:rgba(247,245,240,.86);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+@media (max-width:1100px){.page-voyages-daffaires .vda-journeys-grid,.page-voyages-daffaires .vda-info-grid,.page-voyages-daffaires .vda-why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.page-voyages-daffaires .vda-intro-grid,.page-voyages-daffaires .vda-steps-grid,.page-voyages-daffaires .vda-faq-grid{grid-template-columns:1fr}.page-voyages-daffaires .vda-intro h2,.page-voyages-daffaires .vda-faq-head h2{max-width:16ch}.page-voyages-daffaires .vda-related-inner{flex-direction:column;align-items:flex-start}.page-voyages-daffaires .vda-related-links{justify-content:flex-start}}
+@media (max-width:700px){.page-voyages-daffaires .vda-hero{min-height:560px;padding:128px 0 56px}.page-voyages-daffaires .vda-hero-lead,.page-voyages-daffaires .vda-intro-copy p,.page-voyages-daffaires .vda-section-head p,.page-voyages-daffaires .vda-card-body p:not(.vda-card-label),.page-voyages-daffaires .vda-info-card p,.page-voyages-daffaires .vda-why-card p,.page-voyages-daffaires .vda-steps-copy p,.page-voyages-daffaires .vda-step-list p,.page-voyages-daffaires .vda-faq-item p,.page-voyages-daffaires .vda-final-cta-content p{font-size:15px;line-height:1.85}.page-voyages-daffaires .vda-journeys-grid,.page-voyages-daffaires .vda-info-grid,.page-voyages-daffaires .vda-why-grid{grid-template-columns:1fr}.page-voyages-daffaires .vda-intro h2,.page-voyages-daffaires .vda-faq-head h2{max-width:100%}.page-voyages-daffaires .vda-intro-media,.page-voyages-daffaires .vda-intro-media img{min-height:280px}.page-voyages-daffaires .vda-final-cta-content p{max-width:100%}.page-voyages-daffaires .vda-hero-actions .btn,.page-voyages-daffaires .vda-steps-actions .btn,.page-voyages-daffaires .final-cta-actions .btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.page-voyages-daffaires .vda-card-media img{transition:none;transform:none}}

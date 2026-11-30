@@ -54,11 +54,13 @@ $schemaExtra = [
         </section>
 
         <section class="ttu-intro" id="trajet-turin-chamonix" aria-labelledby="ttu-intro-title">
-            <div class="container">
-                <div class="ttu-intro-copy">
+            <div class="container ttu-intro-grid">
+                <div class="ttu-intro-head">
                     <span class="section-kicker">ENTRE LE PIÉMONT ET LA HAUTE-SAVOIE</span>
                     <h2 id="ttu-intro-title">Un trajet alpin organisé <em>selon votre itinéraire</em></h2>
                     <span class="ttu-rule" aria-hidden="true"></span>
+                </div>
+                <div class="ttu-intro-copy">
                     <p>Un transfert Turin Chamonix est organisé sur réservation entre le Piémont et la vallée de Chamonix-Mont-Blanc. Vous indiquez le point de départ, l’adresse d’arrivée, la date, l’heure souhaitée, le nombre de voyageurs et les bagages à prévoir.</p>
                     <p>La prise en charge peut être demandée à Turin centre ou à l’aéroport de Turin-Caselle, deux points distincts à préciser. Le transfert Chamonix Turin suit la même logique : départ dans la vallée, destination définie dans la demande.</p>
                     <ul class="ttu-points" aria-label="Points clés">

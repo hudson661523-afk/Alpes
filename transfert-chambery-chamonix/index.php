@@ -55,10 +55,12 @@ $schemaExtra = [
 
         <section class="tcc-intro" id="trajet-chambery-chamonix" aria-labelledby="tcc-intro-title">
             <div class="container tcc-intro-grid">
-                <div class="tcc-intro-copy">
+                <div class="tcc-intro-head">
                     <span class="section-kicker">ENTRE LA SAVOIE ET LA HAUTE-SAVOIE</span>
                     <h2 id="tcc-intro-title">Un trajet alpin organisé <em>selon votre itinéraire</em></h2>
                     <span class="tcc-rule" aria-hidden="true"></span>
+                </div>
+                <div class="tcc-intro-copy">
                     <p>Un transfert Chambéry Chamonix est organisé sur réservation entre la Savoie et la vallée de Chamonix-Mont-Blanc. Vous indiquez le point de prise en charge, la destination, la date, l’horaire, le nombre de passagers et les bagages à prévoir.</p>
                     <p>Le trajet peut partir de Chambéry centre, de la gare TGV ou de l’aéroport Chambéry-Savoie, puis rejoindre Chamonix centre ou un autre lieu de la vallée. Le transfert Chamonix Chambéry suit la même logique, avec une prise en charge et un dépôt définis dans votre demande.</p>
                     <ul class="tcc-points" aria-label="Points clés">

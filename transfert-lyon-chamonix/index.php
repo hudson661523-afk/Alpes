@@ -71,6 +71,8 @@ $schemaExtra = [
                     <span class="section-kicker">LYON &amp; CHAMONIX-MONT-BLANC</span>
                     <h2 id="tlc-intro-title">Votre trajet privé entre<br><em>Lyon et Chamonix-Mont-Blanc</em></h2>
                     <span class="tlc-rule" aria-hidden="true"></span>
+                </div>
+                <div class="tlc-intro-copy">
                     <p class="tlc-intro-lead">Alpes Transport organise des transferts privés entre Lyon et Chamonix-Mont-Blanc, dans les deux sens. Vous pouvez partir de l’aéroport Lyon-Saint-Exupéry, du centre-ville de Lyon ou de la vallée de Chamonix, en précisant votre adresse de prise en charge, votre destination, la date, l’horaire, le nombre de passagers et les bagages à prévoir. Pour découvrir les autres liaisons aéroportuaires, consultez nos <a href="/transferts-aeroport/">transferts depuis les aéroports alpins</a>.</p>
                     <p class="tlc-intro-lead">Ce trajet régional relie la métropole lyonnaise aux Alpes françaises en traversant la Savoie et en remontant vers la vallée de Chamonix. La durée du parcours peut varier selon la circulation, la météo et les conditions saisonnières. En communiquant vos informations de voyage à l’avance, vous facilitez l’organisation de votre transfert Lyon Chamonix ou Chamonix Lyon.</p>
                     <ul class="tlc-intro-points" aria-label="Points clés">
@@ -78,8 +80,6 @@ $schemaExtra = [
                         <li><span class="tlc-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>Aéroport ou centre-ville</li>
                         <li><span class="tlc-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 2v4M8 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Sur réservation</li>
                     </ul>
-                </div>
-                <div class="tlc-intro-copy">
                     <figure class="tlc-intro-figure">
                         <img src="<?= e(asset('images/alpes-airport-transfer.webp')) ?>" alt="Véhicule premium pour un transfert privé entre Lyon et Chamonix-Mont-Blanc" width="1448" height="1086" loading="lazy" decoding="async">
                     </figure>

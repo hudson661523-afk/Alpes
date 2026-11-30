@@ -35,6 +35,7 @@ $schema = [
 <!doctype html>
 <html lang="fr">
 <head>
+    <!-- This page uses a page-specific head to avoid emitting unsupported LocalBusiness/Offer schema from the shared head. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="<?= e($pageDescription) ?>">
@@ -63,7 +64,7 @@ $schema = [
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="<?= e(asset('images/favicon-32.png')) ?>">
-    <link rel="apple-touch-icon" href="<?= e(asset('images/favicon-180.png')) ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= e(asset('images/favicon-180.png')) ?>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

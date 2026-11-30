@@ -243,6 +243,101 @@ $schemaExtra = [
             </div>
         </section>
 
+        <section class="fleet-section" id="flotte" aria-labelledby="fleet-title">
+            <div class="container">
+                <div class="fleet-heading">
+                    <div>
+                        <span class="section-kicker">NOTRE FLOTTE</span>
+                        <h2 id="fleet-title">Des véhicules adaptés à chacun de vos trajets</h2>
+                    </div>
+                    <p>Pour vos transferts, déplacements professionnels ou séjours dans les Alpes, Alpes Transport met à disposition des véhicules confortables, adaptés au nombre de passagers et à vos bagages.</p>
+                </div>
+
+                <div class="fleet-carousel" data-fleet-carousel>
+                    <div class="fleet-carousel-controls" aria-label="Contrôles de la flotte">
+                        <button type="button" class="fleet-carousel-btn" data-fleet-prev aria-label="Véhicule précédent">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button type="button" class="fleet-carousel-btn" data-fleet-next aria-label="Véhicule suivant">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="fleet-grid" data-fleet-track role="region" aria-roledescription="carrousel" aria-label="Flotte Alpes Transport" tabindex="0">
+                        <article class="fleet-card" data-fleet-slide>
+                            <div class="fleet-card-media">
+                                <img src="<?= e(asset('images/alpes-fleet-mercedes-s-class.png')) ?>" alt="Mercedes Classe S noire pour vos déplacements privés à Chamonix" width="1402" height="1122" loading="lazy" decoding="async">
+                            </div>
+                            <div class="fleet-card-body">
+                                <h3>Mercedes Classe S</h3>
+                                <p>Berline d’exception, la Mercedes Classe S offre un confort raffiné pour les clients VIP et les déplacements professionnels au départ de Chamonix.</p>
+                                <ul class="fleet-specs" aria-label="Capacités Mercedes Classe S">
+                                    <li>
+                                        <span class="fleet-spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="3"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a3 3 0 0 1 0 5.75"/></svg></span>
+                                        <span class="fleet-spec-label">Passagers</span>
+                                        <strong class="fleet-spec-value">3</strong>
+                                    </li>
+                                    <li>
+                                        <span class="fleet-spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
+                                        <span class="fleet-spec-label">Bagages</span>
+                                        <strong class="fleet-spec-value">2</strong>
+                                    </li>
+                                </ul>
+                                <a class="btn btn-gold fleet-card-cta" href="https://alpestransport.fr/reserver-en-ligne/" target="_blank" rel="noopener noreferrer">Demander un devis</a>
+                            </div>
+                        </article>
+
+                        <article class="fleet-card" data-fleet-slide>
+                            <div class="fleet-card-media">
+                                <img src="<?= e(asset('images/alpes-fleet-renault-trafic.png')) ?>" alt="Renault Trafic noir pour les transferts de groupe à Chamonix" width="1402" height="1122" loading="lazy" decoding="async">
+                            </div>
+                            <div class="fleet-card-body">
+                                <h3>Renault Trafic Van</h3>
+                                <p>Spacieux et pratique, le Renault Trafic Van convient aux transferts aéroport, aux voyages en groupe et aux déplacements avec bagages depuis Chamonix.</p>
+                                <ul class="fleet-specs" aria-label="Capacités Renault Trafic Van">
+                                    <li>
+                                        <span class="fleet-spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="3"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a3 3 0 0 1 0 5.75"/></svg></span>
+                                        <span class="fleet-spec-label">Passagers</span>
+                                        <strong class="fleet-spec-value">8</strong>
+                                    </li>
+                                    <li>
+                                        <span class="fleet-spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
+                                        <span class="fleet-spec-label">Bagages</span>
+                                        <strong class="fleet-spec-value">8</strong>
+                                    </li>
+                                </ul>
+                                <a class="btn btn-gold fleet-card-cta" href="https://alpestransport.fr/reserver-en-ligne/" target="_blank" rel="noopener noreferrer">Demander un devis</a>
+                            </div>
+                        </article>
+
+                        <article class="fleet-card" data-fleet-slide>
+                            <div class="fleet-card-media">
+                                <img src="<?= e(asset('images/alpes-fleet-mercedes-v-class.png')) ?>" alt="Mercedes Classe V noire pour les transferts privés dans les Alpes" width="1402" height="1122" loading="lazy" decoding="async">
+                            </div>
+                            <div class="fleet-card-body">
+                                <h3>Mercedes Classe V</h3>
+                                <p>Avec son espace généreux et son confort premium, la Mercedes Classe V est idéale pour les familles, les groupes et les séjours au ski dans les Alpes.</p>
+                                <ul class="fleet-specs" aria-label="Capacités Mercedes Classe V">
+                                    <li>
+                                        <span class="fleet-spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="3"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a3 3 0 0 1 0 5.75"/></svg></span>
+                                        <span class="fleet-spec-label">Passagers</span>
+                                        <strong class="fleet-spec-value">7</strong>
+                                    </li>
+                                    <li>
+                                        <span class="fleet-spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
+                                        <span class="fleet-spec-label">Bagages</span>
+                                        <strong class="fleet-spec-value">6</strong>
+                                    </li>
+                                </ul>
+                                <a class="btn btn-gold fleet-card-cta" href="https://alpestransport.fr/reserver-en-ligne/" target="_blank" rel="noopener noreferrer">Demander un devis</a>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="fleet-carousel-pagination" data-fleet-pagination aria-label="Pagination de la flotte"></div>
+                </div>
+                <p class="fleet-visual-note">Visuels illustratifs des modèles de véhicules.</p>
+            </div>
+        </section>
+
         <section class="tmc-faq" aria-labelledby="tmc-faq-title">
             <div class="container tmc-faq-grid">
                 <div class="tmc-faq-head">

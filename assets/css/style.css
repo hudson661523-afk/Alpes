@@ -4605,3 +4605,100 @@ p, h1, h2, h3 { margin-top: 0; }
 @media (max-width:900px){.page-voyages-daffaires .vda-intro-grid,.page-voyages-daffaires .vda-steps-grid,.page-voyages-daffaires .vda-faq-grid{grid-template-columns:1fr}.page-voyages-daffaires .vda-intro h2,.page-voyages-daffaires .vda-faq-head h2{max-width:16ch}.page-voyages-daffaires .vda-related-inner{flex-direction:column;align-items:flex-start}.page-voyages-daffaires .vda-related-links{justify-content:flex-start}}
 @media (max-width:700px){.page-voyages-daffaires .vda-hero{min-height:560px;padding:128px 0 56px}.page-voyages-daffaires .vda-hero-lead,.page-voyages-daffaires .vda-intro-copy p,.page-voyages-daffaires .vda-section-head p,.page-voyages-daffaires .vda-card-body p:not(.vda-card-label),.page-voyages-daffaires .vda-info-card p,.page-voyages-daffaires .vda-why-card p,.page-voyages-daffaires .vda-steps-copy p,.page-voyages-daffaires .vda-step-list p,.page-voyages-daffaires .vda-faq-item p,.page-voyages-daffaires .vda-final-cta-content p{font-size:15px;line-height:1.85}.page-voyages-daffaires .vda-journeys-grid,.page-voyages-daffaires .vda-info-grid,.page-voyages-daffaires .vda-why-grid{grid-template-columns:1fr}.page-voyages-daffaires .vda-intro h2,.page-voyages-daffaires .vda-faq-head h2{max-width:100%}.page-voyages-daffaires .vda-intro-media,.page-voyages-daffaires .vda-intro-media img{min-height:280px}.page-voyages-daffaires .vda-final-cta-content p{max-width:100%}.page-voyages-daffaires .vda-hero-actions .btn,.page-voyages-daffaires .vda-steps-actions .btn,.page-voyages-daffaires .final-cta-actions .btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.page-voyages-daffaires .vda-card-media img{transition:none;transform:none}}
+
+
+/* =====================================================
+   CHAUFFEUR PRIVÉ CHAMONIX - page scoped
+   ===================================================== */
+.page-chauffeur-prive-chamonix{--cpc-dark:#15191c;--cpc-dark-soft:#1d2327;--cpc-gold:#b99a64;--cpc-gold-light:#d8c39a;--cpc-gold-deep:#806536;--cpc-cream:#f7f5f0;--cpc-text:#2b3236;--cpc-muted:#5c6871}
+.page-chauffeur-prive-chamonix .cpc-hero{position:relative;min-height:clamp(560px,72vh,760px);display:flex;align-items:flex-end;padding:clamp(140px,18vh,190px) 0 clamp(56px,8vw,88px);background:var(--cpc-dark);overflow:hidden}
+.page-chauffeur-prive-chamonix .cpc-hero-media,.page-chauffeur-prive-chamonix .cpc-hero-overlay,.page-chauffeur-prive-chamonix .nos-final-cta-bg,.page-chauffeur-prive-chamonix .final-cta-overlay{position:absolute;inset:0}
+.page-chauffeur-prive-chamonix .cpc-hero-media img,.page-chauffeur-prive-chamonix .nos-final-cta-bg img{display:block;width:100%;height:100%;object-fit:cover}
+.page-chauffeur-prive-chamonix .cpc-hero-overlay{background:linear-gradient(90deg,rgba(21,25,28,.88) 0%,rgba(21,25,28,.62) 45%,rgba(21,25,28,.38) 100%),linear-gradient(180deg,rgba(21,25,28,.18),rgba(21,25,28,.58))}
+.page-chauffeur-prive-chamonix .cpc-hero-content{position:relative;z-index:2;max-width:920px}
+.page-chauffeur-prive-chamonix .cpc-hero-title{margin:0 0 22px;font-family:var(--font-serif);font-size:clamp(42px,5.8vw,72px);font-weight:500;line-height:1.05;letter-spacing:-.03em;color:var(--warm-white);text-wrap:balance}
+.page-chauffeur-prive-chamonix .cpc-hero-lead{max-width:680px;margin:0 0 32px;color:rgba(247,245,240,.88);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-chauffeur-prive-chamonix .cpc-hero-actions{gap:16px}
+.page-chauffeur-prive-chamonix .cpc-intro,.page-chauffeur-prive-chamonix .cpc-prep,.page-chauffeur-prive-chamonix .cpc-related{padding:clamp(72px,8vw,112px) 0;background:var(--cpc-cream)}
+.page-chauffeur-prive-chamonix .cpc-intro-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.page-chauffeur-prive-chamonix .section-kicker{color:var(--cpc-gold-deep);margin-bottom:18px}
+.page-chauffeur-prive-chamonix .cpc-intro h2,.page-chauffeur-prive-chamonix .cpc-section-head h2,.page-chauffeur-prive-chamonix .cpc-connections-copy h2,.page-chauffeur-prive-chamonix .cpc-steps-copy h2,.page-chauffeur-prive-chamonix .cpc-faq-head h2,.page-chauffeur-prive-chamonix .cpc-related h2,.page-chauffeur-prive-chamonix .cpc-final-cta h2{margin:0;font-family:var(--font-serif);font-size:clamp(34px,3.8vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance;color:var(--charcoal)}
+.page-chauffeur-prive-chamonix .cpc-intro h2 em,.page-chauffeur-prive-chamonix .cpc-section-head h2 em,.page-chauffeur-prive-chamonix .cpc-connections-copy h2 em,.page-chauffeur-prive-chamonix .cpc-faq-head h2 em,.page-chauffeur-prive-chamonix .cpc-related h2 em{font-style:italic;font-weight:400;color:var(--cpc-gold-deep)}
+.page-chauffeur-prive-chamonix .cpc-steps-copy h2 em,.page-chauffeur-prive-chamonix .cpc-final-cta h2 em{font-style:italic;font-weight:400;color:var(--cpc-gold-light)}
+.page-chauffeur-prive-chamonix .cpc-intro h2{max-width:16ch}
+.page-chauffeur-prive-chamonix .cpc-rule{display:block;width:56px;height:1px;margin-top:28px;background:linear-gradient(90deg,var(--cpc-gold),rgba(185,154,100,.2))}
+.page-chauffeur-prive-chamonix .cpc-intro-copy p,.page-chauffeur-prive-chamonix .cpc-section-head p,.page-chauffeur-prive-chamonix .cpc-connections-copy p,.page-chauffeur-prive-chamonix .cpc-steps-copy p,.page-chauffeur-prive-chamonix .cpc-card-body p:not(.cpc-card-label),.page-chauffeur-prive-chamonix .cpc-info-card p,.page-chauffeur-prive-chamonix .cpc-connection-body p:not(.cpc-connection-label),.page-chauffeur-prive-chamonix .cpc-faq-item p{color:var(--slate-text);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-chauffeur-prive-chamonix .cpc-intro-copy p{margin:0 0 18px;max-width:64ch}
+.page-chauffeur-prive-chamonix .cpc-intro-copy p a,.page-chauffeur-prive-chamonix .cpc-section-head p a,.page-chauffeur-prive-chamonix .cpc-connections-copy p a,.page-chauffeur-prive-chamonix .cpc-card-body p a,.page-chauffeur-prive-chamonix .cpc-connection-body p a{color:var(--cpc-gold-deep);text-decoration:underline;text-decoration-color:rgba(185,154,100,.45);text-underline-offset:3px}
+.page-chauffeur-prive-chamonix .cpc-intro-copy p a:hover,.page-chauffeur-prive-chamonix .cpc-section-head p a:hover,.page-chauffeur-prive-chamonix .cpc-connections-copy p a:hover,.page-chauffeur-prive-chamonix .cpc-card-body p a:hover,.page-chauffeur-prive-chamonix .cpc-connection-body p a:hover{color:var(--charcoal);text-decoration-color:var(--cpc-gold)}
+.page-chauffeur-prive-chamonix .cpc-points{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0;padding:22px 0 0;list-style:none;border-top:1px solid rgba(185,154,100,.22)}
+.page-chauffeur-prive-chamonix .cpc-points li{display:inline-flex;align-items:center;gap:10px;color:var(--charcoal);font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.02em}
+.page-chauffeur-prive-chamonix .cpc-point-icon,.page-chauffeur-prive-chamonix .cpc-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(185,154,100,.12);color:var(--cpc-gold-deep);flex:0 0 42px}
+.page-chauffeur-prive-chamonix .cpc-point-icon{width:28px;height:28px;flex-basis:28px}
+.page-chauffeur-prive-chamonix .cpc-point-icon svg,.page-chauffeur-prive-chamonix .cpc-icon svg{width:20px;height:20px}
+.page-chauffeur-prive-chamonix .cpc-point-icon svg{width:15px;height:15px}
+.page-chauffeur-prive-chamonix .cpc-intro-media{border-radius:16px;overflow:hidden;min-height:420px;line-height:0}
+.page-chauffeur-prive-chamonix .cpc-intro-media img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:inherit}
+.page-chauffeur-prive-chamonix .cpc-journeys,.page-chauffeur-prive-chamonix .cpc-connections,.page-chauffeur-prive-chamonix .cpc-faq{padding:clamp(72px,8vw,112px) 0;background:#fff}
+.page-chauffeur-prive-chamonix .cpc-steps{padding:clamp(72px,8vw,112px) 0;background:var(--cpc-dark-soft);color:var(--warm-white)}
+.page-chauffeur-prive-chamonix .cpc-section-head{max-width:760px;margin-bottom:clamp(36px,4.5vw,52px)}
+.page-chauffeur-prive-chamonix .cpc-section-head p{margin:16px 0 0;max-width:64ch}
+.page-chauffeur-prive-chamonix .cpc-center{margin-left:auto;margin-right:auto;text-align:center}
+.page-chauffeur-prive-chamonix .cpc-center .section-kicker{justify-content:center}
+.page-chauffeur-prive-chamonix .cpc-center .section-kicker::after{content:'';width:28px;height:1px;background:rgba(185,154,100,.55)}
+.page-chauffeur-prive-chamonix .cpc-center p{margin-left:auto;margin-right:auto}
+.page-chauffeur-prive-chamonix .cpc-journeys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.page-chauffeur-prive-chamonix .cpc-card,.page-chauffeur-prive-chamonix .cpc-info-card,.page-chauffeur-prive-chamonix .cpc-connection-card{background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px;overflow:hidden}
+.page-chauffeur-prive-chamonix .cpc-card-media,.page-chauffeur-prive-chamonix .cpc-connection-media{position:relative;aspect-ratio:4/3;overflow:hidden;line-height:0;border-radius:16px}
+.page-chauffeur-prive-chamonix .cpc-card-media img,.page-chauffeur-prive-chamonix .cpc-connection-media img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;transition:transform .55s ease}
+@media (hover:hover){.page-chauffeur-prive-chamonix .cpc-card:hover .cpc-card-media img,.page-chauffeur-prive-chamonix .cpc-connection-card:hover .cpc-connection-media img{transform:scale(1.04)}}
+.page-chauffeur-prive-chamonix .cpc-card-body{padding:24px}
+.page-chauffeur-prive-chamonix .cpc-card-label,.page-chauffeur-prive-chamonix .cpc-connection-label{margin:0 0 10px;color:var(--cpc-gold-deep);font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.page-chauffeur-prive-chamonix .cpc-card-body h3,.page-chauffeur-prive-chamonix .cpc-connection-body h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+.page-chauffeur-prive-chamonix .cpc-card-body p:not(.cpc-card-label),.page-chauffeur-prive-chamonix .cpc-connection-body p:not(.cpc-connection-label){margin:0}
+.page-chauffeur-prive-chamonix .cpc-info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.page-chauffeur-prive-chamonix .cpc-info-card{padding:28px}
+.page-chauffeur-prive-chamonix .cpc-info-card h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:700;line-height:1.45}
+.page-chauffeur-prive-chamonix .cpc-info-card p{margin:0;font-size:15px;line-height:1.85}
+.page-chauffeur-prive-chamonix .cpc-connections-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.page-chauffeur-prive-chamonix .cpc-connections-copy p{margin:0 0 18px;max-width:62ch}
+.page-chauffeur-prive-chamonix .cpc-connections-copy .service-link{color:var(--cpc-gold-deep)}
+.page-chauffeur-prive-chamonix .cpc-connections-cards{display:grid;gap:24px}
+.page-chauffeur-prive-chamonix .cpc-connection-body{padding:24px}
+.page-chauffeur-prive-chamonix .cpc-connection-body .service-link{margin-top:18px;color:var(--cpc-gold-deep)}
+.page-chauffeur-prive-chamonix .cpc-steps-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.page-chauffeur-prive-chamonix .cpc-steps .section-kicker{color:var(--cpc-gold-light)}
+.page-chauffeur-prive-chamonix .cpc-steps .section-kicker::before{background:rgba(216,195,154,.55)}
+.page-chauffeur-prive-chamonix .cpc-steps-copy h2{color:var(--warm-white)}
+.page-chauffeur-prive-chamonix .cpc-steps-copy p,.page-chauffeur-prive-chamonix .cpc-step-list p{color:rgba(247,245,240,.78);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-chauffeur-prive-chamonix .cpc-steps-copy p{margin:18px 0 28px;max-width:58ch}
+.page-chauffeur-prive-chamonix .cpc-steps-actions{display:flex;flex-wrap:wrap;gap:16px}
+.page-chauffeur-prive-chamonix .cpc-step-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.page-chauffeur-prive-chamonix .cpc-step-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:24px 0;border-bottom:1px solid rgba(247,245,240,.12)}
+.page-chauffeur-prive-chamonix .cpc-step-list li:last-child{padding-bottom:0;border-bottom:0}
+.page-chauffeur-prive-chamonix .cpc-step-num{font-family:var(--font-serif);font-size:32px;line-height:1;color:var(--cpc-gold-light)}
+.page-chauffeur-prive-chamonix .cpc-step-list h3{margin:0 0 8px;color:var(--warm-white);font-family:var(--font-sans);font-size:14px;font-weight:800;letter-spacing:.06em;line-height:1.45;text-transform:uppercase}
+.page-chauffeur-prive-chamonix .cpc-step-list p{margin:0;font-size:15px;line-height:1.85}
+.page-chauffeur-prive-chamonix .cpc-faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.page-chauffeur-prive-chamonix .cpc-faq-head h2{max-width:14ch}
+.page-chauffeur-prive-chamonix .cpc-faq-list{border-top:1px solid rgba(21,25,28,.12)}
+.page-chauffeur-prive-chamonix .cpc-faq-item{border-bottom:1px solid rgba(21,25,28,.12)}
+.page-chauffeur-prive-chamonix .cpc-faq-item summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:600;line-height:1.5}
+.page-chauffeur-prive-chamonix .cpc-faq-item summary::-webkit-details-marker{display:none}
+.page-chauffeur-prive-chamonix .cpc-faq-item summary::after{content:'+';position:absolute;right:0;top:20px;color:var(--cpc-gold-deep);font-size:24px;line-height:1}
+.page-chauffeur-prive-chamonix .cpc-faq-item[open] summary::after{content:'–'}
+.page-chauffeur-prive-chamonix .cpc-faq-item p{margin:0 0 22px;max-width:68ch}
+.page-chauffeur-prive-chamonix .cpc-related-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px}
+.page-chauffeur-prive-chamonix .cpc-related-links{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:flex-end}
+.page-chauffeur-prive-chamonix .cpc-related-links .service-link{font-family:var(--font-sans);font-size:14px;font-weight:600;color:var(--cpc-gold-deep);border-bottom-color:rgba(128,101,54,.45)}
+.page-chauffeur-prive-chamonix .cpc-related-links .service-link:hover,.page-chauffeur-prive-chamonix .cpc-related-links .service-link:focus-visible{color:var(--charcoal);border-bottom-color:var(--cpc-gold-deep)}
+.page-chauffeur-prive-chamonix .cpc-related-links .service-link span{color:currentColor}
+.page-chauffeur-prive-chamonix .cpc-final-cta .final-cta-overlay{background:linear-gradient(90deg,rgba(21,25,28,.82),rgba(21,25,28,.52))}
+.page-chauffeur-prive-chamonix .cpc-final-cta .section-kicker{color:var(--cpc-gold-light)}
+.page-chauffeur-prive-chamonix .cpc-final-cta .section-kicker::before{background:rgba(216,195,154,.55)}
+.page-chauffeur-prive-chamonix .cpc-final-cta-content h2{max-width:none;color:var(--warm-white)}
+.page-chauffeur-prive-chamonix .cpc-final-cta-content p{max-width:680px;width:100%;margin-inline:0;color:rgba(247,245,240,.86);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+@media (max-width:1100px){.page-chauffeur-prive-chamonix .cpc-journeys-grid,.page-chauffeur-prive-chamonix .cpc-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.page-chauffeur-prive-chamonix .cpc-intro-grid,.page-chauffeur-prive-chamonix .cpc-connections-grid,.page-chauffeur-prive-chamonix .cpc-steps-grid,.page-chauffeur-prive-chamonix .cpc-faq-grid{grid-template-columns:1fr}.page-chauffeur-prive-chamonix .cpc-intro h2,.page-chauffeur-prive-chamonix .cpc-faq-head h2{max-width:16ch}.page-chauffeur-prive-chamonix .cpc-related-inner{flex-direction:column;align-items:flex-start}.page-chauffeur-prive-chamonix .cpc-related-links{justify-content:flex-start}}
+@media (max-width:700px){.page-chauffeur-prive-chamonix .cpc-hero{min-height:560px;padding:128px 0 56px}.page-chauffeur-prive-chamonix .cpc-hero-lead,.page-chauffeur-prive-chamonix .cpc-intro-copy p,.page-chauffeur-prive-chamonix .cpc-section-head p,.page-chauffeur-prive-chamonix .cpc-connections-copy p,.page-chauffeur-prive-chamonix .cpc-steps-copy p,.page-chauffeur-prive-chamonix .cpc-info-card p,.page-chauffeur-prive-chamonix .cpc-card-body p:not(.cpc-card-label),.page-chauffeur-prive-chamonix .cpc-connection-body p:not(.cpc-connection-label),.page-chauffeur-prive-chamonix .cpc-step-list p,.page-chauffeur-prive-chamonix .cpc-faq-item p,.page-chauffeur-prive-chamonix .cpc-final-cta-content p{font-size:15px;line-height:1.85}.page-chauffeur-prive-chamonix .cpc-journeys-grid,.page-chauffeur-prive-chamonix .cpc-info-grid{grid-template-columns:1fr}.page-chauffeur-prive-chamonix .cpc-intro h2,.page-chauffeur-prive-chamonix .cpc-faq-head h2{max-width:100%}.page-chauffeur-prive-chamonix .cpc-intro-media,.page-chauffeur-prive-chamonix .cpc-intro-media img{min-height:280px}.page-chauffeur-prive-chamonix .cpc-final-cta-content p{max-width:100%}.page-chauffeur-prive-chamonix .cpc-hero-actions .btn,.page-chauffeur-prive-chamonix .cpc-steps-actions .btn,.page-chauffeur-prive-chamonix .final-cta-actions .btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.page-chauffeur-prive-chamonix .cpc-card-media img,.page-chauffeur-prive-chamonix .cpc-connection-media img{transition:none;transform:none}}

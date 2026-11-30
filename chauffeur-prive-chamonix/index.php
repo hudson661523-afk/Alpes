@@ -10,13 +10,24 @@ $ogType = 'website';
 $preloadImage = asset('images/alpes-private-chauffeur.webp');
 $activeNav = 'services';
 
-$schemaExtra = [
-    [
-        '@type' => 'BreadcrumbList',
-        '@id' => $canonical . '#breadcrumb',
-        'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => 'https://alpestransport.fr/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Chauffeur privé à Chamonix', 'item' => $canonical],
+$schema = [
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'WebPage',
+            '@id' => $canonical . '#webpage',
+            'url' => $canonical,
+            'name' => $pageTitle,
+            'description' => $pageDescription,
+            'inLanguage' => 'fr-FR',
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            '@id' => $canonical . '#breadcrumb',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => 'https://alpestransport.fr/'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Chauffeur privé à Chamonix', 'item' => $canonical],
+            ],
         ],
     ],
 ];
@@ -24,7 +35,45 @@ $schemaExtra = [
 <!doctype html>
 <html lang="fr">
 <head>
-    <?php require __DIR__ . '/../partials/head.php'; ?>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="<?= e($pageDescription) ?>">
+    <meta name="theme-color" content="#15191C">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Staging must remain hidden from search engines. Production SEO is untouched. -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
+
+    <title><?= e($pageTitle) ?></title>
+    <link rel="canonical" href="<?= e($canonical) ?>">
+
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:type" content="<?= e($ogType) ?>">
+    <meta property="og:site_name" content="<?= e($config['site_name']) ?>">
+    <meta property="og:title" content="<?= e($pageTitle) ?>">
+    <meta property="og:description" content="<?= e($pageDescription) ?>">
+    <meta property="og:url" content="<?= e($canonical) ?>">
+    <meta property="og:image" content="<?= e($ogImage) ?>">
+    <meta property="og:image:alt" content="<?= e($pageTitle) ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($pageTitle) ?>">
+    <meta name="twitter:description" content="<?= e($pageDescription) ?>">
+    <meta name="twitter:image" content="<?= e($ogImage) ?>">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= e(asset('images/favicon-32.png')) ?>">
+    <link rel="apple-touch-icon" href="<?= e(asset('images/favicon-180.png')) ?>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="<?= e($preloadImage) ?>" fetchpriority="high">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
+    <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <script src="<?= e(asset('js/location-providers.js')) ?>" defer></script>
+    <script src="<?= e(asset('js/location-autocomplete.js')) ?>" defer></script>
+    <script src="<?= e(asset('js/main.js')) ?>" defer></script>
 </head>
 <body class="page-chauffeur-prive-chamonix">
     <a class="skip-link" href="#main">Aller au contenu</a>

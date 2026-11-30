@@ -89,7 +89,7 @@ $schema = [
             <div class="container cpc-hero-content">
                 <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>CHAMONIX-MONT-BLANC</p>
                 <h1 class="cpc-hero-title" id="cpc-hero-title">Chauffeur privé à Chamonix pour vos trajets sur réservation</h1>
-                <p class="cpc-hero-lead">Alpes Transport organise vos déplacements locaux au départ de Chamonix-Mont-Blanc : trajets entre hôtels, chalets et points de rendez-vous, rendez-vous et sorties dans la vallée. Indiquez votre itinéraire, votre horaire et vos bagages ; la demande est étudiée selon ces informations.</p>
+                <p class="cpc-hero-lead">Alpes Transport organise vos déplacements locaux au départ de Chamonix-Mont-Blanc : trajets entre hôtels, chalets et points de rendez-vous, rendez-vous et sorties dans la vallée. Indiquez votre itinéraire, votre horaire et vos bagages ; la demande est étudiée selon ces informations. Indiquez aussi le point de rendez-vous et les arrêts prévus.</p>
                 <div class="hero-actions cpc-hero-actions">
                     <a class="btn btn-gold" href="https://alpestransport.fr/reserver-en-ligne/" target="_blank" rel="noopener noreferrer">
                         RÉSERVER EN LIGNE
@@ -110,6 +110,7 @@ $schema = [
                     </div>
                     <p>Un chauffeur privé à Chamonix est organisé sur réservation, à partir d’une adresse de prise en charge, d’une destination et d’un horaire communiqués par le passager. Ce service concerne les trajets locaux dans la vallée de Chamonix-Mont-Blanc, entre hôtels, chalets, gares et points de rendez-vous.</p>
                     <p>Vous précisez aussi le nombre de passagers et les bagages à prévoir. Ces éléments permettent de préparer le déplacement sans itinéraire imposé ; la disponibilité est confirmée après étude de votre demande.</p>
+                    <p>Vous choisissez le point de départ, l’arrivée et les étapes, sans horaire collectif.</p>
                     <ul class="cpc-points" aria-label="Points clés">
                         <li><span class="cpc-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 2v4M8 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Trajets sur réservation</li>
                         <li><span class="cpc-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>Départ et arrivée définis</li>
@@ -127,7 +128,7 @@ $schema = [
                 <div class="cpc-section-head">
                     <span class="section-kicker">USAGES LOCAUX</span>
                     <h2 id="cpc-journeys-title">Quand réserver un chauffeur privé à Chamonix ?</h2>
-                    <p>Selon votre programme, la demande peut concerner un trajet dans la vallée, un rendez-vous professionnel ou une sortie avec des arrêts précis.</p>
+                    <p>Selon votre programme, la demande peut concerner un trajet dans la vallée, un rendez-vous professionnel ou une sortie avec des arrêts précis. Précisez le départ, l’arrivée, les lieux intermédiaires et l’horaire souhaité.</p>
                 </div>
                 <div class="cpc-journeys-grid">
                     <article class="cpc-card">
@@ -137,7 +138,7 @@ $schema = [
                         <div class="cpc-card-body">
                             <p class="cpc-card-label">Vallée</p>
                             <h3>Trajets dans la vallée de Chamonix</h3>
-                            <p>Rejoignez Chamonix, Argentière ou Les Houches depuis un hôtel, un chalet ou un point de rendez-vous. Indiquez le départ, l’arrivée et les éventuelles étapes.</p>
+                            <p>Rejoignez Chamonix, Argentière ou Les Houches depuis un hôtel, un chalet ou un point de rendez-vous. Indiquez le départ, l’arrivée, les éventuelles étapes et l’horaire souhaité.</p>
                         </div>
                     </article>
                     <article class="cpc-card">
@@ -147,7 +148,7 @@ $schema = [
                         <div class="cpc-card-body">
                             <p class="cpc-card-label">Professionnel</p>
                             <h3>Rendez-vous et déplacements professionnels</h3>
-                            <p>Pour un rendez-vous, une réunion ou une visite de site, communiquez l’adresse et l’horaire souhaités. La page <a href="/voyages-daffaires/">voyages d’affaires</a> détaille ce contexte.</p>
+                            <p>Pour un rendez-vous, une réunion ou une visite de site, communiquez l’adresse, l’horaire et le nom du contact sur place. La page <a href="/voyages-daffaires/">voyages d’affaires</a> détaille ce contexte.</p>
                         </div>
                     </article>
                     <article class="cpc-card">
@@ -157,7 +158,7 @@ $schema = [
                         <div class="cpc-card-body">
                             <p class="cpc-card-label">Sorties</p>
                             <h3>Sorties et occasions particulières</h3>
-                            <p>Pour une sortie entre amis, un événement ou un dîner, précisez les lieux et les horaires. Le trajet reste privé et organisé sur demande ; le <a href="/service-touristique/">service touristique</a> présente d’autres usages.</p>
+                            <p>Pour une sortie entre amis, un événement ou un dîner, précisez les lieux, les horaires et le nombre de personnes concernées. Le trajet reste privé et organisé sur demande ; le <a href="/service-touristique/">service touristique</a> présente d’autres usages.</p>
                         </div>
                     </article>
                 </div>
@@ -169,7 +170,7 @@ $schema = [
                 <div class="cpc-section-head cpc-center">
                     <span class="section-kicker">PRÉPARER VOTRE DEMANDE</span>
                     <h2 id="cpc-prep-title">Les informations à indiquer dans votre demande</h2>
-                    <p>Quelques éléments suffisent pour préparer un trajet privé clair et adapté à votre programme.</p>
+                    <p>Quelques éléments suffisent pour préparer un trajet privé clair et adapté à votre programme, y compris un repère de rendez-vous ou une contrainte d’horaire.</p>
                 </div>
                 <div class="cpc-info-grid" aria-label="Informations à préparer">
                     <article class="cpc-info-card">
@@ -190,7 +191,7 @@ $schema = [
                     <article class="cpc-info-card">
                         <span class="cpc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 1a2.5 2.5 0 0 0-5 0M3 19c0-2.8 2.2-5 5-5h2c2.8 0 5 2.2 5 5M16 14c1.7 0 3.3.8 4.3 2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
                         <h3>Passagers et bagages</h3>
-                        <p>Indiquez le nombre de personnes et les bagages à prévoir afin de préparer le déplacement en conséquence.</p>
+                        <p>Indiquez le nombre de personnes et les bagages à prévoir afin de préparer le déplacement en conséquence. Signalez les effets volumineux.</p>
                     </article>
                 </div>
             </div>
@@ -202,6 +203,7 @@ $schema = [
                     <span class="section-kicker">ZONES &amp; CONNEXIONS</span>
                     <h2 id="cpc-connections-title">Des trajets depuis Chamonix vers les Alpes</h2>
                     <p>La demande peut concerner des trajets courts dans la vallée, vers Argentière ou Les Houches, ou des déplacements plus larges vers Megève, Courmayeur, Annecy, Turin, Milan ou Zurich, selon l’itinéraire indiqué.</p>
+                    <p>Un trajet local reste dans la vallée ; un transfert aéroport suit une correspondance de vol. Les pages <a href="/transfert-geneve-chamonix/">Genève</a>, <a href="/transfert-lyon-chamonix/">Lyon</a> et <a href="/transfert-milan-chamonix/">Milan</a> décrivent ces liaisons.</p>
                     <p>Pour un trajet lié à un aéroport, la page <a href="/transferts-aeroport/">transferts aéroport</a> présente cette entrée spécifique. Vous pouvez aussi consulter les <a href="/destinations/">destinations desservies depuis Chamonix</a> pour situer votre trajet.</p>
                     <a class="service-link" href="/nos-services/">Découvrir tous nos services <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
                 </div>
@@ -246,10 +248,10 @@ $schema = [
                     </div>
                 </div>
                 <ol class="cpc-step-list">
-                    <li><span class="cpc-step-num">01</span><div><h3>Décrire le déplacement</h3><p>Indiquez s’il s’agit d’un trajet local, d’un rendez-vous ou d’une sortie, avec le départ et la destination.</p></div></li>
-                    <li><span class="cpc-step-num">02</span><div><h3>Indiquer le lieu et l'horaire</h3><p>Communiquez l’adresse de prise en charge, la date et l’heure souhaitée pour commencer le trajet.</p></div></li>
+                    <li><span class="cpc-step-num">01</span><div><h3>Décrire le déplacement</h3><p>Indiquez s’il s’agit d’un trajet local, d’un rendez-vous ou d’une sortie, avec le départ, la destination et le motif.</p></div></li>
+                    <li><span class="cpc-step-num">02</span><div><h3>Indiquer le lieu et l'horaire</h3><p>Communiquez l’adresse de prise en charge, la date et l’heure souhaitée. Ajoutez un repère si le point de rendez-vous est peu connu.</p></div></li>
                     <li><span class="cpc-step-num">03</span><div><h3>Préciser les passagers et les bagages</h3><p>Indiquez le nombre de voyageurs et les bagages à prévoir pour la préparation du déplacement.</p></div></li>
-                    <li><span class="cpc-step-num">04</span><div><h3>Envoyer la demande</h3><p>Utilisez la réservation en ligne ou appelez-nous au numéro indiqué pour organiser le trajet.</p></div></li>
+                    <li><span class="cpc-step-num">04</span><div><h3>Envoyer la demande</h3><p>Utilisez la réservation en ligne ou appelez-nous au numéro indiqué. La disponibilité est confirmée après étude de la demande.</p></div></li>
                 </ol>
             </div>
         </section>
@@ -280,23 +282,43 @@ $schema = [
                 <div class="cpc-faq-list">
                     <details class="cpc-faq-item">
                         <summary>Qu’est-ce qu’un chauffeur privé à Chamonix ?</summary>
-                        <p>C’est un transport privé organisé sur réservation entre un lieu de prise en charge et une destination définis dans la vallée de Chamonix-Mont-Blanc. L’itinéraire, l’horaire, les passagers et les bagages sont indiqués dans la demande.</p>
+                        <p>C’est un transport privé organisé sur réservation entre un lieu de prise en charge et une destination définis dans la vallée. L’itinéraire, l’horaire, les passagers et les bagages sont indiqués dans la demande.</p>
                     </details>
                     <details class="cpc-faq-item">
-                        <summary>Pour quels trajets locaux peut-on faire une demande ?</summary>
-                        <p>Vous pouvez demander un trajet entre un hôtel, un chalet ou un point de rendez-vous et Chamonix, Argentière ou Les Houches, avec des arrêts si nécessaire.</p>
+                        <summary>Pour quels trajets locaux peut-on réserver un chauffeur ?</summary>
+                        <p>Vous pouvez demander un trajet entre un hôtel, un chalet, une gare ou un point de rendez-vous et un lieu de la vallée. Précisez le départ, l’arrivée et les arrêts prévus.</p>
                     </details>
                     <details class="cpc-faq-item">
-                        <summary>Le service peut-il concerner d’autres destinations ?</summary>
-                        <p>Oui. Des trajets vers d’autres lieux des Alpes peuvent être demandés ; indiquez la destination lors de la réservation. Pour un trajet aéroportuaire, consultez la page dédiée.</p>
+                        <summary>Quels secteurs de la vallée de Chamonix sont concernés ?</summary>
+                        <p>Les demandes peuvent porter sur Chamonix-Mont-Blanc, Argentière, Les Houches et les hameaux environnants. Indiquez le village ou l’adresse exacte pour situer la prise en charge.</p>
                     </details>
                     <details class="cpc-faq-item">
-                        <summary>Quelles informations faut-il indiquer ?</summary>
-                        <p>Indiquez l’adresse de départ, la date et l’heure, la destination, les arrêts éventuels, le nombre de passagers et les bagages.</p>
+                        <summary>Peut-on demander un trajet vers une autre destination alpine ?</summary>
+                        <p>Oui. Indiquez la destination alpine souhaitée dans votre demande ; l’itinéraire est étudié à partir de ces informations.</p>
                     </details>
                     <details class="cpc-faq-item">
-                        <summary>Comment envoyer une demande ?</summary>
-                        <p>Vous pouvez utiliser la réservation en ligne ou contacter Alpes Transport par téléphone. La disponibilité est confirmée après étude de la demande.</p>
+                        <summary>Comment organiser un transfert vers un aéroport ?</summary>
+                        <p>Précisez l’aéroport, l’horaire de vol ou de rendez-vous et votre adresse de départ. Les pages dédiées aux transferts aéroport détaillent cette catégorie de trajet.</p>
+                    </details>
+                    <details class="cpc-faq-item">
+                        <summary>Quelles informations faut-il fournir lors de la réservation ?</summary>
+                        <p>Indiquez l’adresse de départ, la date et l’heure souhaitées, la destination, les arrêts éventuels, le nombre de passagers et les bagages. Ajoutez les précisions utiles sur votre programme.</p>
+                    </details>
+                    <details class="cpc-faq-item">
+                        <summary>Comment indiquer le nombre de passagers et les bagages ?</summary>
+                        <p>Écrivez le nombre de voyageurs et décrivez les bagages prévus, même si les quantités ne sont pas encore définitives. Ces éléments aident à préparer le trajet.</p>
+                    </details>
+                    <details class="cpc-faq-item">
+                        <summary>Peut-on préciser des skis ou des équipements volumineux ?</summary>
+                        <p>Oui. Mentionnez skis, sacs volumineux ou autres équipements dans votre demande, avant la réservation.</p>
+                    </details>
+                    <details class="cpc-faq-item">
+                        <summary>Peut-on demander un aller simple ou un trajet avec plusieurs étapes ?</summary>
+                        <p>Vous pouvez décrire un aller simple, un retour ou plusieurs étapes. Indiquez chaque adresse et l’ordre souhaité des arrêts ; la demande est étudiée sur cette base.</p>
+                    </details>
+                    <details class="cpc-faq-item">
+                        <summary>Comment envoyer une demande et obtenir les informations de réservation ?</summary>
+                        <p>Utilisez la réservation en ligne ou appelez le numéro indiqué. La disponibilité est confirmée après étude de votre demande.</p>
                     </details>
                 </div>
             </div>

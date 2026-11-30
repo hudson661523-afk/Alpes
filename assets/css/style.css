@@ -4615,8 +4615,8 @@ p, h1, h2, h3 { margin-top: 0; }
 .page-chauffeur-prive-chamonix .cpc-hero-media,.page-chauffeur-prive-chamonix .cpc-hero-overlay,.page-chauffeur-prive-chamonix .nos-final-cta-bg,.page-chauffeur-prive-chamonix .final-cta-overlay{position:absolute;inset:0}
 .page-chauffeur-prive-chamonix .cpc-hero-media img,.page-chauffeur-prive-chamonix .nos-final-cta-bg img{display:block;width:100%;height:100%;object-fit:cover}
 .page-chauffeur-prive-chamonix .cpc-hero-overlay{background:linear-gradient(90deg,rgba(21,25,28,.88) 0%,rgba(21,25,28,.62) 45%,rgba(21,25,28,.38) 100%),linear-gradient(180deg,rgba(21,25,28,.18),rgba(21,25,28,.58))}
-.page-chauffeur-prive-chamonix .cpc-hero-content{position:relative;z-index:2;max-width:920px}
-.page-chauffeur-prive-chamonix .cpc-hero-title{margin:0 0 22px;font-family:var(--font-serif);font-size:clamp(42px,5.8vw,72px);font-weight:500;line-height:1.05;letter-spacing:-.03em;color:var(--warm-white);text-wrap:balance}
+.page-chauffeur-prive-chamonix .cpc-hero-content{position:relative;z-index:2;max-width:var(--container)}
+.page-chauffeur-prive-chamonix .cpc-hero-title{max-width:760px;margin:0 0 22px;font-family:var(--font-serif);font-size:clamp(42px,5.8vw,72px);font-weight:500;line-height:1.05;letter-spacing:-.03em;color:var(--warm-white);text-wrap:balance}
 .page-chauffeur-prive-chamonix .cpc-hero-lead{max-width:680px;margin:0 0 32px;color:rgba(247,245,240,.88);font-family:var(--font-sans);font-size:16px;line-height:1.9}
 .page-chauffeur-prive-chamonix .cpc-hero-actions{gap:16px}
 .page-chauffeur-prive-chamonix .cpc-intro,.page-chauffeur-prive-chamonix .cpc-prep,.page-chauffeur-prive-chamonix .cpc-related{padding:clamp(72px,8vw,112px) 0;background:var(--cpc-cream)}

@@ -5035,6 +5035,12 @@ p, h1, h2, h3 { margin-top: 0; }
 .page-transfert-zurich-chamonix .tzr-center p{margin-left:auto;margin-right:auto}
 .page-transfert-zurich-chamonix .tzr-departure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .page-transfert-zurich-chamonix .tzr-departure-card,.page-transfert-zurich-chamonix .tzr-info-card,.page-transfert-zurich-chamonix .tzr-why-card{background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px;overflow:hidden}
+.page-transfert-zurich-chamonix .tzr-departure-media{
+  aspect-ratio:16/10;
+  width:100%;
+  overflow:hidden;
+  position:relative;
+}
 .page-transfert-zurich-chamonix .tzr-departure-card{padding:28px}
 .page-transfert-zurich-chamonix .tzr-card-label{margin:18px 0 10px;color:var(--tzr-gold-deep);font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .page-transfert-zurich-chamonix .tzr-departure-card h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.02em}

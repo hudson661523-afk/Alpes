@@ -70,6 +70,7 @@ $schemaExtra = [
                     <p>Un transfert Zurich Chamonix est organisé sur réservation entre la Suisse et la France. Vous décrivez votre point de départ à Zurich, votre adresse d’arrivée dans la vallée de Chamonix-Mont-Blanc, la date, l’heure souhaitée, le nombre de voyageurs et les bagages à prévoir. Ces informations permettent d’étudier la demande avant de confirmer la disponibilité.</p>
                     <p>Le trajet peut être demandé dans les deux sens : depuis Zurich vers Chamonix, ou sous forme de transfert Chamonix Zurich pour le retour. Il peut s’agir d’un départ d’avion, d’un séjour en ville, d’une arrivée par train ou d’un retour vers un hébergement alpin. Chaque itinéraire reste défini par votre demande, sans parcours collectif imposé.</p>
                     <p>Un chauffeur privé Zurich Chamonix est demandé avec les informations que vous transmettez : point de rendez-vous, destination, horaire, voyageurs et effets personnels. Si plusieurs personnes voyagent ensemble ou si votre groupe arrive par des vols différents, décrivez chaque arrivée. Cette préparation évite les approximations sur le point de prise en charge et permet d’étudier le trajet dans sa réalité, y compris les éventuelles étapes que vous souhaitez ajouter.</p>
+                    <img src="<?= e(asset('images/alpes-hero-mountains.webp')) ?>" alt="Vues alpines suisses vers Chamonix-Mont-Blanc" class="tzr-intro-image" width="800" height="600" loading="lazy" decoding="async" style="border-radius:16px;object-fit:cover;float:right;margin:0 0 20px 24px;max-width:100%;height:auto;">
                     <ul class="tzr-points" aria-label="Points clés du transfert">
                         <li><span class="tzr-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 2v4M8 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Trajet privé sur réservation</li>
                         <li><span class="tzr-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>Départ et arrivée précisés</li>
@@ -113,6 +114,18 @@ $schemaExtra = [
             </div>
         </section>
 
+<!-- Image-supported pickup context -->
+<div class="tzr-pickup-context" style="margin:32px 0;background:var(--tzr-cream);border-radius:16px;overflow:hidden;">
+    <img src="<?= e(asset('images/alpes-airport-transfer.webp')) ?>" alt="Zurich Airport and city pickup context" style="width:100%;height:auto;display:block;object-fit:cover;border-radius:16px;">
+    <div style="padding:24px;max-width:800px;margin:auto;">
+        <p style="color:var(--charcoal);font-family:var(--font-sans);font-size:15px;line-height:1.8;">
+            <strong>Prise en charge à l'aéroport de Zurich (ZRH) :</strong> Nous assurons le suivi des vols et adaptons la prise en charge en cas de retard. <br>
+            <strong>Prise en charge en ville :</strong> Disponible depuis Zurich centre (HB) et hôtels privés. <br>
+            <strong>Conditions :</strong> Temps d'attente, inclusion des péages et stationnement, langues du chauffeur et véhicule adapté sur demande dépendent des conditions spécifiques de votre réservation.
+        </p>
+    </div>
+</div>
+
         <section class="tzr-crossborder" aria-labelledby="tzr-crossborder-title">
             <div class="container">
                 <div class="tzr-section-head tzr-center">
@@ -136,15 +149,17 @@ $schemaExtra = [
                     <article class="tzr-info-card">
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
                         <h3>Durée à vérifier</h3>
-                        <p>La durée réelle dépend du parcours, du trafic, de la météo, d’éventuels contrôles et des arrêts demandés. Nous ne communiquons pas de durée fixe : indiquez votre horaire souhaité et laissez la demande être étudiée avec ces éléments.</p>
-                        <p>Pour un vol, un train ou un rendez-vous professionnel, ajoutez la contrainte d’arrivée la plus importante. Une marge dans votre programme permet de faire face aux aléas de circulation sans transformer le transfert en succession d’étapes imposées.</p>
+                        <p>La durée réelle dépend du parcours, du trafic, de la météo, d'éventuels contrôles et des arrêts demandés. Nous ne communiquons pas de durée fixe : indiquez votre horaire souhaité et laissez la demande être étudiée avec ces éléments.</p>
+                        <p>Pour un vol, un train ou un rendez-vous professionnel, ajoutez la contrainte d'arrivée la plus importante. Une marge dans votre programme permet de faire face aux aléas de circulation sans transformer le transfert en succession d'étapes imposées.</p>
                     </article>
                     <article class="tzr-info-card">
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h9l3 3v15H6V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9h6M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
                         <h3>Documents à vérifier</h3>
-                        <p>Avant le départ, vérifiez les règles applicables aux voyageurs, en particulier pour les mineurs et les documents d’identité. Les autorités suisses et françaises publient les informations de référence ; les conditions peuvent évoluer.</p>
-                        <p>Gardez ces documents accessibles pendant le trajet plutôt que dans une valise en soute. Si vous voyagez avec des enfants ou des personnes accompagnées, précisez-le dans la demande afin d’organiser la prise en charge en conséquence.</p>
+                        <p>Avant le départ, vérifiez les règles applicables aux voyageurs, en particulier pour les mineurs et les documents d'identité. Les autorités suisses et françaises publient les informations de référence ; les conditions peuvent évoluer.</p>
+                        <p>Gardez ces documents accessibles pendant le trajet plutôt que dans une valise en soute. Si vous voyagez avec des enfants ou des personnes accompagnées, précisez-le dans la demande afin d'organiser la prise en charge en conséquence.</p>
                     </article>
+                    <!-- Supporting wide image for cross-border / winter section -->
+                    <img src="<?= e(asset('images/alpes-airport-transfer.webp')) ?>" alt="Contexte prise en charge Zurich et trajet transfrontalier vers Chamonix" style="width:100%;height:auto;margin:32px 0;border-radius:16px;object-fit:cover;display:block;" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>

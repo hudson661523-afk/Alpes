@@ -87,11 +87,11 @@ $schemaExtra = [
                     <p>Précisez le lieu exact de prise en charge. L’aéroport, le centre-ville et la gare centrale sont des points distincts : les distinguer évite toute confusion lors de la préparation du trajet.</p>
                 </div>
 
-                <div class="tzr-departure-grid">
+                <div class="tzr-departure-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;">
                     <!-- Card 1: Zurich Airport -->
                     <article class="tzr-departure-card">
                         <figure class="tzr-departure-media">
-                            <img src="<?= e(asset('images/zurich-airport-private-transfer.webp')) ?>" alt="Transfert privé depuis l'aéroport de Zurich vers Chamonix-Mont-Blanc" style="width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0;">
+                            <img src="<?= e(asset('images/zurich-airport-private-transfer.webp')) ?>" alt="Transfert privé depuis l'aéroport de Zurich vers Chamonix-Mont-Blanc" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0;">
                             <span class="tzr-departure-label">AÉROPORT · ZRH</span>
                         </figure>
                         <div class="tzr-departure-body">
@@ -109,7 +109,7 @@ $schemaExtra = [
                     <!-- Card 2: Zurich HB and City -->
                     <article class="tzr-departure-card">
                         <figure class="tzr-departure-media">
-                            <img src="<?= e(asset('images/zurich-hb-city-chauffeur.webp')) ?>" alt="Transfert privé depuis Zurich centre ou hôtel vers Chamonix-Mont-Blanc" style="width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0;">
+                            <img src="<?= e(asset('images/zurich-hb-city-chauffeur.webp')) ?>" alt="Transfert privé depuis Zurich centre ou hôtel vers Chamonix-Mont-Blanc" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0;">
                             <span class="tzr-departure-label">ZURICH HB · CENTRE-VILLE</span>
                         </figure>
                         <div class="tzr-departure-body">

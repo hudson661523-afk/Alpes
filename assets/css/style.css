@@ -5033,7 +5033,7 @@ p, h1, h2, h3 { margin-top: 0; }
 .page-transfert-zurich-chamonix .tzr-center .section-kicker{justify-content:center}
 .page-transfert-zurich-chamonix .tzr-center .section-kicker::after{content:'';width:28px;height:1px;background:rgba(185,154,100,.55)}
 .page-transfert-zurich-chamonix .tzr-center p{margin-left:auto;margin-right:auto}
-.page-transfert-zurich-chamonix .tzr-departure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.page-transfert-zurich-chamonix .tzr-departure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .page-transfert-zurich-chamonix .tzr-departure-card,.page-transfert-zurich-chamonix .tzr-info-card,.page-transfert-zurich-chamonix .tzr-why-card{background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px;overflow:hidden}
 .page-transfert-zurich-chamonix .tzr-departure-media{
   aspect-ratio:16/10;
@@ -5081,6 +5081,19 @@ p, h1, h2, h3 { margin-top: 0; }
 
 .page-transfert-zurich-chamonix .tzr-why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .page-transfert-zurich-chamonix .tzr-why-card{padding:28px;background:#fff}
+
+/* Alpine journey two-column desktop, single-column mobile */
+.page-transfert-zurich-chamonix .tzr-alpine-journey{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  margin-bottom:48px;
+}
+@media (max-width:1100px){
+  .page-transfert-zurich-chamonix .tzr-alpine-journey{
+    grid-template-columns:1fr;
+  }
+}
 .page-transfert-zurich-chamonix .tzr-why-card h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:700;line-height:1.45}
 .page-transfert-zurich-chamonix .tzr-why-card p{margin:0;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85}
 

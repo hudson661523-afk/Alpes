@@ -45,7 +45,7 @@ $schemaExtra = [
                 </nav>
                 <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>ZURICH – CHAMONIX-MONT-BLANC</p>
                 <h1 class="tzr-hero-title" id="tzr-hero-title">Transfert Zurich <em>Chamonix</em> : trajet privé sur réservation</h1>
-                <p class="tzr-hero-lead">Demandez votre transfert Zurich Chamonix avec Alpes Transport : indiquez un départ à l’aéroport de Zurich (Kloten / ZRH), en centre-ville ou à la gare centrale, puis votre adresse d’arrivée dans la vallée. Précisez la date, l’horaire, les passagers et les bagages ; la disponibilité est étudiée à partir de votre demande.</p>
+                <p class="tzr-hero-lead">Demandez votre transfert Zurich Chamonix avec Alpes Transport : indiquez un départ à l’aéroport de Zurich (Kloten / ZRH), en centre-ville ou à la gare centrale, puis votre adresse d’arrivée dans la vallée. Nous assurons le suivi des vols pour les pickups à l’aéroport et adaptons la prise en charge en cas de retard. Précisez la date, l’horaire, les passagers et les bagages ; la disponibilité est étudiée à partir de votre demande. Le tarif de votre transfert est fixé lors de la confirmation de votre réservation.</p>
                 <div class="hero-actions tzr-hero-actions">
                     <a class="btn btn-gold" href="https://alpestransport.fr/reserver-en-ligne/" target="_blank" rel="noopener noreferrer">
                         RÉSERVER EN LIGNE
@@ -92,7 +92,8 @@ $schemaExtra = [
                         <p class="tzr-card-label">Aéroport · ZRH</p>
                         <h3>Depuis l’aéroport de Zurich (Kloten / ZRH)</h3>
                         <p>Pour un départ depuis Kloten, indiquez le terminal, l’heure d’arrivée et les informations de vol utiles. Le site officiel de l’<a href="https://www.flughafen-zuerich.ch/en/passengers" target="_blank" rel="noopener noreferrer">aéroport de Zurich</a> présente les zones passagers et les services d’arrivée. Consultez aussi sa page sur les <a href="https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/train-tram-and-bus" target="_blank" rel="noopener noreferrer">liaisons train, tram et bus</a> si vous devez distinguer l’aéroport de la gare centrale.</p>
-                        <p>Lors d’un changement d’horaire, communiquez la nouvelle information dès que possible. L’organisation est alors étudiée avec les éléments mis à jour ; aucun ajustement implicite de la prise en charge n’est annoncé.</p>
+                        <p>Alpes Transport assure le suivi des vols pour les pickups à l’aéroport de Zurich et peut adapter l’organisation de la prise en charge en cas de retard. Communiquez votre numéro de vol lors de la réservation afin de faciliter le suivi de votre arrivée.</p>
+                        <p>Lors d’un changement d’horaire, communiquez la nouvelle information dès que possible. L’organisation est alors étudiée avec les éléments mis à jour.</p>
                     </article>
                     <article class="tzr-departure-card">
                         <span class="tzr-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
@@ -195,6 +196,7 @@ $schemaExtra = [
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v18M3 12h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
                         <h3>Besoins particuliers</h3>
                         <p>Signalez un siège enfant, un équipement sportif ou un besoin d’aide à la montée à bord. La réponse adaptée est examinée après réception de votre demande et selon le véhicule retenu.</p>
+<p>Notez que les conditions de prise en charge (temps d’attente, inclusion des péages et stationnement, langues du chauffeur, véhicule adapté sur demande) dépendent des conditions spécifiques de votre réservation.</p>
                     </article>
                 </div>
                 <p class="tzr-prepare-note">Après l’envoi, une demande peut nécessiter une précision sur le nombre de bagages, l’adresse de dépôt ou l’horaire. Répondez avec les éléments dont vous disposez : ils servent à préparer le trajet et à vérifier la disponibilité. Si votre programme change, signalez-le avant le départ plutôt que de supposer une modification tacite.</p>
@@ -407,6 +409,7 @@ $schemaExtra = [
                     <details class="tzr-faq-item">
                         <summary>Comment préparer un transfert en période hivernale ?</summary>
                         <p>Consultez les recommandations officielles sur les <a href="https://www.service-public.gouv.fr/particuliers/actualites/A14389?lang=en" target="_blank" rel="noopener noreferrer">équipements hivernaux en France</a> et les <a href="https://www.ch.ch/en/travel-and-emigrate/holidays-in-switzerland/how-to-behave-in-road-traffic/winter-tyres/" target="_blank" rel="noopener noreferrer">règles suisses relatives aux pneus d’hiver</a>. En montagne, la météo et l’état des cols peuvent évoluer : laissez une marge dans votre programme.</p>
+<p>Les véhicules utilisés pour les transferts sont équipés pour les conditions hivernales, conformément aux exigences applicables. L'itinéraire peut être adapté en fonction de la météo, de la circulation et de l'état des routes.</p>
                     </details>
                     <details class="tzr-faq-item">
                         <summary>Comment préciser les bagages et les équipements sportifs ?</summary>
@@ -414,11 +417,11 @@ $schemaExtra = [
                     </details>
                     <details class="tzr-faq-item">
                         <summary>Que se passe-t-il en cas de retard de vol à l'aéroport de Zurich ?</summary>
-                        <p>Si votre vol arrive en retard, communiquez la nouvelle heure d'arrivée dès que possible. L'organisation de votre prise en charge sera étudiée avec les informations mises à jour ; aucune adjustment implicite n'est annoncée. Communiquez votre numéro de téléphone pour permettre au chauffeur de vous joindre.</p>
+                        <p>Alpes Transport assure le suivi des vols pour les pickups à l'aéroport de Zurich. En cas de retard, nous adaptons l'organisation de la prise en charge. Communiquez votre numéro de vol lors de la réservation afin de faciliter le suivi de votre arrivée.</p>
                     </details>
                     <details class="tzr-faq-item">
                         <summary>Peut-on modifier ou annuler une demande de transfert ?</summary>
-                        <p>Vous pouvez modifier ou annuler votre demande en contactant Alpes Transport par téléphone ou WhatsApp avant le départ. Les modifications sont étudiées en fonction de la disponibilité des véhicules. Annoncez tout changement aussi tôt que possible afin d'ajuster l'itinéraire ou le véhicule prévu.</p>
+                        <p>Vous pouvez modifier ou annuler votre demande en contactant Alpes Transport par téléphone ou WhatsApp avant le départ. Les modifications et annulations sont étudiées en fonction des conditions de votre réservation. Annoncez tout changement aussi tôt que possible afin d'ajuster l'itinéraire ou le véhicule prévu.</p>
                     </details>
                     <details class="tzr-faq-item">
                         <summary>Le service est-il disponible 24h/24 et 7j/7 ?</summary>

@@ -86,28 +86,42 @@ $schemaExtra = [
                     <h2 id="tzr-departures-title">Organiser votre départ <em>depuis Zurich</em></h2>
                     <p>Précisez le lieu exact de prise en charge. L’aéroport, le centre-ville et la gare centrale sont des points distincts : les distinguer évite toute confusion lors de la préparation du trajet.</p>
                 </div>
+
                 <div class="tzr-departure-grid">
+                    <!-- Card 1: Zurich Airport -->
                     <article class="tzr-departure-card">
-                        <span class="tzr-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-                        <p class="tzr-card-label">Aéroport · ZRH</p>
-                        <h3>Depuis l’aéroport de Zurich (Kloten / ZRH)</h3>
-                        <p>Pour un départ depuis Kloten, indiquez le terminal, l’heure d’arrivée et les informations de vol utiles. Le site officiel de l’<a href="https://www.flughafen-zuerich.ch/en/passengers" target="_blank" rel="noopener noreferrer">aéroport de Zurich</a> présente les zones passagers et les services d’arrivée. Consultez aussi sa page sur les <a href="https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/train-tram-and-bus" target="_blank" rel="noopener noreferrer">liaisons train, tram et bus</a> si vous devez distinguer l’aéroport de la gare centrale.</p>
-                        <p>Alpes Transport assure le suivi des vols pour les pickups à l’aéroport de Zurich et peut adapter l’organisation de la prise en charge en cas de retard. Communiquez votre numéro de vol lors de la réservation afin de faciliter le suivi de votre arrivée.</p>
-                        <p>Lors d’un changement d’horaire, communiquez la nouvelle information dès que possible. L’organisation est alors étudiée avec les éléments mis à jour.</p>
+                        <figure class="tzr-departure-media">
+                            <img src="<?= e(asset('images/zurich-airport-private-transfer.webp')) ?>" alt="Transfert privé depuis l'aéroport de Zurich vers Chamonix-Mont-Blanc" style="width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0;">
+                            <span class="tzr-departure-label">AÉROPORT · ZRH</span>
+                        </figure>
+                        <div class="tzr-departure-body">
+                            <p class="tzr-departure-kicker">Aéroport · ZRH</p>
+                            <h3>Transfert depuis l'aéroport de Zurich</h3>
+                            <p>Pour un départ depuis Kloten, indiquez le terminal, l'heure d'arrivée et les informations de vol utiles. Le site officiel de l'aéroport de Zurich présente les zones passagers et les services d'arrivée. Alpes Transport assure le suivi des vols pour les pickups à l'aéroport de Zurich et peut adapter l'organisation de la prise en charge en cas de retard. Communiquez votre numéro de vol lors de la réservation afin de faciliter le suivi de votre arrivée.</p>
+                            <ul>
+                                <li>Aéroport concerné à préciser lors de la demande</li>
+                                <li>Horaire et informations de vol utiles</li>
+                                <li>Destination exacte dans la vallée de Chamonix</li>
+                            </ul>
+                        </div>
                     </article>
+
+                    <!-- Card 2: Zurich HB and City -->
                     <article class="tzr-departure-card">
-                        <span class="tzr-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
-                        <p class="tzr-card-label">Ville</p>
-                        <h3>Depuis Zurich centre</h3>
-                        <p>Depuis un hôtel, un bureau ou une résidence zurichoise, communiquez l’adresse complète et l’heure de rendez-vous. Si votre programme comporte plusieurs adresses en ville, précisez laquelle correspond à la prise en charge. La sortie d’agglomération peut varier selon l’heure et la circulation : transmettez votre horaire plutôt qu’une estimation vague.</p>
-                        <p>Pour un départ le matin ou en fin de journée, précisez si le rendez-vous doit avoir lieu devant l’établissement ou à un autre point accessible. Les grands hôtels disposent parfois de plusieurs entrées ; un repère simple aide à situer le véhicule sans ambiguïté.</p>
-                    </article>
-                    <article class="tzr-departure-card">
-                        <span class="tzr-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 19V8l8-4 8 4v11M4 19h16M8 19v-6h8v6M8 9h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
-                        <p class="tzr-card-label">Gare</p>
-                        <h3>Depuis la gare centrale de Zurich</h3>
-                        <p>Si vous arrivez par train, indiquez « gare centrale de Zurich » et non « aéroport ». Ajoutez l’heure d’arrivée, le numéro de train si vous le connaissez et un repère de rendez-vous. La gare centrale se trouve en ville : l’aéroport officiel décrit des liaisons ferroviaires régulières entre les deux points, mais il convient de choisir clairement votre point de départ.</p>
-                        <p>Si vous poursuivez en train depuis l’aéroport avant de rejoindre la gare centrale, indiquez cette étape dans votre message. Elle n’est pas incluse dans la demande de transfert routier sauf si vous la décrivez explicitement comme partie de votre programme.</p>
+                        <figure class="tzr-departure-media">
+                            <img src="<?= e(asset('images/zurich-hb-city-chauffeur.webp')) ?>" alt="Transfert privé depuis Zurich centre ou hôtel vers Chamonix-Mont-Blanc" style="width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0;">
+                            <span class="tzr-departure-label">ZURICH HB · CENTRE-VILLE</span>
+                        </figure>
+                        <div class="tzr-departure-body">
+                            <p class="tzr-departure-kicker">Centre-ville ou adresse</p>
+                            <h3>Transfert depuis Zurich HB ou votre hôtel</h3>
+                            <p>Depuis un hôtel, un bureau ou une résidence zurichoise, communiquez l'adresse complète et l'heure de rendez-vous. Si votre programme comporte plusieurs adresses en ville, précisez laquelle correspond à la prise en charge. La sortie d'agglomération peut varier selon l'heure et la circulation : transmettez votre horaire plutôt qu'une estimation vague.</p>
+                            <ul>
+                                <li>Adresse de prise en charge exacte</li>
+                                <li>Horaire souhaité communiqué à l'avance</li>
+                                <li>Trajet vers Chamonix centre ou hôtel</li>
+                            </ul>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -115,23 +129,34 @@ $schemaExtra = [
 
         <section class="tzr-crossborder" aria-labelledby="tzr-crossborder-title">
             <div class="container">
-                <div class="tzr-section-head tzr-center">
-                    <span class="section-kicker">SUISSE – FRANCE</span>
-                    <h2 id="tzr-crossborder-title">Comprendre le trajet entre la Suisse et <em>Chamonix</em></h2>
-                    <p>Ce déplacement traverse la Suisse d’est en ouest avant d’entrer en France. Sa préparation dépend de l’itinéraire, des conditions de route et des documents de voyage des passagers.</p>
+                <!-- Alpine journey image + text two-column -->
+                <div class="tzr-alpine-journey" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:48px;">
+                    <div>
+                        <h2 class="tzr-section-head" style="font-family:var(--font-serif);font-size:28px;color:var(--charcoal);margin-bottom:16px;">
+                            <span class="section-kicker">SUISSE – FRANCE</span>
+                            Comprendre le trajet entre la Suisse et <em>Chamonix</em>
+                        </h2>
+                        <p>Ce déplacement traverse la Suisse d’est en ouest avant d’entrer en France. Sa préparation dépend de l’itinéraire, des conditions de route et des documents de voyage des passagers.</p>
+                        <p>La route mène de la Suisse vers la France en passant par des cols alpins majeurs. Selon la circulation, la météo et la saison, l'itinéraire peut emprunter le col de la Forclaz, le col des Montets ou passer par Martigny. Des contrôles frontaliers temporaires peuvent être en vigueur dans l'espace Schengen : prévoyez vos documents de voyage.</p>
+                        <p><strong>Itinéraires possibles :</strong> Martigny — col de la Forclaz — col des Montets. La route définitive est étudiée au moment du trajet, en tenant compte de l'état des routes alpines, de la météo et de la circulation.</p>
+                    </div>
+                    <figure style="width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;">
+                        <img src="<?= e(asset('images/zurich-chamonix-alpine-transfer.webp')) ?>" alt="Itinéraire alpin transfrontalier Suisse-Chamonix avec vues sur les cols et paysages de montagne" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+                    </figure>
                 </div>
+
                 <div class="tzr-practical-grid">
                     <article class="tzr-info-card">
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                         <h3>Un trajet transfrontalier</h3>
-                        <p>La Suisse et la France font partie de l’espace Schengen. Selon la <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-area/temporary-reintroduction-border-control_en" target="_blank" rel="noopener noreferrer">Commission européenne</a>, des contrôles peuvent être temporairement réintroduits aux frontières. Aucun passage sans contrôle n’est annoncé.</p>
+                        <p>La Suisse et la France font partie de l'espace Schengen. Selon la Commission européenne, des contrôles peuvent être temporairement réintroduits aux frontières. Aucun passage sans contrôle n'est annoncé.</p>
                         <p>Selon les dispositions en vigueur, prévoyez le temps nécessaire pour présenter vos documents. Le transfert reste organisé selon votre horaire, mais le déroulement du passage de frontière ne dépend pas de la réservation.</p>
                     </article>
                     <article class="tzr-info-card">
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 18h16M6 18 9 6h6l3 12M9 11h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                         <h3>Les axes alpins possibles</h3>
-                        <p>Le site officiel du tourisme de <a href="https://en.chamonix.com/plan-my-stay/usual-information-services/how-to-get-here" target="_blank" rel="noopener noreferrer">Chamonix</a> décrit un accès depuis la Suisse par Martigny, le col de la Forclaz et le col des Montets. D’autres itinéraires peuvent être retenus selon la circulation, la saison et les conditions de circulation.</p>
-                        <p>Le parcours définitif est étudié au moment du trajet, en tenant compte de l’état des routes alpines. Si vous souhaitez passer par une localité précise, indiquez-la comme étape volontaire : elle ne sera pas ajoutée sans accord.</p>
+                        <p>Le site officiel du tourisme de Chamonix décrit un accès depuis la Suisse par Martigny, le col de la Forclaz et le col des Montets. D'autres itinéraires peuvent être retenus selon la circulation, la saison et les conditions de circulation.</p>
+                        <p>Le parcours définitif est étudié au moment du trajet, en tenant compte de l'état des routes alpines. Si vous souhaitez passer par une localité précise, indiquez-la comme étape volontaire : elle ne sera pas ajoutée sans accord.</p>
                     </article>
                     <article class="tzr-info-card">
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
@@ -160,11 +185,12 @@ $schemaExtra = [
                     <p>Votre destination peut se trouver à Chamonix centre, aux Houches, à Servoz, à Argentière ou dans un hameau environnant. Indiquez le village, la rue et le type d’hébergement : chalet, hôtel ou résidence. Une adresse précise permet de situer le dépôt sur les derniers kilomètres de montagne.</p>
                     <p>Si votre séjour commence par le train, la gare de <a href="https://www.garesetconnexions.sncf/en/stations-services/chamonix-mont-blanc" target="_blank" rel="noopener noreferrer">Chamonix-Mont-Blanc</a> est référencée par la SNCF à 40 Place de la Gare. Précisez si vous souhaitez un dépôt à proximité ou une prise en charge en vallée pour un retour vers Zurich.</p>
                     <p>En hiver, l’accès aux hameaux peut être influencé par l’enneigement et les conditions de circulation. Mentionnez le nom du village et l’altitude approximative si votre hébergement se trouve hors du centre : ces détails aident à situer la dernière portion du trajet.</p>
-                    <ul class="tzr-arrival-list">
-                        <li>Chamonix-Mont-Blanc et ses quartiers</li>
-                        <li>Les Houches, Servoz et Argentière</li>
-                        <li>Hameaux et adresses de chalet à préciser</li>
-                    </ul>
+                    <div class="tzr-destinations">
+                        <span>Chamonix centre</span>
+                        <span>Les Houches</span>
+                        <span>Argentière</span>
+                        <span>Servoz</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -174,32 +200,36 @@ $schemaExtra = [
                 <div class="tzr-section-head tzr-center">
                     <span class="section-kicker">AVANT LA DEMANDE</span>
                     <h2 id="tzr-prepare-title">Préparer votre transfert Zurich Chamonix</h2>
-                    <p>Quelques informations suffisent pour décrire votre trajet. Plus elles sont précises, plus l’organisation peut être étudiée clairement.</p>
+                    <p>Quelques informations suffisent pour décrire votre trajet. Plus elles sont précises, plus l'organisation peut être étudiée clairement.</p>
                 </div>
                 <div class="tzr-prepare-grid">
-                    <article class="tzr-info-card">
+                    <article class="tzr-info-card" style="overflow:hidden;border-radius:16px;">
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-                        <h3>Adresse exacte</h3>
-                        <p>Indiquez le point de départ à Zurich et l’adresse de dépôt dans la vallée. Ajoutez un repère si le lieu est difficile à situer ou si plusieurs établissements partagent le même nom.</p>
+                        <h3 style="padding:12px 0 8px 0;">Adresse exacte</h3>
+                        <p style="padding:0 16px 12px 16px;">Indiquez le point de départ à Zurich et l'adresse de dépôt dans la vallée. Ajoutez un repère si le lieu est difficile à situer ou si plusieurs établissements partagent le même nom.</p>
                     </article>
-                    <article class="tzr-info-card">
+                    <article class="tzr-info-card" style="overflow:hidden;border-radius:16px;">
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-                        <h3>Date et horaire</h3>
-                        <p>Précisez la date de voyage et l’heure souhaitée. Pour un vol ou un train, ajoutez les informations de transport dont vous disposez, sans présumer d’une prise en charge automatiquement ajustée.</p>
+                        <h3 style="padding:12px 0 8px 0;">Date et horaire</h3>
+                        <p style="padding:0 16px 12px 16px;">Précisez la date de voyage et l'heure souhaitée. Pour un vol ou un train, ajoutez les informations de transport dont vous disposez, sans présumer d'une prise en charge automatiquement ajustée.</p>
                     </article>
-                    <article class="tzr-info-card">
+                    <article class="tzr-info-card" style="overflow:hidden;border-radius:16px;">
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 1a2.5 2.5 0 1 0 0-5M3 19c0-2.8 2.2-5 5-5h2c2.8 0 5 2.2 5 5M16 14c1.7 0 3.3.8 4.3 2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-                        <h3>Passagers et bagages</h3>
-                        <p>Communiquez le nombre de voyageurs, le nombre de valises et les objets volumineux. Comparez ensuite les capacités indiquées pour chaque véhicule de la flotte.</p>
+                        <h3 style="padding:12px 0 8px 0;">Passagers et bagages</h3>
+                        <p style="padding:0 16px 12px 16px;">Communiquez le nombre de voyageurs, le nombre de valises et les objets volumineux. Comparez ensuite les capacités indiquées pour chaque véhicule de la flotte.</p>
                     </article>
-                    <article class="tzr-info-card">
+                    <article class="tzr-info-card" style="overflow:hidden;border-radius:16px;">
                         <span class="tzr-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v18M3 12h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-                        <h3>Besoins particuliers</h3>
-                        <p>Signalez un siège enfant, un équipement sportif ou un besoin d’aide à la montée à bord. La réponse adaptée est examinée après réception de votre demande et selon le véhicule retenu.</p>
-<p>Notez que les conditions de prise en charge (temps d’attente, inclusion des péages et stationnement, langues du chauffeur, véhicule adapté sur demande) dépendent des conditions spécifiques de votre réservation.</p>
+                        <h3 style="padding:12px 0 8px 0;">Besoins particuliers</h3>
+                        <p style="padding:0 16px 12px 16px;">Signalez un siège enfant, un équipement sportif ou un besoin d'aide à la montée à bord. La réponse adaptée est examinée après réception de votre demande et selon le véhicule retenu.</p>
                     </article>
                 </div>
-                <p class="tzr-prepare-note">Après l’envoi, une demande peut nécessiter une précision sur le nombre de bagages, l’adresse de dépôt ou l’horaire. Répondez avec les éléments dont vous disposez : ils servent à préparer le trajet et à vérifier la disponibilité. Si votre programme change, signalez-le avant le départ plutôt que de supposer une modification tacite.</p>
+                <p style="margin:24px 16px 0 16px;padding:0;font-family:var(--font-sans);font-size:14px;line-height:1.6;color:var(--charcoal);">
+                    Notez que les conditions de prise en charge (temps d'attente, inclusion des péages et stationnement, langues du chauffeur, véhicule adapté sur demande) dépendent des conditions spécifiques de votre réservation.
+                </p>
+                <p class="tzr-prepare-note" style="margin:24px 16px;font-size:13px;line-height:1.5;color:var(--slate-text);">
+                    Après l'envoi, une demande peut nécessiter une précision sur le nombre de bagages, l'adresse de dépôt ou l'horaire. Répondez avec les éléments dont vous disposez : ils servent à préparer le trajet et à vérifier la disponibilité. Si votre programme change, signalez-le avant le départ plutôt que de supposer une modification tacite.
+                </p>
             </div>
         </section>
 

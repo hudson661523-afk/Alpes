@@ -412,6 +412,18 @@ $schemaExtra = [
                         <summary>Comment préciser les bagages et les équipements sportifs ?</summary>
                         <p>Indiquez le nombre de valises, leurs dimensions approximatives et les équipements prévus : skis, snowboards, vélos ou matériel volumineux. Comparez ensuite les capacités affichées pour chaque véhicule et signalez tout besoin particulier avant la confirmation.</p>
                     </details>
+                    <details class="tzr-faq-item">
+                        <summary>Que se passe-t-il en cas de retard de vol à l'aéroport de Zurich ?</summary>
+                        <p>Si votre vol arrive en retard, communiquez la nouvelle heure d'arrivée dès que possible. L'organisation de votre prise en charge sera étudiée avec les informations mises à jour ; aucune adjustment implicite n'est annoncée. Communiquez votre numéro de téléphone pour permettre au chauffeur de vous joindre.</p>
+                    </details>
+                    <details class="tzr-faq-item">
+                        <summary>Peut-on modifier ou annuler une demande de transfert ?</summary>
+                        <p>Vous pouvez modifier ou annuler votre demande en contactant Alpes Transport par téléphone ou WhatsApp avant le départ. Les modifications sont étudiées en fonction de la disponibilité des véhicules. Annoncez tout changement aussi tôt que possible afin d'ajuster l'itinéraire ou le véhicule prévu.</p>
+                    </details>
+                    <details class="tzr-faq-item">
+                        <summary>Le service est-il disponible 24h/24 et 7j/7 ?</summary>
+                        <p>Oui. Alpes Transport assure des transferts 24 heures sur 24 et 7 jours sur 7 sur réservation. Pour un départ ou une arrivée à horaire décalé, indiquez la date et l'heure précises lors de votre demande afin que l'équipe puisse organiser la prise en charge dans ces conditions.</p>
+                    </details>
                 </div>
             </div>
         </section>

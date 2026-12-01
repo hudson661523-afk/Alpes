@@ -87,7 +87,7 @@ $schemaExtra = [
                     <p>Précisez le lieu exact de prise en charge. L’aéroport, le centre-ville et la gare centrale sont des points distincts : les distinguer évite toute confusion lors de la préparation du trajet.</p>
                 </div>
 
-                <div class="tzr-departure-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;">
+                <div class="tzr-departure-grid" style="display:grid;gap:24px;width:100%;">
                     <!-- Card 1: Zurich Airport -->
                     <article class="tzr-departure-card">
                         <figure class="tzr-departure-media">
@@ -130,7 +130,7 @@ $schemaExtra = [
         <section class="tzr-crossborder" aria-labelledby="tzr-crossborder-title">
             <div class="container">
                 <!-- Alpine journey image + text two-column -->
-                <div class="tzr-alpine-journey" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:48px;">
+                <div class="tzr-alpine-journey" style="display:grid;gap:32px;margin-bottom:48px;">
                     <div>
                         <h2 class="tzr-section-head" style="font-family:var(--font-serif);font-size:28px;color:var(--charcoal);margin-bottom:16px;">
                             <span class="section-kicker">SUISSE – FRANCE</span>

@@ -3901,6 +3901,8 @@ p, h1, h2, h3 { margin-top: 0; }
   .tgc-step-num { font-size:34px; }
   .tgc-faq-item summary { padding:20px 30px 20px 0; font-size:14px; }
 }
+.page-transfert-geneve-chamonix .tgc-hero-title { max-width:520px; }
+.page-transfert-geneve-chamonix .tgc-intro h2 { max-width:100%; }
 @media (prefers-reduced-motion: reduce) {
   .tgc-route-card,.tgc-route-media img { transition:none; }
 }
@@ -4077,6 +4079,8 @@ p, h1, h2, h3 { margin-top: 0; }
   .tlc-step-num { font-size:34px; }
   .tlc-faq-item summary { padding:20px 30px 20px 0; font-size:14px; }
 }
+.page-transfert-lyon-chamonix .tlc-hero-title { max-width:520px; }
+.page-transfert-lyon-chamonix .tlc-intro h2 { max-width:100%; }
 @media (prefers-reduced-motion: reduce) {
   .tlc-feature,.tlc-hero-figure img,.tlc-intro-figure img,.tlc-feature-media img { transition:none; }
   .tlc-intro-figure:hover img,.tlc-feature:hover .tlc-feature-media img { transform:none; filter:none; }

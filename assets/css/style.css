@@ -5577,7 +5577,10 @@ p, h1, h2, h3 { margin-top: 0; }
 }
 .page-evenements-occasions .eos-visual-note{margin:10px 0 0;color:var(--slate);font-family:var(--font-sans);font-size:12px;line-height:1.5}
 .page-evenements-occasions .eos-prepare-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.2vw,28px)
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,2.2vw,28px)
+}
+.page-evenements-occasions @media (max-width:767px){
+  .eos-prepare-grid{grid-template-columns:minmax(0,1fr)}
 }
 .page-evenements-occasions .eos-prepare-card{
   min-width:0;padding:clamp(22px,2.2vw,28px);background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px
@@ -5599,7 +5602,10 @@ p, h1, h2, h3 { margin-top: 0; }
 
 /* FAQ */
 .page-evenements-occasions .eos-faq-grid{
-  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start
+}
+.page-evenements-occasions @media (max-width:767px){
+  .eos-faq-grid{grid-template-columns:minmax(0,1fr)}
 }
 .page-evenements-occasions .eos-faq-head{min-width:0}
 .page-evenements-occasions .eos-faq-head h2{
@@ -5653,10 +5659,15 @@ p, h1, h2, h3 { margin-top: 0; }
   display:inline-flex align-items-center justify-content-center
 }
 .page-evenements-occasions .eos-final-cta-content .final-cta-actions .btn{
-  width:100%;justify-content:center
+  width:auto;max-width:100%;min-width:200px;padding-inline:28px;
 }
 .page-evenements-occasions .eos-final-cta-content .final-cta-actions .btn:first-child{
   margin-right:16px
+}
+@media (max-width:767px){
+  .page-evenements-occasions .eos-final-cta-content .final-cta-actions .btn{
+    width:100%;min-width:auto;padding-inline:16px
+  }
 }
 @media (prefers-reduced-motion:reduce){
   .page-mariages-evenements .pme-intro-media img,

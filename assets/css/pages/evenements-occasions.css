@@ -339,3 +339,41 @@
   .page-mariages-evenements .eos-card-media img{transition:none}
   .page-mariages-evenements .eos-card:hover .eos-card-media img{transform:none}
 }
+
+/* =====================================================
+   GUEST TRANSFER MOBILE FIX
+   ===================================================== */
+.page-evenements-occasions @media (max-width:767px){
+  .eos-invites-grid{
+    grid-template-columns:1fr
+  }
+  .eos-invites-copy{
+    order:1
+  }
+  .eos-invites-media{
+    order:2;
+    margin-top:clamp(24px,4vw,32px)
+  }
+}
+
+/* =====================================================
+   BOOKING PREPARATION MOBILE FIX
+   ===================================================== */
+.page-evenements-occasions @media (max-width:767px){
+  .eos-booking-grid{
+    grid-template-columns:1fr
+  }
+  .eos-prepare-grid{
+    grid-template-columns:1fr
+  }
+  .eos-prepare-card{
+    padding:22px
+  }
+  .eos-booking-actions{
+    justify-content:stretch
+  }
+  .eos-booking-actions .btn{
+    width:100%;
+    justify-content:center
+  }
+}

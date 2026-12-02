@@ -5091,7 +5091,26 @@ p, h1, h2, h3 { margin-top: 0; }
 }
 @media (max-width:1100px){
   .page-transfert-zurich-chamonix .tzr-alpine-journey{
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0,1fr);
+  }
+  .page-transfert-zurich-chamonix .tzr-alpine-journey figure{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    margin-inline:0;
+  }
+}
+@media (max-width:767px){
+  .page-transfert-zurich-chamonix .tzr-alpine-journey figure{
+    overflow:hidden;
+    border-radius:16px;
+    aspect-ratio:16/10;
+  }
+  .page-transfert-zurich-chamonix .tzr-alpine-journey figure img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
   }
 }
 .page-transfert-zurich-chamonix .tzr-why-card h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:700;line-height:1.45}

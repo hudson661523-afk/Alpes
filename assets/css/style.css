@@ -5145,3 +5145,182 @@ p, h1, h2, h3 { margin-top: 0; }
 @media (max-width:900px){.page-transfert-zurich-chamonix .tzr-intro-grid,.page-transfert-zurich-chamonix .tzr-arrival-grid,.page-transfert-zurich-chamonix .tzr-booking-grid,.page-transfert-zurich-chamonix .tzr-return-grid,.page-transfert-zurich-chamonix .tzr-faq-grid{grid-template-columns:1fr}.page-transfert-zurich-chamonix .tzr-related-inner{flex-direction:column;align-items:flex-start}.page-transfert-zurich-chamonix .tzr-related-links{justify-content:flex-start}}
 @media (max-width:700px){.page-transfert-zurich-chamonix .tzr-hero{min-height:auto;padding:148px 0 64px}.page-transfert-zurich-chamonix .tzr-hero-title{font-size:clamp(40px,11vw,54px);line-height:.98}.page-transfert-zurich-chamonix .tzr-breadcrumb{margin-bottom:18px}.page-transfert-zurich-chamonix .tzr-breadcrumb ol{font-size:10px;letter-spacing:.04em}.page-transfert-zurich-chamonix .tzr-hero-lead,.page-transfert-zurich-chamonix .tzr-intro-copy p,.page-transfert-zurich-chamonix .tzr-section-head p,.page-transfert-zurich-chamonix .tzr-arrival-copy p,.page-transfert-zurich-chamonix .tzr-booking-copy p,.page-transfert-zurich-chamonix .tzr-return-copy p,.page-transfert-zurich-chamonix .tzr-departure-card p:not(.tzr-card-label),.page-transfert-zurich-chamonix .tzr-info-card p,.page-transfert-zurich-chamonix .tzr-step-list p,.page-transfert-zurich-chamonix .tzr-panel-list li,.page-transfert-zurich-chamonix .tzr-why-card p,.page-transfert-zurich-chamonix .tzr-faq-item p,.page-transfert-zurich-chamonix .tzr-final-cta-content p{font-size:15px;line-height:1.85}.page-transfert-zurich-chamonix .tzr-hero-actions{flex-direction:column;align-items:stretch}.page-transfert-zurich-chamonix .tzr-departure-grid,.page-transfert-zurich-chamonix .tzr-practical-grid,.page-transfert-zurich-chamonix .tzr-prepare-grid,.page-transfert-zurich-chamonix .tzr-why-grid{grid-template-columns:1fr}.page-transfert-zurich-chamonix .tzr-intro h2,.page-transfert-zurich-chamonix .tzr-faq-head h2{font-size:clamp(28px,8.2vw,34px)}.page-transfert-zurich-chamonix .tzr-arrival-media,.page-transfert-zurich-chamonix .tzr-arrival-media img{min-height:280px}.page-transfert-zurich-chamonix .tzr-final-cta-content p{max-width:100%}.page-transfert-zurich-chamonix .tzr-hero-actions .btn,.page-transfert-zurich-chamonix .tzr-booking-actions .btn,.page-transfert-zurich-chamonix .final-cta-actions .btn{width:100%;justify-content:center}.page-transfert-zurich-chamonix .tzr-step-list h3{align-items:flex-start}.page-transfert-zurich-chamonix .tzr-step-list h3 .tzr-step-num{font-size:30px}.page-transfert-zurich-chamonix .tzr-faq-item summary{padding:20px 30px 20px 0;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.page-transfert-zurich-chamonix .tzr-arrival-media img{transition:none;transform:none}}
+
+/* =====================================================
+   VOYAGES POUR MARIAGES ET ÉVÉNEMENTS — page scoped
+   ===================================================== */
+.page-mariages-evenements{--pme-dark:#15191c;--pme-dark-soft:#1d2327;--pme-gold:#b99a64;--pme-gold-light:#d8c39a;--pme-gold-deep:#806536;--pme-cream:#f7f5f0;background:#111618;color:var(--text);font-family:var(--font-sans)}
+.page-mariages-evenements .site-header{position:absolute;top:0;left:0;right:0;background:transparent;border-bottom:1px solid rgba(255,255,255,.08)}
+.page-mariages-evenements .site-header.is-scrolled{position:fixed;background:rgba(21,25,28,.96)}
+.page-mariages-evenements .utility-bar{background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.08)}
+.page-mariages-evenements .utility-list a,.page-mariages-evenements .utility-note,.page-mariages-evenements .nav-link{color:rgba(255,255,255,.86)}
+.page-mariages-evenements .nav-link:hover,.page-mariages-evenements .nav-link:focus-visible,.page-mariages-evenements .nav-dropdown-toggle.is-active{color:var(--pme-gold-light)}
+.page-mariages-evenements .nav-toggle span{background:#fff}
+
+/* Hero */
+.page-mariages-evenements .pme-hero{position:relative;min-height:88vh;display:flex;align-items:end;padding:164px 0 84px;background:#0f1418;overflow:clip}
+.page-mariages-evenements .pme-hero-media,.page-mariages-evenements .pme-hero-overlay{position:absolute;inset:0}
+.page-mariages-evenements .pme-hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.78) brightness(.5)}
+.page-mariages-evenements .pme-hero-overlay{background:linear-gradient(90deg,rgba(10,14,17,.88) 0%,rgba(10,14,17,.62) 42%,rgba(10,14,17,.35) 100%),linear-gradient(180deg,rgba(10,14,17,.2) 0%,rgba(10,14,17,.1) 45%,rgba(10,14,17,.72) 100%)}
+.page-mariages-evenements .pme-hero-content{position:relative;z-index:2;width:100%}
+.page-mariages-evenements .pme-breadcrumb{margin-bottom:22px}
+.page-mariages-evenements .pme-breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;color:rgba(247,245,240,.72);font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.08em}
+.page-mariages-evenements .pme-breadcrumb a{color:rgba(247,245,240,.72);text-decoration:none;border-bottom:1px solid rgba(216,195,154,.4);padding-bottom:2px}
+.page-mariages-evenements .pme-breadcrumb a:hover,.page-mariages-evenements .pme-breadcrumb a:focus-visible{color:var(--pme-gold-light);border-bottom-color:var(--pme-gold-light)}
+.page-mariages-evenements .pme-breadcrumb li[aria-current="page"]{color:var(--pme-gold-light)}
+.page-mariages-evenements .pme-breadcrumb-sep{margin-right:8px;color:rgba(216,195,154,.7)}
+.page-mariages-evenements .pme-eyebrow{margin:0 0 18px;color:var(--pme-gold-light);font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+.page-mariages-evenements .pme-hero-title{max-width:900px;margin:0;color:#fff;font-family:var(--font-serif);font-size:clamp(46px,4.4vw,60px);font-weight:500;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+.page-mariages-evenements .pme-hero-title em{color:var(--pme-gold-light);font-style:italic;font-weight:400}
+.page-mariages-evenements .pme-hero-lead{max-width:650px;margin:28px 0 0;color:rgba(247,245,240,.84);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-mariages-evenements .pme-hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.page-mariages-evenements .pme-hero-actions .btn{min-height:52px}
+
+/* Shared section rhythm */
+.page-mariages-evenements .pme-intro,.page-mariages-evenements .pme-cards,.page-mariages-evenements .pme-venues,.page-mariages-evenements .pme-booking,.page-mariages-evenements .pme-faq,.page-mariages-evenements .pme-related{padding:clamp(72px,8vw,112px) 0}
+.page-mariages-evenements .pme-intro,.page-mariages-evenements .pme-venues,.page-mariages-evenements .pme-faq{background:var(--pme-cream)}
+.page-mariages-evenements .pme-cards,.page-mariages-evenements .pme-booking,.page-mariages-evenements .pme-related{background:#fff}
+.page-mariages-evenements .section-kicker{color:var(--pme-gold-deep)}
+.page-mariages-evenements .pme-intro h2,.page-mariages-evenements .pme-section-head h2,.page-mariages-evenements .pme-venues h2,.page-mariages-evenements .pme-faq h2,.page-mariages-evenements .pme-related h2{min-width:0;margin:0;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(34px,3.8vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.page-mariages-evenements .pme-intro h2 em,.page-mariages-evenements .pme-section-head h2 em,.page-mariages-evenements .pme-venues h2 em,.page-mariages-evenements .pme-faq h2 em,.page-mariages-evenements .pme-related h2 em{color:var(--pme-gold-deep);font-style:italic;font-weight:400}
+.page-mariages-evenements .pme-section-head{max-width:760px;margin:0 0 clamp(36px,4.5vw,52px)}
+.page-mariages-evenements .pme-section-head p{margin:16px 0 0;max-width:64ch;color:var(--slate-text);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-mariages-evenements .pme-section-head--center{margin-left:auto;margin-right:auto;text-align:center}
+.page-mariages-evenements .pme-section-head--center .section-kicker{justify-content:center}
+.page-mariages-evenements .pme-section-head--center .section-kicker::after{content:'';width:28px;height:1px;background:rgba(185,154,100,.55)}
+.page-mariages-evenements .pme-section-head--center p{margin-left:auto;margin-right:auto}
+
+/* Intro */
+.page-mariages-evenements .pme-intro{background:#f7f4ef}
+.page-mariages-evenements .pme-intro-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start}
+.page-mariages-evenements .pme-intro-head,.page-mariages-evenements .pme-intro-copy{min-width:0;width:100%}
+.page-mariages-evenements .pme-intro-head{position:sticky;top:120px;align-self:start}
+.page-mariages-evenements .pme-intro h2{max-width:14ch;margin-top:18px}
+.page-mariages-evenements .pme-rule{display:block;width:56px;height:1px;margin-top:28px;background:linear-gradient(90deg,var(--pme-gold),rgba(185,154,100,.2))}
+.page-mariages-evenements .pme-intro-media{margin:28px 0 0;width:100%;max-width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:rgba(21,25,28,.06);line-height:0}
+.page-mariages-evenements .pme-intro-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease}
+.page-mariages-evenements .pme-intro-media:hover img{transform:scale(1.04)}
+.page-mariages-evenements .pme-visual-note{margin:10px 0 0;color:var(--slate);font-family:var(--font-sans);font-size:12px;line-height:1.5}
+.page-mariages-evenements .pme-intro-copy p{min-width:0;margin:0 0 18px;max-width:64ch;color:var(--slate-text);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-mariages-evenements .pme-intro-copy p:last-child{margin-bottom:0}
+
+/* Wedding cards */
+.page-mariages-evenements .pme-cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.5vw,32px)}
+.page-mariages-evenements .pme-card{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px;overflow:hidden}
+.page-mariages-evenements .pme-card-media{margin:0;width:100%;max-width:100%;aspect-ratio:16/10;overflow:hidden;background:#e9e4da;line-height:0}
+.page-mariages-evenements .pme-card-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease}
+.page-mariages-evenements .pme-card:hover .pme-card-media img{transform:scale(1.04)}
+.page-mariages-evenements .pme-card-body{display:flex;flex-direction:column;gap:0;padding:clamp(24px,3vw,32px)}
+.page-mariages-evenements .pme-card-kicker{margin:0 0 10px;color:var(--pme-gold-deep);font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.page-mariages-evenements .pme-card h3{margin:0 0 12px;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+.page-mariages-evenements .pme-card-body p{margin:0 0 14px;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85}
+.page-mariages-evenements .pme-card-body p:last-child{margin-bottom:0}
+
+/* Venues */
+.page-mariages-evenements .pme-venues-media{margin:0 auto clamp(28px,3.5vw,40px);width:100%;max-width:min(100%,860px);aspect-ratio:16/7;border-radius:16px;overflow:hidden;background:#e9e4da;line-height:0}
+.page-mariages-evenements .pme-venues-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.page-mariages-evenements .pme-venues-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.page-mariages-evenements .pme-venue-card{min-width:0;padding:24px;background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px}
+.page-mariages-evenements .pme-venue-card h3{margin:0 0 10px;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:700;line-height:1.45}
+.page-mariages-evenements .pme-venue-card p{margin:0;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85}
+.page-mariages-evenements .pme-venues-note{margin:28px 0 0;max-width:70ch;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85}
+.page-mariages-evenements .pme-venues-note a{color:var(--pme-gold-deep);text-decoration:underline;text-decoration-color:rgba(185,154,100,.45);text-underline-offset:3px}
+.page-mariages-evenements .pme-venues-note a:hover,.page-mariages-evenements .pme-venues-note a:focus-visible{color:var(--charcoal);text-decoration-color:var(--pme-gold)}
+
+/* Dark feature */
+.page-mariages-evenements .pme-feature{position:relative;padding:clamp(78px,8vw,116px) 0;background:radial-gradient(900px 440px at 12% 0%,rgba(185,154,100,.12),transparent 65%),linear-gradient(180deg,#131a1f 0%,#0f1519 100%);background-color:#0f1519;color:var(--warm-white);overflow:clip}
+.page-mariages-evenements .pme-feature::before{content:'';position:absolute;inset:0;pointer-events:none;border-top:1px solid rgba(185,154,100,.18)}
+.page-mariages-evenements .pme-feature-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(32px,5vw,72px);align-items:center}
+.page-mariages-evenements .pme-feature-media{min-width:0;margin:0;width:100%;max-width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid rgba(185,154,100,.2);background:#0d1215;line-height:0}
+.page-mariages-evenements .pme-feature-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.9) brightness(.85)}
+.page-mariages-evenements .pme-feature-copy{min-width:0}
+.page-mariages-evenements .pme-feature .section-kicker{color:var(--pme-gold-light)}
+.page-mariages-evenements .pme-feature h2{margin:18px 0 0;max-width:16ch;color:var(--warm-white);font-family:var(--font-serif);font-size:clamp(34px,3.8vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.page-mariages-evenements .pme-feature h2 em{color:var(--pme-gold-light);font-style:italic;font-weight:400}
+.page-mariages-evenements .pme-feature-copy p{margin:20px 0 0;max-width:58ch;color:rgba(247,245,240,.82);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-mariages-evenements .pme-feature-list{display:grid;gap:12px;margin:28px 0 0;padding:24px 0 0;list-style:none;border-top:1px solid rgba(216,195,154,.22)}
+.page-mariages-evenements .pme-feature-list li{display:flex;align-items:flex-start;gap:12px;color:rgba(247,245,240,.88);font-family:var(--font-sans);font-size:14px;line-height:1.7}
+.page-mariages-evenements .pme-feature-dot{flex:0 0 8px;width:8px;height:8px;margin-top:.55em;border-radius:50%;background:var(--pme-gold)}
+
+/* Booking preparation */
+.page-mariages-evenements .pme-prepare-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.page-mariages-evenements .pme-prepare-card{min-width:0;padding:clamp(22px,2.2vw,28px);background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px}
+.page-mariages-evenements .pme-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:16px;border-radius:50%;background:rgba(185,154,100,.12);color:var(--pme-gold-deep);flex:0 0 44px}
+.page-mariages-evenements .pme-icon svg{width:22px;height:22px}
+.page-mariages-evenements .pme-prepare-card h3{margin:0 0 10px;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:700;line-height:1.45}
+.page-mariages-evenements .pme-prepare-card p{margin:0;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85}
+.page-mariages-evenements .pme-booking-actions{display:flex;justify-content:center;margin-top:clamp(30px,4vw,42px)}
+.page-mariages-evenements .pme-booking-note{margin:18px auto 0;max-width:72ch;color:var(--slate-text);font-family:var(--font-sans);font-size:13px;line-height:1.75;text-align:center}
+
+/* FAQ */
+.page-mariages-evenements .pme-faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.page-mariages-evenements .pme-faq-head{min-width:0}
+.page-mariages-evenements .pme-faq-head h2{max-width:14ch}
+.page-mariages-evenements .pme-faq-head p{margin:18px 0 0;max-width:40ch;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.9}
+.page-mariages-evenements .pme-faq-list{min-width:0;border-top:1px solid rgba(21,25,28,.12)}
+.page-mariages-evenements .pme-faq-item{border-bottom:1px solid rgba(21,25,28,.12)}
+.page-mariages-evenements .pme-faq-item summary{list-style:none;cursor:pointer;position:relative;padding:22px 44px 22px 0;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:600;line-height:1.5}
+.page-mariages-evenements .pme-faq-item summary::-webkit-details-marker{display:none}
+.page-mariages-evenements .pme-faq-item summary::after{content:'+';position:absolute;right:0;top:20px;color:var(--pme-gold-deep);font-size:24px;line-height:1}
+.page-mariages-evenements .pme-faq-item[open] summary::after{content:'–'}
+.page-mariages-evenements .pme-faq-item summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.page-mariages-evenements .pme-faq-item p{margin:0 0 22px;max-width:68ch;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85}
+
+/* Related */
+.page-mariages-evenements .pme-related-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
+.page-mariages-evenements .pme-related-head{min-width:0;max-width:520px}
+.page-mariages-evenements .pme-related h2{font-size:clamp(28px,3vw,38px)}
+.page-mariages-evenements .pme-related-head p{margin:14px 0 0;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85}
+.page-mariages-evenements .pme-related-links{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:flex-end;max-width:640px}
+.page-mariages-evenements .pme-related-links .service-link{color:var(--pme-gold-deep);border-bottom-color:rgba(128,101,54,.45);font-family:var(--font-sans);font-size:14px;font-weight:600}
+.page-mariages-evenements .pme-related-links .service-link:hover,.page-mariages-evenements .pme-related-links .service-link:focus-visible{color:var(--charcoal);border-bottom-color:var(--pme-gold-deep)}
+.page-mariages-evenements .pme-related-links .service-link span{color:currentColor}
+
+/* Final CTA */
+.page-mariages-evenements .pme-final-cta .final-cta-overlay{background:linear-gradient(90deg,rgba(21,25,28,.86),rgba(21,25,28,.56))}
+.page-mariages-evenements .pme-final-cta .section-kicker{color:var(--pme-gold-light)}
+.page-mariages-evenements .pme-final-cta-content h2{max-width:none;color:var(--warm-white)}
+.page-mariages-evenements .pme-final-cta-content p{max-width:680px;width:100%;margin-inline:0;color:rgba(247,245,240,.86);font-family:var(--font-sans);font-size:16px;line-height:1.9}
+.page-mariages-evenements .pme-final-cta-content .final-cta-actions{justify-content:flex-start}
+
+/* Tablet */
+@media (max-width:1100px){
+  .page-mariages-evenements .pme-venues-grid,.page-mariages-evenements .pme-prepare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page-mariages-evenements .pme-related-inner{flex-direction:column;align-items:flex-start}
+  .page-mariages-evenements .pme-related-links{justify-content:flex-start;max-width:100%}
+}
+@media (max-width:1023px){
+  .page-mariages-evenements .pme-intro-grid,.page-mariages-evenements .pme-feature-grid,.page-mariages-evenements .pme-faq-grid{grid-template-columns:1fr}
+  .page-mariages-evenements .pme-intro-head{position:static;max-width:720px}
+  .page-mariages-evenements .pme-intro h2,.page-mariages-evenements .pme-faq-head h2{max-width:18ch}
+}
+@media (max-width:900px){
+  .page-mariages-evenements .pme-cards-grid{grid-template-columns:1fr}
+}
+/* Mobile */
+@media (max-width:767px){
+  .page-mariages-evenements .pme-hero{min-height:auto;padding:148px 0 64px}
+  .page-mariages-evenements .pme-hero-title{font-size:clamp(34px,10.4vw,48px);line-height:1.02}
+  .page-mariages-evenements .pme-breadcrumb{margin-bottom:18px}
+  .page-mariages-evenements .pme-breadcrumb ol{font-size:10px;letter-spacing:.04em}
+  .page-mariages-evenements .pme-hero-lead,.page-mariages-evenements .pme-intro-copy p,.page-mariages-evenements .pme-section-head p,.page-mariages-evenements .pme-card-body p,.page-mariages-evenements .pme-venue-card p,.page-mariages-evenements .pme-venues-note,.page-mariages-evenements .pme-feature-copy p,.page-mariages-evenements .pme-prepare-card p,.page-mariages-evenements .pme-faq-head p,.page-mariages-evenements .pme-faq-item p,.page-mariages-evenements .pme-related-head p,.page-mariages-evenements .pme-final-cta-content p{font-size:15px;line-height:1.85}
+  .page-mariages-evenements .pme-hero-lead{max-width:100%}
+  .page-mariages-evenements .pme-hero-actions{flex-direction:column;align-items:stretch}
+  .page-mariages-evenements .pme-hero-actions .btn{width:100%;justify-content:center}
+  .page-mariages-evenements .pme-intro,.page-mariages-evenements .pme-cards,.page-mariages-evenements .pme-venues,.page-mariages-evenements .pme-booking,.page-mariages-evenements .pme-faq,.page-mariages-evenements .pme-feature,.page-mariages-evenements .pme-related{padding:64px 0}
+  .page-mariages-evenements .pme-intro h2,.page-mariages-evenements .pme-section-head h2,.page-mariages-evenements .pme-feature h2,.page-mariages-evenements .pme-faq-head h2,.page-mariages-evenements .pme-related h2{max-width:100%;font-size:clamp(28px,8.2vw,34px)}
+  .page-mariages-evenements .pme-venues-grid,.page-mariages-evenements .pme-prepare-grid{grid-template-columns:1fr}
+  .page-mariages-evenements .pme-card-body,.page-mariages-evenements .pme-venue-card,.page-mariages-evenements .pme-prepare-card{padding:22px}
+  .page-mariages-evenements .pme-intro-media{aspect-ratio:16/10}
+  .page-mariages-evenements .pme-venues-media{aspect-ratio:16/9}
+  .page-mariages-evenements .pme-feature-media{aspect-ratio:16/10}
+  .page-mariages-evenements .pme-faq-item summary{padding:20px 30px 20px 0;font-size:15px}
+  .page-mariages-evenements .pme-booking-actions{justify-content:stretch}
+  .page-mariages-evenements .pme-booking-actions .btn{width:100%;justify-content:center}
+  .page-mariages-evenements .pme-final-cta-content .final-cta-actions .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .page-mariages-evenements .pme-intro-media img,
+  .page-mariages-evenements .pme-card-media img{transition:none}
+  .page-mariages-evenements .pme-card:hover .pme-card-media img{transform:none}
+}

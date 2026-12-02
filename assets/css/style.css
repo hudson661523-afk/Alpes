@@ -5378,13 +5378,15 @@ p, h1, h2, h3 { margin-top: 0; }
   background:#f7f4ef
 }
 .page-evenements-occasions .eos-intro-grid{
-  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start
 }
 .page-evenements-occasions .eos-intro-head,.page-evenements-occasions .eos-intro-copy{min-width:0;width:100%}
 .page-evenements-occasions .eos-intro-head{
   position:sticky;top:120px;align-self:start
 }
-.page-evenements-occasions .eos-intro h2{max-width:14ch;margin-top:18px}
+.page-evenements-occasions .eos-intro h2{
+  min-width:0;margin:0 0 18px;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(38px,4.2vw,52px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance
+}
 .page-evenements-occasions .eos-rule{
   display:block;width:56px;height:1px;margin-top:28px;background:linear-gradient(90deg,var(--gold),rgba(185,154,100,.2))
 }
@@ -5447,7 +5449,10 @@ p, h1, h2, h3 { margin-top: 0; }
 .page-evenements-occasions @media (max-width:1023px){
   .eos-intro-grid,.eos-feature-grid,.eos-faq-grid{grid-template-columns:1fr}
   .eos-intro-head{position:static;max-width:720px}
-  .eos-intro h2,.eos-faq-head h2{max-width:18ch}
+  .page-evenements-occasions .eos-intro h2{max-width:100%}
+.page-evenements-occasions .eos-faq-head h2{
+  min-width:0;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(34px,4vw,48px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance
+}
 }
 .page-evenements-occasions @media (max-width:900px){
   .eos-cards-grid{grid-template-columns:1fr}
@@ -5496,7 +5501,7 @@ p, h1, h2, h3 { margin-top: 0; }
 }
 .page-evenements-occasions .eos-feature .section-kicker{color:var(--pme-gold-light)}
 .page-evenements-occasions .eos-feature h2{
-  margin:18px 0 0;max-width:16ch;color:var(--warm-white);font-family:var(--font-serif);font-size:clamp(34px,3.8vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance
+  margin:18px 0 0;color:var(--warm-white);font-family:var(--font-serif);font-size:clamp(34px,3.8vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance
 }
 .page-evenements-occasions .eos-feature h2 em{
   color:var(--gold-light);font-style:italic;font-weight:400
@@ -5533,7 +5538,7 @@ p, h1, h2, h3 { margin-top: 0; }
 }
 .page-evenements-occasions .eos-visual-note{margin:10px 0 0;color:var(--slate);font-family:var(--font-sans);font-size:12px;line-height:1.5}
 .page-evenements-occasions .eos-prepare-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.2vw,28px)
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.2vw,28px)
 }
 .page-evenements-occasions .eos-prepare-card{
   min-width:0;padding:clamp(22px,2.2vw,28px);background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px
@@ -5558,7 +5563,9 @@ p, h1, h2, h3 { margin-top: 0; }
   display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start
 }
 .page-evenements-occasions .eos-faq-head{min-width:0}
-.page-evenements-occasions .eos-faq-head h2{max-width:14ch}
+.page-evenements-occasions .eos-faq-head h2{
+  min-width:0;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(34px,4vw,48px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance
+}
 .page-evenements-occasions .eos-faq-head p{margin:18px 0 0;max-width:40ch;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.9}
 .page-evenements-occasions .eos-faq-list{min-width:0;border-top:1px solid rgba(21,25,28,.12)}
 .page-evenements-occasions .eos-faq-item{border-bottom:1px solid rgba(21,25,28,.12)}

@@ -348,7 +348,7 @@ $schemaExtra = [
                     </details>
                     <details class="pme-faq-item">
                         <summary>Peut-on prévoir plusieurs véhicules pour un mariage ?</summary>
-                        <p>Un transport mariage Chamonix peut concerner plusieurs groupes, par exemple les mariés, leurs proches et les invités. Le nombre de véhicules dépend du nombre de passagers, des bagages, des adresses et des horaires. Indiquez chaque groupe séparément : la demande est étudiée en fonction du programme et des disponibilités.</p>
+                        <p>Votre mariage à Chamonix peut concerner plusieurs groupes, par exemple les mariés, leurs proches et les invités. Le nombre de véhicules dépend du nombre de passagers, des bagages, des adresses et des horaires. Indiquez chaque groupe séparément : la demande est étudiée en fonction du programme et des disponibilités.</p>
                     </details>
                     <details class="pme-faq-item">
                         <summary>Peut-on modifier ou annuler une réservation ?</summary>

@@ -24,28 +24,28 @@ return [
 
     'home_url'    => '/',
     'booking_url' => 'https://alpestransport.fr/reserver-en-ligne/',
-    'about_url'   => 'https://alpestransport.fr/a-propos-de-nous/',
-    'contact_url' => 'https://alpestransport.fr/contacter-nous/',
-    'itineraries_url' => 'https://alpestransport.fr/options-itineraires-turin-aoste-annecy-geneve/',
-    'cookie_policy_url' => 'https://alpestransport.fr/cookie-policy-eu/',
+    'about_url'   => '/a-propos-de-nous/',
+    'contact_url' => '/contacter-nous/',
+    'itineraries_url' => '/options-itineraires-turin-aoste-annecy-geneve/',
+    'cookie_policy_url' => '/cookie-policy-eu/',
 
     'services' => [
-        ['label' => 'Transferts Aéroport', 'url' => 'https://alpestransport.fr/transferts-aeroport/'],
-        ['label' => 'Service de Chauffeur Privé', 'url' => 'https://alpestransport.fr/service-de-chauffeur-prive/'],
-        ['label' => 'Événements & Occasions Spéciales', 'url' => 'https://alpestransport.fr/evenements-occasions-speciales/'],
+        ['label' => 'Transferts Aéroport', 'url' => '/transferts-aeroport/'],
+        ['label' => 'Service de Chauffeur Privé', 'url' => '/service-de-chauffeur-prive/'],
+        ['label' => 'Événements & Occasions Spéciales', 'url' => '/evenements-occasions-speciales/'],
         ['label' => 'Service Touristique', 'url' => '/service-touristique/'],
         ['label' => 'Voyages d’Affaires', 'url' => '/voyages-daffaires/'],
-        ['label' => 'Voyages pour Mariages et Événements', 'url' => 'https://alpestransport.fr/voyages-pour-mariages-et-evenements/'],
+        ['label' => 'Voyages pour Mariages et Événements', 'url' => '/voyages-pour-mariages-et-evenements/'],
     ],
 
     'destinations' => [
         ['label' => 'Toutes les destinations', 'url' => '/destinations/'],
-        ['label' => 'Genève & Aéroport GVA', 'url' => 'https://alpestransport.fr/transfert-geneve-chamonix/'],
-        ['label' => 'Lyon', 'url' => 'https://alpestransport.fr/transfert-lyon-chamonix/'],
-        ['label' => 'Milan', 'url' => 'https://alpestransport.fr/transfert-milan-chamonix/'],
-        ['label' => 'Zurich', 'url' => 'https://alpestransport.fr/transfert-zurich-chamonix/'],
-        ['label' => 'Turin & Aoste', 'url' => 'https://alpestransport.fr/turin-aoste-italie/'],
-        ['label' => 'Tous les itinéraires', 'url' => 'https://alpestransport.fr/options-itineraires-turin-aoste-annecy-geneve/'],
+        ['label' => 'Genève & Aéroport GVA', 'url' => '/transfert-geneve-chamonix/'],
+        ['label' => 'Lyon', 'url' => '/transfert-lyon-chamonix/'],
+        ['label' => 'Milan', 'url' => '/transfert-milan-chamonix/'],
+        ['label' => 'Zurich', 'url' => '/transfert-zurich-chamonix/'],
+        ['label' => 'Turin & Aoste', 'url' => '/turin-aoste-italie/'],
+        ['label' => 'Tous les itinéraires', 'url' => '/options-itineraires-turin-aoste-annecy-geneve/'],
     ],
 
     'footer_destinations' => [

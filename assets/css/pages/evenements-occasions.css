@@ -1,8 +1,7 @@
 /* =====================================================
    EVENEMENTS & OCCASIONS SPECIALES — page-specific
    Design template: approved Wedding page (voyages-pour-mariages-et-evenements)
-   ===================================================== */
-
+  ===================================================== */
 /* Page token overrides for Events */
 .page-evenements-occasions{
   --pme-dark:#15191c;
@@ -14,327 +13,329 @@
 }
 
 /* Hero */
-.page-evenements-occasions .pme-hero{
+.page-evenements-occasions .eos-hero{
   position:relative;min-height:88vh;display:flex;align-items:end;padding:164px 0 84px;background:#0f1418;overflow:clip
 }
-.page-evenements-occasions .pme-hero-media,.page-evenements-occasions .pme-hero-overlay{
+.page-evenements-occasions .eos-hero-media,.page-evenements-occasions .eos-hero-overlay{
   position:absolute;inset:0
 }
-.page-evenements-occasions .pme-hero-media img{
+.page-evenements-occasions .eos-hero-media img{
   display:block;width:100%;height:100%;object-fit:cover;object-position:center
 }
-.page-evenements-occasions .pme-hero-overlay{
-  background:linear-gradient(90deg,rgba(10,14,17,.88) 0%,rgba(10,14,17,.62) 42%,rgba(10,14,17,.35) 100%),linear-gradient(180deg,rgba(10,14,17,.2) 0%,rgba(10,14,17,.1) 45%,rgba(10,14,17,.72) 100%)
+.page-evenements-occasions .eos-hero-overlay{
+  background:linear-gradient(90deg,rgba(15,25,28,.88) 0%,rgba(15,25,28,.62) 42%,rgba(15,25,28,.35) 100%),linear-gradient(180deg,rgba(15,25,28,.2) 0%,rgba(15,25,28,.1) 45%,rgba(15,25,28,.72) 100%)
 }
-.page-evenements-occasions .pme-hero-content{
+.page-evenements-occasions .eos-hero-content{
   position:relative;z-index:2;width:100%
 }
-.page-evenements-occasions .pme-breadcrumb{
+.page-evenements-occasions .eos-breadcrumb{
   margin-bottom:22px
 }
-.page-evenements-occasions .pme-breadcrumb ol{
+.page-evenements-occasions .eos-breadcrumb ol{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;color:rgba(247,245,240,.72);font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.08em
 }
-.page-evenements-occasions .pme-breadcrumb a{
+.page-evenements-occasions .eos-breadcrumb a{
   color:rgba(247,245,240,.72);text-decoration:none;border-bottom:1px solid rgba(216,195,154,.4);padding-bottom:2px
 }
-.page-evenements-occasions .pme-breadcrumb a:hover,.page-evenements-occasions .pme-breadcrumb a:focus-visible{
-  color:var(--pme-gold-light);border-bottom-color:var(--pme-gold-light)
+.page-evenements-occasions .eos-breadcrumb a:hover,.page-evenements-occasions .eos-breadcrumb a:focus-visible{
+  color:var(--gold-light);border-bottom-color:var(--gold-light)
 }
-.page-evenements-occasions .pme-breadcrumb li[aria-current="page"]{
-  color:var(--pme-gold-light)
+.page-evenements-occasions .eos-breadcrumb li[aria-current="page"]{
+  color:var(--gold-light)
 }
-.page-evenements-occasions .pme-breadcrumb-sep{
+.page-evenements-occasions .eos-breadcrumb-sep{
   margin-right:8px;color:rgba(216,195,154,.7)
 }
-.page-evenements-occasions .pme-eyebrow{
-  margin:0 0 18px;color:var(--pme-gold-light);font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase
+.page-evenements-occasions .eos-eyebrow{
+  margin:0 0 18px;color:var(--gold-light);font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase
 }
-.page-evenements-occasions .pme-hero-title{
+.page-evenements-occasions .eos-hero-title{
   max-width:900px;margin:0;color:#fff;font-family:var(--font-serif);font-size:clamp(46px,4.4vw,60px);font-weight:500;line-height:.98;letter-spacing:-.025em;text-wrap:balance
 }
-.page-evenements-occasions .pme-hero-title em{
-  color:var(--pme-gold-light);font-style:italic;font-weight:400
+.page-evenements-occasions .eos-hero-title em{
+  color:var(--gold-light);font-style:italic;font-weight:400
 }
-.page-evenements-occasions .pme-hero-lead{
+.page-evenements-occasions .eos-hero-lead{
   max-width:650px;margin:28px 0 0;color:rgba(247,245,240,.84);font-family:var(--font-sans);font-size:16px;line-height:1.9
 }
-.page-evenements-occasions .pme-hero-actions{
+.page-evenements-occasions .eos-hero-actions{
   display:flex;flex-wrap:wrap;gap:14px;margin-top:34px
 }
-.page-evenements-occasions .pme-hero-actions .btn{
+.page-evenements-occasions .eos-hero-actions .btn{
   min-height:52px
 }
 
 /* Shared section rhythm */
-.page-evenements-occasions .pme-intro,.page-evenements-occasions .pme-cards,.page-evenements-occasions .pme-venues,.page-evenements-occasions .pme-booking,.page-evenements-occasions .pme-faq,.page-evenements-occasions .pme-related{
+.page-evenements-occasions .eos-intro,.page-evenements-occasions .eos-cards,.page-evenements-occasions .eos-venues,.page-evenements-occasions .eos-booking,.page-evenements-occasions .eos-faq,.page-evenements-occasions .eos-related{
   padding:clamp(72px,8vw,112px) 0
 }
-.page-evenements-occasions .pme-intro,.page-evenements-occasions .pme-venues,.page-evenements-occasions .pme-faq{
+.page-evenements-occasions .eos-intro,.page-evenements-occasions .eos-venues,.page-evenements-occasions .eos-faq{
   background:var(--pme-cream)
 }
-.page-evenements-occasions .pme-cards,.page-evenements-occasions .pme-booking,.page-evenements-occasions .pme-related{
+.page-evenements-occasions .eos-cards,.page-evenements-occasions .eos-booking,.page-evenements-occasions .eos-related{
   background:#fff
 }
 .page-evenements-occasions .section-kicker{
   color:var(--pme-gold-deep)
 }
-.page-evenements-occasions .pme-intro h2,.page-evenements-occasions .pme-section-head h2,.page-evenements-occasions .pme-venues h2,.page-evenements-occasions .pme-faq h2,.page-evenements-occasions .pme-related h2{
+.page-evenements-occasions .eos-intro h2,.page-evenements-occasions .eos-section-head h2,.page-evenements-occasions .eos-venues h2,.page-evenements-occasions .eos-faq h2,.page-evenements-occasions .eos-related h2{
   min-width:0;margin:0;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(34px,3.8vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance
 }
-.page-evenements-occasions .pme-intro h2 em,.page-evenements-occasions .pme-section-head h2 em,.page-evenements-occasions .pme-venues h2 em,.page-evenements-occasions .pme-faq h2 em,.page-evenements-occasions .pme-related h2 em{
+.page-evenements-occasions .eos-intro h2 em,.page-evenements-occasions .eos-section-head h2 em,.page-evenements-occasions .eos-venues h2 em,.page-evenements-occasions .eos-faq h2 em,.page-evenements-occasions .eos-related h2 em{
   color:var(--pme-gold-deep);font-style:italic;font-weight:400
 }
-.page-evenements-occasions .pme-section-head{
+.page-evenements-occasions .eos-section-head{
   max-width:760px;margin:0 0 clamp(36px,4.5vw,52px)
 }
-.page-evenements-occasions .pme-section-head p{
+.page-evenements-occasions .eos-section-head p{
   margin:16px 0 0;max-width:64ch;color:var(--slate-text);font-family:var(--font-sans);font-size:16px;line-height:1.9
 }
-.page-evenements-occasions .pme-section-head--center{
+.page-evenements-occasions .eos-section-head--center{
   margin-left:auto;margin-right:auto;text-align:center
 }
-.page-evenements-occasions .pme-section-head--center .section-kicker{justify-content:center}
-.page-evenements-occasions .pme-section-head--center .section-kicker::after{content:'';width:28px;height:1px;background:rgba(185,154,100,.55)}
-.page-evenements-occasions .pme-section-head--center p{margin-left:auto;margin-right:auto}
+.page-evenements-occasions .eos-section-head--center .section-kicker{justify-content:center}
+.page-evenements-occasions .eos-section-head--center .section-kicker::after{content:'';width:28px;height:1px;background:rgba(185,154,100,.55)}
+.page-evenements-occasions .eos-section-head--center p{margin-left:auto;margin-right:auto}
 
 /* Intro */
-.page-evenements-occasions .pme-intro{background:#f7f4ef}
-.page-evenements-occasions .pme-intro-grid{
+.page-evenements-occasions .eos-intro{background:#f7f4ef}
+.page-evenements-occasions .eos-intro-grid{
   display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start
 }
-.page-evenements-occasions .pme-intro-head,.page-evenements-occasions .pme-intro-copy{min-width:0;width:100%}
-.page-evenements-occasions .pme-intro-head{
+.page-evenements-occasions .eos-intro-head,.page-evenements-occasions .eos-intro-copy{min-width:0;width:100%}
+.page-evenements-occasions .eos-intro-head{
   position:sticky;top:120px;align-self:start
 }
-.page-evenements-occasions .pme-intro h2{max-width:14ch;margin-top:18px}
-.page-evenements-occasions .pme-rule{
-  display:block;width:56px;height:1px;margin-top:28px;background:linear-gradient(90deg,var(--pme-gold),rgba(185,154,100,.2))
+.page-evenements-occasions .eos-intro h2{max-width:14ch;margin-top:18px}
+.page-evenements-occasions .eos-rule{
+  display:block;width:56px;height:1px;margin-top:28px;background:linear-gradient(90deg,var(--gold),rgba(185,154,100,.2))
 }
-.page-evenements-occasions .pme-intro-media{
+.page-evenements-occasions .eos-intro-media{
   margin:28px 0 0;width:100%;max-width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:rgba(21,25,28,.06);line-height:0
 }
-.page-evenements-occasions .pme-intro-media img{
+.page-evenements-occasions .eos-intro-media img{
   display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease
 }
-.page-evenements-occasions .pme-intro-media:hover img{
+.page-evenements-occasions .eos-intro-media:hover img{
   transform:scale(1.04)
 }
-.page-evenements-occasions .pme-visual-note{
+.page-evenements-occasions .eos-visual-note{
   margin:10px 0 0;color:var(--slate);font-family:var(--font-sans);font-size:12px;line-height:1.5
 }
-.page-evenements-occasions .pme-intro-copy p{
+.page-evenements-occasions .eos-intro-copy p{
   min-width:0;margin:0 0 18px;max-width:64ch;color:var(--slate-text);font-family:var(--font-sans);font-size:16px;line-height:1.9
 }
-.page-evenements-occasions .pme-intro-copy p:last-child{margin-bottom:0}
+.page-evenements-occasions .eos-intro-copy p:last-child{margin-bottom:0}
 
 /* Cards */
-.page-evenements-occasions .pme-cards{padding:clamp(72px,8vw,112px) 0}
-.page-evenements-occasions .pme-cards-grid{
+.page-evenements-occasions .eos-cards{padding:clamp(72px,8vw,112px) 0}
+.page-evenements-occasions .eos-cards-grid{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.5vw,32px)
 }
-.page-evenements-occasions .pme-card{
+.page-evenements-occasions .eos-card{
   min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px;overflow:hidden
 }
-.page-evenements-occasions .pme-card-media{
+.page-evenements-occasions .eos-card-media{
   margin:0;width:100%;max-width:100%;aspect-ratio:16/10;overflow:hidden;background:#e9e4da;line-height:0
 }
-.page-evenements-occasions .pme-card-media img{
+.page-evenements-occasions .eos-card-media img{
   display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease
 }
-.page-evenements-occasions .pme-card:hover .pme-card-media img{
+.page-evenements-occasions .eos-card:hover .eos-card-media img{
   transform:scale(1.04)
 }
-.page-evenements-occasions .pme-card-body{
+.page-evenements-occasions .eos-card-body{
   display:flex;flex-direction:column;gap:0;padding:clamp(24px,3vw,32px)
 }
-.page-evenements-occasions .pme-card-kicker{
-  margin:0 0 10px;color:var(--pme-gold-deep);font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase
+.page-evenements-occasions .eos-card-kicker{
+  margin:0 0 10px;color:var(--gold-deep);font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase
 }
-.page-evenements-occasions .pme-card h3{
+.page-evenements-occasions .eos-card h3{
   margin:0 0 12px;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.02em
 }
-.page-evenements-occasions .pme-card-body p{
+.page-evenements-occasions .eos-card-body p{
   margin:0 0 14px;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85
 }
-.page-evenements-occasions .pme-card-body p:last-child{margin-bottom:0}
+.page-evenements-occasions .eos-card-body p:last-child{margin-bottom:0}
 
 /* Medium */
 @media (max-width:1100px){
-  .page-evenements-occasions .pme-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .page-evenements-occasions .pme-related-inner{flex-direction:column;align-items:flex-start}
-  .page-evenements-occasions .pme-related-links{justify-content:flex-start;max-width:100%}
+  .page-evenements-occasions .eos-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page-evenements-occasions .eos-related-inner{flex-direction:column;align-items:flex-start}
+  .page-evenements-occasions .eos-related-links{justify-content:flex-start;max-width:100%}
 }
 
 /* Feature */
-.page-evenements-occasions .pme-feature{
+.page-evenements-occasions .eos-feature{
   padding:clamp(78px,8vw,116px) 0;background:radial-gradient(900px 440px at 12% 0%,rgba(185,154,100,.12),transparent 65%),linear-gradient(180deg,#131a1f 0%,#0f1519 100%);background-color:#0f1519;color:var(--warm-white);overflow:clip
 }
-.page-evenements-occasions .pme-feature::before{
+.page-evenements-occasions .eos-feature::before{
   content:'';position:absolute;inset:0;pointer-events:none;border-top:1px solid rgba(185,154,100,.18)
 }
-.page-evenements-occasions .pme-feature-grid{
+.page-evenements-occasions .eos-feature-grid{
   position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(32px,5vw,72px);align-items:center
 }
-.page-evenements-occasions .pme-feature-media{
+.page-evenements-occasions .eos-feature-media{
   min-width:0;margin:0;width:100%;max-width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid rgba(185,154,100,.2);background:#0d1215;line-height:0
 }
-.page-evenements-occasions .pme-feature-media img{
+.page-evenements-occasions .eos-feature-media img{
   display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.9) brightness(.85)
 }
-.page-evenements-occasions .pme-feature-copy{
+.page-evenements-occasions .eos-feature-copy{
   min-width:0
 }
-.page-evenements-occasions .pme-feature .section-kicker{color:var(--pme-gold-light)}
-.page-evenements-occasions .pme-feature h2{
+.page-evenements-occasions .eos-feature .section-kicker{color:var(--pme-gold-light)}
+.page-evenements-occasions .eos-feature h2{
   margin:18px 0 0;max-width:16ch;color:var(--warm-white);font-family:var(--font-serif);font-size:clamp(34px,3.8vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance
 }
-.page-evenements-occasions .pme-feature h2 em{
-  color:var(--pme-gold-light);font-style:italic;font-weight:400
+.page-evenements-occasions .eos-feature h2 em{
+  color:var(--gold-light);font-style:italic;font-weight:400
 }
-.page-evenements-occasions .pme-feature-copy p{
+.page-evenements-occasions .eos-feature-copy p{
   margin:20px 0 0;max-width:58ch;color:rgba(247,245,240,.82);font-family:var(--font-sans);font-size:16px;line-height:1.9
 }
-.page-evenements-occasions .pme-feature-list{
+.page-evenements-occasions .eos-feature-list{
   display:grid;gap:12px;margin:28px 0 0;padding:24px 0 0;list-style:none;border-top:1px solid rgba(216,195,154,.22)
 }
-.page-evenements-occasions .pme-feature-list li{
+.page-evenements-occasions .eos-feature-list li{
   display:flex;align-items:flex-start;gap:12px;color:rgba(247,245,240,.88);font-family:var(--font-sans);font-size:14px;line-height:1.7
 }
-.page-evenements-occasions .pme-feature-dot{
+.page-evenements-occasions .eos-feature-dot{
   flex:0 0 8px;width:8px;height:8px;margin-top:.55em;border-radius:50%;background:var(--pme-gold)
 }
 
 /* Booking preparation */
-.page-evenements-occasions .pme-booking{
+.page-evenements-occasions .eos-booking{
   padding:clamp(72px,8vw,112px) 0
 }
-.page-evenements-occasions .pme-booking-grid{
+.page-evenements-occasions .eos-booking-grid{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px
 }
-.page-evenements-occasions .pme-booking-head{
+.page-evenements-occasions .eos-booking-head{
   min-width:0
 }
-.page-evenements-occasions .pme-booking-head .section-kicker{color:var(--pme-gold-deep)}
-.page-evenements-occasions .pme-booking-media{
+.page-evenements-occasions .eos-booking-head .section-kicker{color:var(--gold-deep)}
+.page-evenements-occasions .eos-booking-media{
   min-width:0;margin:0 auto clamp(28px,3.5vw,40px);width:100%;max-width:min(100%,860px);aspect-ratio:16/7;border-radius:16px;overflow:hidden;background:#e9e4da;line-height:0
 }
-.page-evenements-occasions .pme-booking-media img{
+.page-evenements-occasions .eos-booking-media img{
   display:block;width:100%;height:100%;object-fit:cover;object-position:center
 }
-.page-evenements-occasions .pme-visual-note{margin:10px 0 0;color:var(--slate);font-family:var(--font-sans);font-size:12px;line-height:1.5}
-.page-evenements-occasions .pme-prepare-grid{
+.page-evenements-occasions .eos-visual-note{margin:10px 0 0;color:var(--slate);font-family:var(--font-sans);font-size:12px;line-height:1.5}
+.page-evenements-occasions .eos-prepare-grid{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.2vw,28px)
 }
-.page-evenements-occasions .pme-prepare-card{
+.page-evenements-occasions .eos-prepare-card{
   min-width:0;padding:clamp(22px,2.2vw,28px);background:#fff;border:1px solid rgba(21,25,28,.08);border-radius:16px
 }
-.page-evenements-occasions .pme-icon{
-  display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:16px;border-radius:50%;background:rgba(185,154,100,.12);color:var(--pme-gold-deep);flex:0 0 44px
+.page-evenements-occasions .eos-icon{
+  display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:16px;border-radius:50%;background:rgba(185,154,100,.12);color:var(--gold-deep);flex:0 0 44px
 }
-.page-evenements-occasions .pme-icon svg{width:22px;height:22px}
-.page-evenements-occasions .pme-prepare-card h3{
+.page-evenements-occasions .eos-icon svg{width:22px;height:22px}
+.page-evenements-occasions .eos-prepare-card h3{
   margin:0 0 10px;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:700;line-height:1.45
 }
-.page-evenements-occasions .pme-prepare-card p{
+.page-evenements-occasions .eos-prepare-card p{
   margin:0;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85
 }
-.page-evenements-occasions .pme-booking-actions{display:flex;justify-content:center;margin-top:clamp(30px,4vw,42px)}
-.page-evenements-occasions .pme-booking-note{
+.page-evenements-occasions .eos-booking-actions{display:flex;justify-content:center;margin-top:clamp(30px,4vw,42px)}
+.page-evenements-occasions .eos-booking-note{
   margin:18px auto 0;max-width:72ch;color:var(--slate-text);font-family:var(--font-sans);font-size:13px;line-height:1.75;text-align:center
 }
 
 /* FAQ */
-.page-evenements-occasions .pme-faq-grid{
+.page-evenements-occasions .eos-faq-grid{
   display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start
 }
-.page-evenements-occasions .pme-faq-head{min-width:0}
-.page-evenements-occasions .pme-faq-head h2{max-width:14ch}
-.page-evenements-occasions .pme-faq-head p{margin:18px 0 0;max-width:40ch;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.9}
-.page-evenements-occasions .pme-faq-list{min-width:0;border-top:1px solid rgba(21,25,28,.12)}
-.page-evenements-occasions .pme-faq-item{border-bottom:1px solid rgba(21,25,28,.12)}
-.page-evenements-occasions .pme-faq-item summary{
+.page-evenements-occasions .eos-faq-head{min-width:0}
+.page-evenements-occasions .eos-faq-head h2{
+  min-width:0;color:var(--charcoal);font-family:var(--font-serif);font-size:clamp(34px,4vw,48px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance
+}
+.page-evenements-occasions .eos-faq-head p{margin:18px 0 0;max-width:40ch;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.9}
+.page-evenements-occasions .eos-faq-list{min-width:0;border-top:1px solid rgba(21,25,28,.12)}
+.page-evenements-occasions .eos-faq-item{border-bottom:1px solid rgba(21,25,28,.12)}
+.page-evenements-occasions .eos-faq-item summary{
   list-style:none;cursor:pointer;position:relative;padding:22px 44px 22px 0;color:var(--charcoal);font-family:var(--font-sans);font-size:16px;font-weight:600;line-height:1.5
 }
-.page-evenements-occasions .pme-faq-item summary::-webkit-details-marker{display:none}
-.page-evenements-occasions .pme-faq-item summary::after{
-  content:'+';position:absolute;right:0;top:20px;color:var(--pme-gold-deep);font-size:24px;line-height:1
+.page-evenements-occasions .eos-faq-item summary::-webkit-details-marker{display:none}
+.page-evenements-occasions .eos-faq-item summary::after{
+  content:'+';position:absolute;right:0;top:20px;color:var(--gold-deep);font-size:24px;line-height:1
 }
-.page-evenements-occasions .pme-faq-item[open] summary::after{content:'–'}
-.page-evenements-occasions .pme-faq-item summary:focus-visible{outline:2px solid var(--pme-gold);outline-offset:4px}
-.page-evenements-occasions .pme-faq-item p{
+.page-evenements-occasions .eos-faq-item[open] summary::after{content:'–'}
+.page-evenements-occasions .eos-faq-item summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.page-evenements-occasions .eos-faq-item p{
   margin:0 0 22px;max-width:68ch;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85
 }
 
 /* Related */
-.page-evenements-occasions .pme-related-inner{
+.page-evenements-occasions .eos-related-inner{
   display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;flex-wrap:wrap
 }
-.page-evenements-occasions .pme-related-head{min-width:0;max-width:520px}
-.page-evenements-occasions .pme-related h2{font-size:clamp(28px,3vw,38px)}
-.page-evenements-occasions .pme-related-head p{
+.page-evenements-occasions .eos-related-head{min-width:0;max-width:520px}
+.page-evenements-occasions .eos-related h2{font-size:clamp(28px,3vw,38px)}
+.page-evenements-occasions .eos-related-head p{
   margin:14px 0 0;color:var(--slate-text);font-family:var(--font-sans);font-size:15px;line-height:1.85
 }
-.page-evenements-occasions .pme-related-links{
+.page-evenements-occasions .eos-related-links{
   display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:flex-end;max-width:640px
 }
-.page-evenements-occasions .pme-related-links .service-link{
-  color:var(--pme-gold-deep);border-bottom-color:rgba(128,101,54,.45);font-family:var(--font-sans);font-size:14px;font-weight:600
+.page-evenements-occasions .eos-related-links .service-link{
+  color:var(--gold-deep);border-bottom-color:rgba(128,101,54,.45);font-family:var(--font-sans);font-size:14px;font-weight:600
 }
-.page-evenements-occasions .pme-related-links .service-link:hover,.page-evenements-occasions .pme-related-links .service-link:focus-visible{
-  color:var(--charcoal);border-bottom-color:var(--pme-gold-deep)
+.page-evenements-occasions .eos-related-links .service-link:hover,.page-evenements-occasions .eos-related-links .service-link:focus-visible{
+  color:var(--charcoal);border-bottom-color:var(--gold-deep)
 }
-.page-evenements-occasions .pme-related-links .service-link span{color:currentColor}
+.page-evenements-occasions .eos-related-links .service-link span{color:currentColor}
 
 /* Final CTA */
-.page-evenements-occasions .pme-final-cta .pme-final-cta-overlay{background:linear-gradient(90deg,rgba(21,25,28,.86),rgba(21,25,28,.56))}
-.page-evenements-occasions .pme-final-cta .section-kicker{color:var(--pme-gold-light)}
-.page-evenements-occasions .pme-final-cta-content h2{max-width:none;color:var(--warm-white)}
-.page-evenements-occasions .pme-final-cta-content p{
+.page-evenements-occasions .eos-final-cta .final-cta-overlay{background:linear-gradient(90deg,rgba(21,25,28,.86),rgba(21,25,28,.56))}
+.page-evenements-occasions .eos-final-cta .section-kicker{color:var(--gold-light)}
+.page-evenements-occasions .eos-final-cta-content h2{max-width:none;color:var(--warm-white)}
+.page-evenements-occasions .eos-final-cta-content p{
   max-width:680px;width:100%;margin-inline:0;color:rgba(247,245,240,.86);font-family:var(--font-sans);font-size:16px;line-height:1.9
 }
-.page-evenements-occasions .pme-final-cta .final-cta-actions{justify-content:flex-start}
+.page-evenements-occasions .eos-final-cta .final-cta-actions{justify-content:flex-start}
 
 /* Mobile */
 @media (max-width:1100px){
-  .page-evenements-occasions .pme-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .page-evenements-occasions .pme-related-inner{flex-direction:column;align-items:flex-start}
-  .page-evenements-occasions .pme-related-links{justify-content:flex-start;max-width:100%}
+  .page-evenements-occasions .eos-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page-evenements-occasions .eos-related-inner{flex-direction:column;align-items:flex-start}
+  .page-evenements-occasions .eos-related-links{justify-content:flex-start;max-width:100%}
 }
 @media (max-width:1023px){
-  .page-evenements-occasions .pme-intro-grid,.page-evenements-occasions .pme-feature-grid,.page-evenements-occasions .pme-faq-grid{grid-template-columns:1fr}
-  .page-evenements-occasions .pme-intro-head{position:static;max-width:720px}
-  .page-evenements-occasions .pme-intro h2,.page-evenements-occasions .pme-faq-head h2{max-width:18ch}
+  .page-evenements-occasions .eos-intro-grid,.page-evenements-occasions .eos-feature-grid,.page-evenements-occasions .eos-faq-grid{grid-template-columns:1fr}
+  .page-evenements-occasions .eos-intro-head{position:static;max-width:720px}
+  .page-evenements-occasions .eos-intro h2,.page-evenements-occasions .eos-faq-head h2{max-width:18ch}
 }
 @media (max-width:900px){
-  .page-evenements-occasions .pme-cards-grid{grid-template-columns:1fr}
+  .page-evenements-occasions .eos-cards-grid{grid-template-columns:1fr}
 }
 /* Mobile */
 @media (max-width:767px){
-  .page-evenements-occasions .pme-hero{min-height:auto;padding:148px 0 64px}
-  .page-evenements-occasions .pme-hero-title{font-size:clamp(34px,10.4vw,48px);line-height:1.02}
-  .page-evenements-occasions .pme-breadcrumb{margin-bottom:18px}
-  .page-evenements-occasions .pme-breadcrumb ol{font-size:10px;letter-spacing:.04em}
-  .page-evenements-occasions .pme-hero-lead,.page-evenements-occasions .pme-intro-copy p,.page-evenements-occasions .pme-section-head p,.page-evenements-occasions .pme-card-body p,.page-evenements-occasions .pme-venue-card p,.page-evenements-occasions .pme-venues-note,.page-evenements-occasions .pme-feature-copy p,.page-evenements-occasions .pme-prepare-card p,.page-evenements-occasions .pme-faq-item p,.page-evenements-occasions .pme-related-head p,.page-evenements-occasions .pme-final-cta-content p{font-size:15px;line-height:1.85}
-  .page-evenements-occasions .pme-hero-lead{max-width:100%}
-  .page-evenements-occasions .pme-hero-actions{flex-direction:column;align-items:stretch}
-  .page-evenements-occasions .pme-hero-actions .btn{width:100%;justify-content:center}
-  .page-evenements-occasions .pme-intro,.page-evenements-occasions .pme-cards,.page-evenements-occasions .pme-venues,.page-evenements-occasions .pme-booking,.page-evenements-occasions .pme-faq,.page-evenements-occasions .pme-feature,.page-evenements-occasions .pme-related{padding:64px 0}
-  .page-evenements-occasions .pme-intro h2,.page-evenements-occasions .pme-section-head h2,.page-evenements-occasions .pme-feature h2,.page-evenements-occasions .pme-faq-head h2,.page-evenements-occasions .pme-related h2{max-width:100%;font-size:clamp(28px,8.2vw,34px)}
-  .page-evenements-occasions .pme-venues-grid,.page-evenements-occasions .pme-prepare-grid{grid-template-columns:1fr}
-  .page-evenements-occasions .pme-card-body,.page-evenements-occasions .pme-venue-card,.page-evenements-occasions .pme-prepare-card{padding:22px}
-  .page-evenements-occasions .pme-intro-media{aspect-ratio:16/10}
-  .page-evenements-occasions .pme-venues-media{aspect-ratio:16/9}
-  .page-evenements-occasions .pme-feature-media{aspect-ratio:16/10}
-  .page-evenements-occasions .pme-faq-item summary{padding:20px 30px 20px 0;font-size:15px}
-  .page-evenements-occasions .pme-booking-actions{justify-content:stretch}
-  .page-evenements-occasions .pme-booking-actions .btn{width:100%;justify-content:center}
-  .page-evenements-occasions .pme-final-cta-content .final-cta-actions .btn{width:100%;justify-content:center}
+  .page-evenements-occasions .eos-hero{min-height:auto;padding:148px 0 64px}
+  .page-evenements-occasions .eos-hero-title{font-size:clamp(34px,10.4vw,48px);line-height:1.02}
+  .page-evenements-occasions .eos-breadcrumb{margin-bottom:18px}
+  .page-evenements-occasions .eos-breadcrumb ol{font-size:10px;letter-spacing:.04em}
+  .page-evenements-occasions .eos-hero-lead,.page-evenements-occasions .eos-intro-copy p,.page-evenements-occasions .eos-section-head p,.page-evenements-occasions .eos-card-body p,.page-evenements-occasions .eos-feature-copy p,.page-evenements-occasions .eos-faq-item p,.page-evenements-occasions .eos-related-head p,.page-evenements-occasions .eos-final-cta-content p{font-size:15px;line-height:1.85}
+  .page-evenements-occasions .eos-hero-lead{max-width:100%}
+  .page-evenements-occasions .eos-hero-actions{flex-direction:column;align-items:stretch}
+  .page-evenements-occasions .eos-hero-actions .btn{width:100%;justify-content:center}
+  .page-evenements-occasions .eos-intro,.page-evenements-occasions .eos-cards,.page-evenements-occasions .eos-venues,.page-evenements-occasions .eos-booking,.page-evenements-occasions .eos-faq,.page-evenements-occasions .eos-feature,.page-evenements-occasions .eos-related{padding:64px 0}
+  .page-evenements-occasions .eos-intro h2,.page-evenements-occasions .eos-section-head h2,.page-evenements-occasions .eos-feature h2,.page-evenements-occasions .eos-faq-head h2,.page-evenements-occasions .eos-related h2{max-width:100%;font-size:clamp(28px,8.2vw,34px)}
+  .page-evenements-occasions .eos-venues-grid,.page-evenements-occasions .eos-prepare-grid{grid-template-columns:1fr}
+  .page-evenements-occasions .eos-card-body,.page-evenements-occasions .eos-venue-card,.page-evenements-occasions .eos-prepare-card{padding:22px}
+  .page-evenements-occasions .eos-intro-media{aspect-ratio:16/10}
+  .page-evenements-occasions .eos-venues-media{aspect-ratio:16/9}
+  .page-evenements-occasions .eos-feature-media{aspect-ratio:16/10}
+  .page-evenements-occasions .eos-faq-item summary{padding:20px 30px 20px 0;font-size:15px}
+  .page-evenements-occasions .eos-booking-actions{justify-content:stretch}
+  .page-evenements-occasions .eos-booking-actions .btn{width:100%;justify-content:center}
+  .page-evenements-occasions .eos-final-cta-content .final-cta-actions .btn{width:100%;justify-content:center}
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion:reduce){
-  .page-mariages-evenements .pme-intro-media img,
-  .page-mariages-evenements .pme-card-media img{transition:none}
-  .page-mariages-evenements .pme-card:hover .pme-card-media img{transform:none}
+  .page-mariages-evenements .eos-intro-media img,
+  .page-mariages-evenements .eos-card-media img{transition:none}
+  .page-mariages-evenements .eos-card:hover .eos-card-media img{transform:none}
 }

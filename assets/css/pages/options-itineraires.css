@@ -108,10 +108,12 @@ a,
     position: relative;
     margin-top: clamp(96px, 12vw, 144px);
     padding-top: clamp(20px, 3vw, 40px);
+    min-height: 800px;
 }
 @media (max-width: 768px) {
     .tzr-hero {
         margin-top: clamp(64px, 10vw, 100px);
+        min-height: 600px;
     }
 }
 
@@ -138,6 +140,7 @@ a,
     position: relative;
     z-index: 2;
     max-width: 100%;
+    padding: clamp(20px, 3vw, 40px) 0;
 }
 
 /* Breadcrumb */
@@ -211,6 +214,7 @@ a,
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
+    justify-content: center;
 }
 .tzr-hero-actions .btn-gold {
     font-family: var(--font-sans);

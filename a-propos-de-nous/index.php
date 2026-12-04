@@ -4,7 +4,7 @@ $config = site_config();
 
 $pageTitle = $config['page_title'];
 $pageDescription = $config['page_description'];
-$canonical = 'https://equal-indigo-jay-25.hostingersite.com/a-propos-de-nous/';
+$canonical = 'https://alpestransport.fr/a-propos-de-nous/';
 $ogImage = 'https://equal-indigo-jay-25.hostingersite.com/assets/images/logo-Alpes-Transport.png?v=1796223481';
 $ogType = 'website';
 $preloadImage = asset('images/logo-Alpes-Transport.png?v=1796223481');
@@ -33,7 +33,7 @@ $activeNav = 'about';
             <div class="container">
                 <div class="about-section">
                     <h2>Notre histoire</h2>
-                    <p>Alpes Transport propose depuis 2011 un service de taxi et de chauffeur privé à Chamonix-Mont-Blanc. Notre flotte de véhicules Mercedes accompagne particuliers, professionnels, groupes et personnes à mobilité réduite avec des chauffeurs multilingues attentifs à chaque demande.</p>
+                    <p>Alpes Transport propose un service de taxi et de chauffeur privé à Chamonix-Mont-Blanc. Notre flotte de véhicules Mercedes accompagne particuliers, professionnels, groupes et personnes à mobilité réduite avec des chauffeurs multilingues attentifs à chaque demande.</p>
                     <p>Nous proposons des transferts aéroport vers les principaux aéroports de la région (Genève, Lyon, Milan, Zurich), des services de chauffeur privé sur réservation, des excursions touristiques dans les Alpes et des transports pour les mariages et événements spéciaux.</p>
                 </div>
                 <div class="about-section">

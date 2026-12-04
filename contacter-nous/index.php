@@ -4,7 +4,7 @@ $config = site_config();
 
 $pageTitle = $config['site_name'] . ' | Contact';
 $pageDescription = 'Contactez Alpes Transport : téléphone, email et formulaire de contact pour vos demandes de transfert ou de chauffeur privé à Chamonix-Mont-Blanc.';
-$canonical = 'https://equal-indigo-jay-25.hostingersite.com/contacter-nous/';
+$canonical = 'https://alpestransport.fr/contacter-nous/';
 $ogImage = 'https://equal-indigo-jay-25.hostingersite.com/assets/images/logo-Alpes-Transport.png?v=1796223481';
 $ogType = 'website';
 $preloadImage = asset('images/logo-Alpes-Transport.png?v=1796223481');

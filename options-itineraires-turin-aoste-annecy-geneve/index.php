@@ -41,12 +41,15 @@ $activeNav = 'destinations';
                 <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>ITINÉRAIRES</p>
                 <h1 class="tzr-hero-title" id="tzr-hero-title"><em>Itinéraires</em> privés depuis Chamonix vers Turin, Aoste, Annecy &amp; Genève</h1>
                 <p class="tzr-hero-lead">Organisez votre voyage privé au cœur des Alpes : de Chamonix vers les plus belles destinations italiennes et suisses, sur réservation.</p>
-                <div class="tzr-hero-actions">
+                <div class="hero-actions tzr-hero-actions">
                     <a class="btn btn-gold" href="<?= $config['booking_url'] ?>" target="_blank" rel="noopener noreferrer">
                         RÉSERVER EN LIGNE
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
                     </a>
-                    <a class="btn btn-outline" href="#planifier">DÉCOUVRIR LES ITINÉRAIRES</a>
+                    <a class="btn btn-outline" href="#planifier">
+                        DÉCOUVRIR LES ITINÉRAIRES
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                    </a>
                 </div>
             </div>
         </section>
@@ -72,10 +75,10 @@ $activeNav = 'destinations';
             </div>
         </section>
 
-        <!-- === TURIN ITINERARY === -->
+        <!-- === TURIN ITINERARY — Zurich tzr-alpine-journey grid === -->
         <section class="tzr-itinerary" aria-labelledby="tzr-turin-title">
             <div class="container">
-                <div class="tzr-itinerary-grid" style="display:grid;gap:32px;margin-bottom:48px;">
+                <div class="tzr-alpine-journey" style="display:grid;gap:32px;margin-bottom:48px;">
                     <div>
                         <h2 id="tzr-turin-title" class="tzr-section-head" style="font-family:var(--font-serif);font-size:28px;color:var(--charcoal);margin-bottom:16px;">
                             <span class="section-kicker">TURIN</span>
@@ -85,15 +88,15 @@ $activeNav = 'destinations';
                         <h3>Expériences à ne pas manquer</h3>
                         <ul>
                             <li>Se promener dans les jardins du Parco del Valentino le long du Pô.</li>
-                            <découvrir les caffè historique comme le Caffè al Bicerin, institution locale depuis 1758.</li>
-                            <déguster un verre de Barolo ou un verre de vermouth dans les enotecas du centre historique.</li>
-                            <découvrir l'automobilisme de Turin, capitale du design automobile et siège de Ferrari et Lancia.</li>
+                            <li>Découvrir les cafés historiques du centre, institutions turinoises depuis le XVIIIe siècle.</li>
+                            <li>Déguster un verre de Barolo ou de vermouth dans les enotecas du centre historique.</li>
+                            <li>Explorer l'héritage automobile de Turin, berceau du design italien et siège de Lancia.</li>
                         </ul>
-                        <p>Depuis Chamonix, le trajet vers Turin emprunte le col du Mont-Blanc ou le tunnel du Mont-Blanc selon les conditions météorologiques et votre préférence. Le trajet dure environ 1h30 à 2h30.</p>
+                        <p>Depuis Chamonix, le trajet vers Turin emprunte le col du Mont-Blanc ou le tunnel du Mont-Blanc selon les conditions météorologiques et votre préférence. La durée réelle dépend du parcours retenu, de la circulation et des éventuels contrôles frontaliers.</p>
                         <a class="btn btn-outline" href="<?= $config['home_url'] . 'transfert-turin-chamonix/' ?>">Voir le transfert Turin-Chamonix</a>
                     </div>
-                    <figure style="width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;">
-                        <img src="<?= asset('images/alpes-destination-milan.webp') ?>" alt="Turin etPiémont, architecture baroque et skyline" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+                    <figure>
+                        <img src="<?= asset('images/alpes-hero-valley.webp') ?>" alt="Route alpine reliant Chamonix à l'Italie vers Turin" loading="lazy" decoding="async">
                     </figure>
                 </div>
             </div>
@@ -102,26 +105,26 @@ $activeNav = 'destinations';
         <!-- === VALÉE D'AOSTE ITINERARY === -->
         <section class="tzr-itinerary" aria-labelledby="tzr-aoste-title">
             <div class="container">
-                <div class="tzr-itinerary-grid" style="display:grid;gap:32px;margin-bottom:48px;">
+                <div class="tzr-alpine-journey" style="display:grid;gap:32px;margin-bottom:48px;">
                     <div>
                         <h2 id="tzr-aoste-title" class="tzr-section-head" style="font-family:var(--font-serif);font-size:28px;color:var(--charcoal);margin-bottom:16px;">
-                            <span class="section-kicker">VALÉE D'AOSTE</span>
+                            <span class="section-kicker">VALLÉE D'AOSTE</span>
                             Vallée d'Aoste
                         </h2>
-                        <p>La Vallée d'Aoste, seule région autonome d'Italie, s'étend des montagnes du Mont-Blanc aux collines du Piémont. C'est la porte d'entrée des stations de ski italiennes : Courmayeur, Cervin et le Grand-Paradis.</p>
-                        <p>Au-delà du ski, la vallée charme par ses villages médiévaux, ses châteaux perchés et sa gastronomie unique&nbsp;: fromage fontina, mocchinos et vins locaux comme l'Arnad Montjovet.</p>
+                        <p>La Vallée d'Aoste, seule région autonome d'Italie, s'étend des montagnes du Mont-Blanc aux collines du Piémont. C'est la porte d'entrée des stations de ski italiennes : Courmayeur, le Cervin et le Grand-Paradis.</p>
+                        <p>Au-delà du ski, la vallée charme par ses villages médiévaux, ses châteaux perchés et sa gastronomie unique&nbsp;: fromage fontina et vins locaux comme l'Arnad Montjovet.</p>
                         <h3>Stations et activités</h3>
                         <ul>
-                            <li>Courmayeur : élégance alpine, rues piétonnes, vues sur le Mont-Blanc.</li>
-                            <découvrir Cervin (Mattern) : l'un des sommets les plus emblématiques des Alpes.</li>
-                            <déguster la fontina locale dans les refuges de montagne.</li>
-                            <suivre des sentiers de randonnée entre villages de caractère comme Châtillon ou Aosta.</li>
+                            <li>Courmayeur : élégance alpine, rues piétonnes et vues sur le Mont-Blanc.</li>
+                            <li>Découvrir le Cervin, l'un des sommets les plus emblématiques des Alpes.</li>
+                            <li>Déguster la fontina locale dans les refuges de montagne.</li>
+                            <li>Suivre des sentiers de randonnée entre villages de caractère comme Châtillon ou Aoste.</li>
                         </ul>
-                        <p>Le trajet depuis Chamonix vers la Vallée d'Aoste est particulièrement accessible en hiver comme en été, les routes étant maintenues pour l'accès aux stations.</p>
+                        <p>Le trajet depuis Chamonix vers la Vallée d'Aoste est particulièrement fréquenté en hiver comme en été, les routes étant entretenues pour l'accès aux stations. Les conditions de circulation et la saison restent déterminantes le jour du trajet.</p>
                         <a class="btn btn-outline" href="<?= $config['home_url'] . 'transfert-turin-chamonix/' ?>">Voir le transfert Turin-Chamonix</a>
                     </div>
-                    <figure style="width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;">
-                        <img src="<?= asset('images/alpes-destination-courmayeur.webp') ?>" alt="Vallée d'Aoste, station de Courmayeur et montagnes alpines" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+                    <figure>
+                        <img src="<?= asset('images/alpes-destination-courmayeur.webp') ?>" alt="Vallée d'Aoste, station de Courmayeur et montagnes alpines" loading="lazy" decoding="async">
                     </figure>
                 </div>
             </div>
@@ -130,24 +133,26 @@ $activeNav = 'destinations';
         <!-- === ANNECY ITINERARY === -->
         <section class="tzr-itinerary" aria-labelledby="tzr-annecy-title">
             <div class="container">
-                <div class="tzr-itinerary-grid" style="display:grid;gap:32px;margin-bottom:48px;">
+                <div class="tzr-alpine-journey" style="display:grid;gap:32px;margin-bottom:48px;">
                     <div>
                         <h2 id="tzr-annecy-title" class="tzr-section-head" style="font-family:var(--font-serif);font-size:28px;color:var(--charcoal);margin-bottom:16px;">
                             <span class="section-kicker">ANNECY</span>
                             Annecy
                         </h2>
-                        <p>La ville d'Annecy, surnommée la "Venise des Alpes", séduit par son lac cristallin, son vieux town aux canaux et ses ruelles fleuries. C'une destination prisée pour les séjours détente et les activités nautiques en été comme les balades hivernales.</p>
-                        <p>Depuis Chamonix, Annecy est accessible par une route alpine directe d'environ 1h30. Le trajet traverse des paysages variés entre montagnes et plaine lémanique.</p>
+                        <p>La ville d'Annecy, surnommée la "Venise des Alpes", séduit par son lac cristallin, son vieux quartier aux canaux et ses ruelles fleuries. C'une destination prisée pour les séjours détente et les activités nautiques en été comme les balades hivernales.</p>
+                        <p>Depuis Chamonix, Annecy se rejoint par une route alpine qui traverse des paysages variés entre montagnes et plaine lémanique. Le temps de trajet dépend de la saison, de la circulation et des conditions routières du jour.</p>
                         <h3>À découvrir à Annecy</h3>
                         <ul>
-                            <li>Se promener sur les rives du lac d'Annecy, l'un des plus purs d'Europe.</li>
-                            <découvrir le vieux town avec ses canaux et la plage du Bout du Lac.</li>
-                            <déguster une spécialité locale dans les restaurants du quai.</li>
-                            <suivre le sentier cyclable entre Annecy et Lovely.</li>
+                            <li>Se promener sur les rives du lac d'Annecy, l'un des lacs les plus purs d'Europe.</li>
+                            <li>Explorer le vieux quartier avec ses canaux et la plage du Bout du Lac.</li>
+                            <li>Déguster une spécialité locale dans les restaurants du quai.</li>
+                            <li>Suivre la piste cyclable qui longe le lac entre Annecy et ses rives sud.</li>
                         </ul>
-                        <p>Pour un transfert privé vers Annecy, votre demande inclut le nombre de passagers, les bagages et la date de voyage afin que nous puissions confirmer le véhicule adapté.</p>
+                        <p>Pour un transfert privé vers Annecy, votre demande précise le nombre de passagers, les bagages et la date de voyage afin que nous puissions étudier le véhicule adapté.</p>
                     </div>
-                    <img src="<?= asset('images/alpes-destination-annecy.webp') ?>" alt="Annecy, lac cristallin et vieux town aux canaux" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+                    <figure>
+                        <img src="<?= asset('images/alpes-destination-annecy.webp') ?>" alt="Annecy, lac cristallin et vieux quartier aux canaux" loading="lazy" decoding="async">
+                    </figure>
                 </div>
             </div>
         </section>
@@ -155,25 +160,25 @@ $activeNav = 'destinations';
         <!-- === GENÈVE ITINERARY === -->
         <section class="tzr-itinerary" aria-labelledby="tzr-geneve-title">
             <div class="container">
-                <div class="tzr-itinerary-grid" style="display:grid;gap:32px;margin-bottom:48px;">
+                <div class="tzr-alpine-journey" style="display:grid;gap:32px;margin-bottom:48px;">
                     <div>
                         <h2 id="tzr-geneve-title" class="tzr-section-head" style="font-family:var(--font-serif);font-size:28px;color:var(--charcoal);margin-bottom:16px;">
                             <span class="section-kicker">GENÈVE</span>
                             Genève
                         </h2>
-                        <p>Capitale internationale, Genève abrite de nombreuses organisations mondiales, des sièges d'entreprises et un patrimoine mondial. Entre le Jet d'eau, le vieux town et le quai du Mont-Blanc, la ville allie affaires et détente.</p>
-                        <p>Depuis Chamonix, Genève est accessible en environ 1h selon le trafic et le trajet (via France ou Suisse selon votre itinéraire). Notre service propose des prises en charge au centre-ville, à la gare Cornavin ou à l'aéroport international.</p>
+                        <p>Capitale internationale, Genève abrite de nombreuses organisations mondiales, des sièges d'entreprises et un patrimoine mondial. Entre le Jet d'eau, le vieux quartier et le quai du Mont-Blanc, la ville allie affaires et détente.</p>
+                        <p>Depuis Chamonix, Genève se rejoint par la route en empruntant la vallée, via la France ou la Suisse selon votre itinéraire. Notre service propose des prises en charge au centre-ville, à la gare Cornavin ou à l'aéroport international.</p>
                         <h3>Points d'intérêt</h3>
                         <ul>
                             <li>Le Jet d'eau, icône de la ville sur le lac Léman.</li>
-                            <découvrir le vieux town piétonnier et ses ruelles historiques.</li>
-                            <visiter les organisations internationales et les centres d'affaires.</li>
-                            <découvrir le quai du Mont-Blanc et les berges du lac Léman.</li>
+                            <li>Explorer le vieux quartier piétonnier et ses ruelles historiques.</li>
+                            <li>Visiter les organisations internationales et les centres d'affaires.</li>
+                            <li>Découvrir le quai du Mont-Blanc et les berges du lac Léman.</li>
                         </ul>
                         <p>Notez que le service de transfert Genève-Chamonix est distinct de la ligne régulière vers l'aéroport de Genève (GVA). Pour toute demande spécifique, merci de préciser votre point de prise en charge et votre destination exacte.</p>
                     </div>
-                    <figure style="width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;">
-                        <img src="<?= asset('images/alpes-destination-geneve-aeroport.webp') ?>" alt="Genève, Jet d'eau sur le lac Léman et ville internationale" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+                    <figure>
+                        <img src="<?= asset('images/alpes-destination-geneve-aeroport.webp') ?>" alt="Genève, Jet d'eau sur le lac Léman et ville internationale" loading="lazy" decoding="async">
                     </figure>
                 </div>
             </div>
@@ -315,7 +320,7 @@ $activeNav = 'destinations';
                 <div class="tzr-faq-list">
                     <details class="tzr-faq-item">
                         <summary>Doit-on réserver à l'avance pour un itinéraire privé ?</summary>
-                        <p>Oui, nous recommandons de réserver votre transfert privé au moins 24 heures à l'avance, surtout en saison hivernale où la demande est forte et les conditions météorologiques peuvent varier.</p>
+                        <p>Nous recommandons de réserver votre transfert privé le plus en amont possible, surtout en saison hivernale où la demande est forte et les conditions météorologiques peuvent varier. La disponibilité est confirmée après étude de votre demande.</p>
                     </details>
                     <details class="tzr-faq-item">
                         <summary>Peut-on combiner plusieurs destinations en une seule réservation ?</summary>
@@ -331,7 +336,7 @@ $activeNav = 'destinations';
                     </details>
                     <details class="tzr-faq-item">
                         <summary>Quelles sont les conditions en hiver vers les stations italiennes ?</summary>
-                        <p>En hiver, les routes sont maintenues pour l'accès aux stations de ski, mais les conditions météorologiques peuvent affecter le trajet. Nous recommandons de réserver tôt et de suivre les indications de vos chauffeurs pour des conditions de voyage optimales.</p>
+                        <p>En hiver, les routes sont entretenues pour l'accès aux stations de ski, mais les conditions météorologiques peuvent affecter le trajet. Nous recommandons de réserver tôt et de suivre les indications de vos chauffeurs le jour du trajet.</p>
                     </details>
                 </div>
             </div>

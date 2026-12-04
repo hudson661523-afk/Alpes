@@ -1,21 +1,175 @@
 /* Options Itinéraires — Chamonix vers Turin, Aoste, Annecy & Genève
+   Exact design reference: transfert-zurich-chamonix page (tzr-*)
    Scoped under: .page-options-itineraires-turin-aoste-annecy-geneve
-   Design reference: Wedding page (voyages-pour-mariages-et-evenements)
    Shared tokens from assets/css/style.css: --font-serif, --font-sans, --charcoal, --charcoal-soft, --gold, --gold-light, --warm-white, --slate, --white
 */
 
 /* Page containment */
 .page-options-itineraires-turin-aoste-annecy-geneve {
-    /* Prevents style leakage; all rules below are scoped to this class */
+    /* All rules below are scoped to this class */
 }
 
-/* === Hero === */
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-hero {
-    margin-top: clamp(72px, 8vw, 124px);
-    padding-top: clamp(20px, 3vw, 40px);
-    /* Prevent sticky header overlap at desktop */
+/* ==========================================================================
+   TYPOGRAPHY & BASE
+   ========================================================================== */
+
+/* Section kicker (eyebrow) */
+.section-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: clamp(8px, 1vw, 16px);
+    display: inline-block;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-hero .section-kicker {
+
+/* Rule line (horizontal divider) */
+.tzr-rule {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: clamp(16px, 2vw, 32px) 0;
+}
+
+/* Headings — use var(--font-serif) = Cormorant Garamond */
+.tzr-hero-title,
+.tzr-intro-title,
+.tzr-section-head,
+#fleet-title,
+#tzr-final-cta-title,
+.fleet-heading h2,
+.widget-title,
+.eos-hero-title,
+.pme-hero-title,
+.fleet-spec-label {
+    font-family: var(--font-serif);
+    color: var(--charcoal);
+    line-height: 1.08;
+    text-wrap: balance;
+}
+
+/* H1 hero — oversized serif with gold highlight */
+.tzr-hero-title {
+    font-size: clamp(48px, 6vw, 64px);
+    font-weight: 600;
+    margin: clamp(20px, 3vw, 32px) 0 8px;
+    display: inline-block;
+}
+.tzr-hero-title em {
+    font-style: normal;
+    color: var(--gold);
+    font-family: var(--font-serif);
+    font-size: inherit;
+}
+
+/* Body text */
+.tzr-hero-lead,
+.tzr-intro-copy p,
+.tzr-prepare-copy p,
+.destination-cta p,
+.fleet-card-body p,
+.tzr-faq p,
+.fleet-visual-note,
+.note {
+    font-family: var(--font-sans);
+    font-size: clamp(15px, 1.4vw, 16px);
+    line-height: 1.75;
+    color: var(--text);
+}
+
+/* Small labels / kickers in sections */
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-block;
+    margin-bottom: clamp(4px, 1vw, 8px);
+}
+
+/* Links & buttons */
+a,
+.btn {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   HERO — tzr-hero (exact Zurich match)
+   ========================================================================== */
+
+/* Hero section */
+.tzr-hero {
+    position: relative;
+    margin-top: clamp(96px, 12vw, 144px);
+    padding-top: clamp(20px, 3vw, 40px);
+}
+@media (max-width: 768px) {
+    .tzr-hero {
+        margin-top: clamp(64px, 10vw, 100px);
+    }
+}
+
+/* Hero media — full-bleed background image */
+.tzr-hero-media {
+    position: relative;
+    width: 100%;
+}
+.tzr-hero-media img {
+    width: 100%;
+    height: 1086px;
+    object-fit: cover;
+}
+
+/* Hero overlay (dark gradient) */
+.tzr-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(21,25,28,.8) 0%, rgba(21,25,28,.6) 50%, rgba(21,25,28,.4) 100%);
+}
+
+/* Hero content container */
+.tzr-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+}
+
+/* Breadcrumb */
+.tzr-breadcrumb {
+    margin: 0 0 clamp(24px, 4vw, 32px);
+    font-size: 12px;
+}
+.tzr-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.tzr-breadcrumb li {
+    white-space: nowrap;
+}
+.tzr-breadcrumb a {
+    color: var(--charcoal);
+    text-decoration: none;
+}
+.tzr-breadcrumb a:hover {
+    color: var(--gold);
+}
+.tzr-breadcrumb-sep {
+    margin: 0 4px;
+    color: var(--gold);
+}
+.tzr-breadcrumb-s[aria-current="page"] {
+    color: var(--gold);
+}
+
+/* Gold uppercase kicker */
+.eyebrow {
     font-size: 11px;
     font-weight: 800;
     letter-spacing: .12em;
@@ -23,23 +177,42 @@
     color: var(--gold);
     margin-bottom: clamp(8px, 1vw, 16px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-hero h1 {
+
+/* Hero H1 — oversized white serif with gold highlight */
+.tzr-hero-title {
     font-family: var(--font-serif);
-    font-size: clamp(40px, 4vw, 56px);
+    font-size: clamp(48px, 6vw, 64px);
+    font-weight: 600;
     line-height: 1.08;
     color: var(--charcoal);
-    margin: clamp(16px, 2vw, 32px) 0 8px;
-    /* Natural wrapping — no forced breaks */
-    text-wrap: balance;
+    margin: clamp(20px, 3vw, 32px) 0 8px;
+    display: inline-block;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-hero p {
+.tzr-hero-title em {
+    font-style: normal;
+    color: var(--gold);
+    font-family: var(--font-serif);
+    font-size: inherit;
+}
+
+/* Hero lead paragraph */
+.tzr-hero-lead {
     font-family: var(--font-sans);
-    font-size: clamp(16px, 1.5vw, 18px);
-    line-height: 1.75;
+    font-size: clamp(18px, 1.6vw, 20px);
+    line-height: 1.6;
     color: var(--text);
-    max-width: 90%;
+    max-width: 80%;
+    margin: 0;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-hero .btn-gold {
+
+/* Hero actions — CTA buttons */
+.tzr-hero-actions {
+    margin-top: clamp(24px, 4vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.tzr-hero-actions .btn-gold {
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 800;
@@ -52,61 +225,111 @@
     border: none;
     transition: transform .3s ease, background .3s ease;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-hero .btn-gold:hover {
+.tzr-hero-actions .btn-gold:hover {
     background: var(--gold-light);
     transform: translateY(-2px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-hero .btn-gold:focus-visible {
+.tzr-hero-actions .btn-gold:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 4px;
+}
+.tzr-hero-actions .btn-outline {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 16px 24px;
+    min-height: 54px;
+    background: transparent;
+    color: var(--warm-white);
+    border: 1px solid var(--gold);
+    transition: background .3s ease, transform .3s ease;
+}
+.tzr-hero-actions .btn-outline:hover {
+    background: rgba(21,25,28,.1);
+    transform: translateY(-2px);
+}
+.tzr-hero-actions .btn-outline:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
 
-/* === Destination Sections === */
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section {
-    margin-top: clamp(48px, 6vw, 72px);
+/* ==========================================================================
+   INTRODUCTION — tzr-intro (match Zurich structure)
+   ========================================================================== */
+
+/* Intro section */
+.tzr-intro {
+    margin: clamp(48px, 6vw, 72px) 0;
     padding: clamp(24px, 4vw, 48px) 0;
     border-top: 1px solid rgba(21,25,28,.08);
     border-bottom: 1px solid rgba(21,25,28,.08);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section:first-child {
+.tzr-intro:first-child {
     margin-top: 0;
     border-top: none;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section h2 {
+
+/* Intro grid — two-column on desktop, single on mobile */
+.tzr-intro-grid {
+    display: grid;
+    gap: clamp(24px, 4vw, 48px);
+}
+@media (min-width: 1024px) {
+    .tzr-intro-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.tzr-intro-grid .tzr-intro-head,
+.tzr-intro-grid .tzr-intro-copy {
+    order: 2;
+}
+@media (max-width: 1023px) {
+    .tzr-intro-grid .tzr-intro-head,
+    .tzr-intro-grid .tzr-intro-copy {
+        order: 1;
+    }
+}
+
+/* Intro head — kicker + H2 + rule */
+.tzr-intro-head {
+    margin-bottom: clamp(24px, 3vw, 32px);
+}
+.tzr-intro-head .section-kicker {
+    margin-bottom: clamp(4px, 1vw, 8px);
+}
+.tzr-intro-head h2 {
     font-family: var(--font-serif);
     font-size: clamp(32px, 4vw, 40px);
     color: var(--charcoal);
-    margin-bottom: clamp(16px, 2vw, 24px);
-    /* Natural heading wrapping */
-    text-wrap: balance;
+    margin: 0 0 clamp(8px, 1vw, 16px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section h3 {
-    font-family: var(--font-serif);
-    font-size: clamp(20px, 2.5vw, 24px);
-    color: var(--charcoal);
-    margin: clamp(24px, 3vw, 32px) 0 clamp(8px, 1vw, 16px);
+.tzr-intro-head .tzr-rule {
+    margin: clamp(16px, 2vw, 32px) 0;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section p {
-    font-family: var(--font-sans);
+
+/* Intro copy */
+.tzr-intro-copy p {
     font-size: clamp(15px, 1.4vw, 16px);
     line-height: 1.75;
     color: var(--text);
-    margin: 0 0 clamp(16px, 2vw, 24px);
+    margin: 0 0 clamp(24px, 4vw, 32px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section ul {
+.tzr-intro-copy ul.tzr-points {
     margin: 0;
     padding: 0;
     list-style: none;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section li {
-    font-family: var(--font-sans);
+.tzr-intro-copy ul.tzr-points li {
     font-size: clamp(15px, 1.4vw, 16px);
     line-height: 1.75;
     color: var(--text);
     margin: 0 0 clamp(8px, 1vw, 12px);
     position: relative;
-    padding-left: clamp(20px, 3vw, 28px);
+    padding-left: clamp(24px, 4vw, 32px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section li::before {
+.tzr-intro-copy ul.tzr-points li::before {
     content: "•";
     position: absolute;
     left: 0;
@@ -115,185 +338,484 @@
     line-height: 1;
 }
 
-/* Image styling within sections */
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section img {
+/* ==========================================================================
+   ITINERARY SECTIONS — tzr-itinerary structure
+   ========================================================================== */
+
+/* Itinerary section base */
+.tzr-itinerary {
+    margin: clamp(48px, 6vw, 72px) 0;
+    padding: clamp(24px, 4vw, 48px) 0;
+    border-top: 1px solid rgba(21,25,28,.08);
+    border-bottom: 1px solid rgba(21,25,28,.08);
+}
+.tzr-itinerary:first-child {
+    margin-top: 0;
+    border-top: none;
+}
+
+/* Itinerary grid — two-column desktop: text left/image right (alternating) */
+.tzr-itinerary-grid {
+    display: grid;
+    gap: clamp(32px, 4vw, 48px);
+    margin-bottom: clamp(48px, 6vw, 72px);
+}
+@media (min-width: 1024px) {
+    .tzr-itinerary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.tzr-itinerary-grid > * {
+    order: 2;
+}
+@media (max-width: 1023px) {
+    .tzr-itinerary-grid > * {
+        order: 1;
+        width: 100%;
+    }
+}
+.tzr-itinerary-grid .tzr-section-head {
+    order: 1;
+}
+.tzr-itinerary-grid figure {
+    order: 2;
+}
+@media (max-width: 1023px) {
+    .tzr-itinerary-grid figure {
+        width: 100%;
+        margin: 0 0 clamp(24px, 4vw, 32px);
+    }
+}
+
+/* Section head within itinerary */
+.tzr-itinerary .tzr-section-head {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 4vw, 32px);
+    color: var(--charcoal);
+    margin: 0 0 clamp(16px, 2vw, 24px);
+}
+.tzr-itinerary .tzr-section-head .section-kicker {
+    margin-bottom: clamp(4px, 1vw, 8px);
+}
+
+/* Itinerary text content */
+.tzr-itinerary p {
+    font-size: clamp(15px, 1.4vw, 16px);
+    line-height: 1.75;
+    color: var(--text);
+    margin: 0 0 clamp(24px, 4vw, 32px);
+}
+.tzr-itinerary h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 3vw, 24px);
+    color: var(--charcoal);
+    margin: clamp(24px, 3vw, 32px) 0 clamp(8px, 1vw, 16px);
+}
+.tzr-itinerary ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.tzr-itinerary li {
+    font-size: clamp(15px, 1.4vw, 16px);
+    line-height: 1.75;
+    color: var(--text);
+    margin: 0 0 clamp(8px, 1vw, 12px);
+    position: relative;
+    padding-left: clamp(24px, 4vw, 32px);
+}
+.tzr-itinerary li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: clamp(20px, 3vw, 24px);
+    line-height: 1;
+}
+
+/* Image within itinerary section */
+.tzr-itinerary img {
     width: 100%;
     height: auto;
     max-width: 100%;
-    border-radius: 12px;
+    border-radius: 16px;
     object-fit: cover;
-    margin: 0 0 clamp(16px, 3vw, 24px);
+    margin: 0 0 clamp(24px, 4vw, 32px);
     transition: transform .3s ease;
-    resize: horizontal;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section img:hover {
-    transform: scale(1.03);
-}
-
-/* Two-column desktop grid: image left, text right (and reverse on odd sections) */
-@media (min-width: 1024px) {
-    .page-options-itineraires-turin-aoste-annecy-geneve .destination-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: clamp(20px, 4vw, 32px);
-        align-items: center;
-    }
-    .page-options-itineraires-turin-aoste-annecy-geneve .destination-text {
-        order: 2;
-    }
-    .page-options-itineraires-turin-aoste-annecy-geneve .destination-section:nth-child(2n) .destination-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-    .page-options-itineraires-turin-aoste-annecy-geneve .destination-section:nth-child(2n) .destination-grid .destination-text {
-        order: 1;
-    }
+.tzr-itinerary img:hover {
+    transform: scale(1.02);
 }
 
-/* Mobile: single column, image on top, text below */
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section img {
-    order: 1;
-    width: 100%;
-    margin: 0 0 clamp(16px, 3vw, 24px);
-}
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-text {
-    order: 2;
-    width: 100%;
-}
+/ ==========================================================================
+   FLEET — Exact Zurich fleet-section match
+   ========================================================================== */
 
-/* === Fleet Section === */
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section#fleet {
-    background: var(--warm-white);
+/* Fleet section */
+.fleet-section {
     padding: clamp(48px, 6vw, 72px) 0;
+    background: var(--warm-white);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section#fleet h2 {
+.fleet-section .fleet-heading {
+    margin: 0 0 clamp(32px, 4vw, 48px);
+}
+.fleet-heading .section-kicker {
+    margin-bottom: clamp(8px, 1vw, 16px);
+}
+.fleet-heading h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4vw, 40px);
     color: var(--charcoal);
-    margin-bottom: clamp(24px, 3vw, 32px);
+    margin: 0 0 clamp(24px, 3vw, 32px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section#fleet dl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: clamp(16px, 3vw, 24px);
+.fleet-heading p {
+    font-size: clamp(16px, 1.5vw, 16px);
+    line-height: 1.6;
+    color: var(--text);
     margin: 0;
+
+/* Fleet carousel */
+.fleet-carousel {
+    position: relative;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section#fleet dt {
+.fleet-carousel-controls {
+    display: flex;
+    gap: 24px;
+    margin: clamp(24px, 4vw, 32px) 0;
+}
+.fleet-carousel-btn {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.fleet-carousel-btn svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--charcoal);
+    fill: none;
+}
+.fleet-carousel-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* Fleet grid */
+.fleet-grid {
+    display: grid;
+    gap: clamp(24px, 4vw, 32px);
+    margin: 0 -clamp(12px, 2vw, 16px);
+    overflow: hidden;
+    row-gap: 0;
+}
+@media (min-width: 1100px) {
+    .fleet-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+    .fleet-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.fleet-grid [data-fleet-track] {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Fleet card */
+.fleet-card {
+    position: relative;
+    scroll-snap: start;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 380px;
+}
+.fleet-card-media {
+    height: 55%;
+    overflow: hidden;
+}
+.fleet-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+.fleet-card-media img:hover {
+    transform: scale(1.02);
+}
+.fleet-card-body {
+    padding: clamp(20px, 3vw, 24px);
+    height: 45%;
+    display: flex;
+    flex-direction: column;
+}
+.fleet-card-body h3 {
     font-family: var(--font-serif);
     font-size: clamp(18px, 2vw, 20px);
     color: var(--charcoal);
-    flex: 0 0 clamp(200px, 25vw, 280px);
+    margin: 0 0 clamp(8px, 1vw, 12px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-section#fleet dd {
+.fleet-card-body p {
     font-family: var(--font-sans);
     font-size: clamp(14px, 1.3vw, 15px);
-    line-height: 1.6;
+    line-height: 1.5;
     color: var(--text);
-    flex: 1;
+    margin: 0 0 clamp(12px, 2vw, 16px);
+}
+.fleet-specs {
+    margin: clamp(12px, 2vw, 16px) 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(12px, 2vw, 16px);
+}
+.fleet-specs li {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.fleet-specs .fleet-spec-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+.fleet-specs .fleet-spec-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--slate);
+}
+.fleet-specs .fleet-spec-value {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-left: 4px;
+}
+.fleet-card-cta {
+    margin-top: auto;
+    padding: 12px 16px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--charcoal);
+    border: none;
+    width: 100%;
 }
 
-/* === FAQ === */
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-faq {
-    margin-top: clamp(48px, 6vw, 72px);
+/* Fleet pagination */
+.fleet-carousel-pagination {
+    display: flex;
+    justify-content: center;
+    margin: clamp(16px, 3vw, 24px) 0;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-faq .section-kicker {
+.fleet-carousel-pagination [aria-label] {
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   FAQ — Exact Zurich tzr-faq match (details/summary)
+   ========================================================================== */
+
+/* FAQ section */
+.tzr-faq {
+    margin: clamp(48px, 6vw, 72px) 0;
+}
+.tzr-faq .section-kicker {
     margin-bottom: clamp(8px, 1vw, 16px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-faq h2 {
+.tzr-faq h2 {
     font-family: var(--font-serif);
     font-size: clamp(32px, 4vw, 40px);
     color: var(--charcoal);
     margin: clamp(16px, 2vw, 32px) 0 24px;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .faq-grid {
-    display: grid;
-    gap: clamp(16px, 3vw, 24px);
+.tzr-faq .tzr-faq-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .faq-item {
+.tzr-faq .tzr-faq-item {
+    margin: 0 0 clamp(16px, 3vw, 24px);
     border: 1px solid rgba(21,25,28,.12);
     border-radius: 12px;
     overflow: hidden;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .faq-question {
-    width: 100%;
+.tzr-faq .tzr-faq-item details {
     padding: clamp(16px, 3vw, 24px);
+}
+.tzr-faq .tzr-faq-item summary {
     font-family: var(--font-serif);
     font-size: clamp(16px, 1.5vw, 18px);
     color: var(--charcoal);
-    background: none;
-    border: none;
-    text-align: left;
     cursor: pointer;
-    transition: color .2s ease;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .faq-question:hover {
-    color: var(--gold);
+.tzr-faq .tzr-faq-item summary::-webkit-details-marker {
+    display: none;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .faq-question:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 4px;
-}
-.page-options-itineraires-turin-aoste-annecy-geneve .faq-question svg {
-    margin-left: clamp(8px, 1vw, 12px);
+.tzr-faq .tzr-faq-item summary::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    right: clamp(24px, 4vw, 32px);
+    top: 50%;
+    margin-top: -12px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
     transition: transform .3s ease;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .faq-item[aria-expanded="true"] .faq-question svg {
-    transform: rotate(180deg);
+.tzr-faq .tzr-faq-item[aria-expanded="true"] summary::before {
+    transform: rotate(45deg);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .faq p {
-    padding: 0 clamp(24px, 4vw, 32px) clamp(16px, 3vw, 24px);
+.tzr-faq .tzr-faq-item summary::after {
+    content: "";
+    position: absolute;
+    right: clamp(24px, 4vw, 32px);
+    top: 50%;
+    margin-top: 6px;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    transition: background .3s ease;
+}
+.tzr-faq .tzr-faq-item p {
     font-family: var(--font-sans);
     font-size: clamp(15px, 1.4vw, 16px);
     line-height: 1.75;
     color: var(--text);
-    margin: 0;
+    margin: clamp(12px, 2vw, 16px) 0 0;
+    padding: 0;
+}
 
-/* === CTA Section === */
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-cta {
-    margin-top: clamp(48px, 6vw, 72px);
+/* ==========================================================================
+   FINAL CTA — tzr-final-cta match
+   ========================================================================== */
+
+/* Final CTA section */
+.nos-final-cta.tzr-final-cta {
+    margin: clamp(48px, 6vw, 72px) 0;
     background: var(--charcoal-soft);
     padding: clamp(48px, 6vw, 72px) 0;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-cta .section-kicker {
+.nos-final-cta .section-kicker {
     margin-bottom: clamp(8px, 1vw, 16px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-cta h2 {
+.nos-final-cta h2 {
     font-family: var(--font-serif);
     font-size: clamp(32px, 4vw, 40px);
     color: var(--warm-white);
     margin: 0 0 clamp(16px, 2vw, 24px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-cta p {
+.nos-final-cta p {
     font-family: var(--font-sans);
     font-size: clamp(16px, 1.5vw, 18px);
     line-height: 1.75;
     color: var(--slate);
     margin: 0 0 clamp(24px, 4vw, 32px);
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-cta .btn-gold,
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-cta .btn-outline {
-    min-height: 54px;
-    padding: 16px 24px;
+.nos-final-cta .final-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.nos-final-cta .final-cta-btn {
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: .12em;
     text-transform: uppercase;
-}
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-cta .btn-gold {
+    padding: 16px 24px;
+    min-height: 54px;
     background: var(--gold);
     color: var(--charcoal);
     border: none;
+    flex: 1;
 }
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-cta .btn-outline {
+.nos-final-cta .final-cta-btn-secondary {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 16px 24px;
+    min-height: 54px;
     background: transparent;
     color: var(--warm-white);
     border: 1px solid var(--gold);
+    flex: 1;
 }
 
-/* === Responsive: Mobile overlaps hero fix === */
-.page-options-itineraires-turin-aoste-annecy-geneve .destination-hero {
-    margin-top: clamp(96px, 12vw, 144px);
-}
+/* ==========================================================================
+   RESPONSIVE UTILITIES
+   ========================================================================== */
+
+/* Prevent hero overlap with sticky header on mobile */
 @media (max-width: 768px) {
-    .page-options-itineraires-turin-aoste-annecy-geneve .destination-hero {
+    .tzr-hero {
         margin-top: clamp(64px, 10vw, 100px);
     }
+    .tzr-hero-lead {
+        max-width: 100%;
+    }
+    .tzr-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .tzr-hero-actions .btn {
+        width: 100%;
+    }
+    .tzr-intro-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .tzr-intro-copy ul.tzr-points li {
+        padding-left: clamp(20px, 4vw, 28px);
+    }
+    .tzr-itinerary-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .fleet-grid {
+        grid-template-columns: 1fr !important;
+    }
 }
+
+/* Ensure images don't overflow on mobile */
+.tzr-hero-media img,
+.tzr-itinerary img,
+.fleet-card-media img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+}
+
+/* ==========================================================================
+   MOBILE-SPECIFIC: hero overlap fix
+   ========================================================================== */
+@media (max-height: 480px) and (max-width: 768px) {
+    .tzr-hero {
+        margin-top: clamp(48px, 8vw, 64px);
+    }
+}
+
+/* ==========================================================================
+   IMPORTANT: Never modify assets/css/style.css
+   All design tokens are referenced via var() from the shared stylesheet.
+   ========================================================================== */

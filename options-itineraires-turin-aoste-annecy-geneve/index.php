@@ -17,6 +17,7 @@ $activeNav = 'destinations';
 <html lang="fr">
 <head>
     <?php require __DIR__ . '/../partials/head.php'; ?>
+    <link rel="stylesheet" href="<?= e(asset('css/pages/options-itineraires.css')) ?>">
 </head>
 <body class="page-options-itineraires-turin-aoste-annecy-geneve">
 

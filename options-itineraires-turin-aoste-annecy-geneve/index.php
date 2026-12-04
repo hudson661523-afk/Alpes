@@ -78,7 +78,7 @@ $activeNav = 'destinations';
                         <p>Depuis Chamonix, le trajet vers Turin emprunte le col du Mont-Blanc ou le tunnel du Mont-Blanc selon les conditions météorologiques et votre préférence. Le trajet dure environ 1h30 à 2h30.</p>
                         <a class="btn btn-outline" href="<?= $config['home_url'] . 'transfert-turin-chamonix/' ?>">Voir le transfert Turin-Chamonix</a>
                     </div>
-                    <img src="<?= asset('images/alpes-destination-milan.webp') ?>" alt="Turin etPiémont, architecture baroque et skyline" width="1672" height="941" loading="lazy" decoding="async" aria-label="Turin, architecture baroque et skyline">
+                    <img src="<?= asset('images/alpes-hero-valley.webp') ?>" alt="Paysage alpin sur les routes reliant Chamonix à l'Italie" width="1672" height="941" loading="lazy" decoding="async" aria-label="Paysage alpin sur les routes reliant Chamonix à l'Italie">
                 </div>
             </div>
         </section>

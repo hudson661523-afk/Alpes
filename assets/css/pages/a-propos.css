@@ -1,0 +1,932 @@
+/* ==========================================================================
+   À propos de nous — premium company page
+   --------------------------------------------------------------------------
+   ARCHITECTURE SOURCE:
+   The working Zurich (assets/css/style.css lines 4976-5147) and Options
+   Itinéraires (assets/css/pages/options-itineraires.css) declarations are
+   re-used here, re-prefixed to this page's body class. Nothing is invented:
+   tokens, hero layering, section rhythm, editorial grids, booking steps and
+   final-CTA treatment follow the two owner-approved pages.
+
+   SHARED GLOBAL CLASSES intentionally NOT redefined here (they apply as-is):
+   .container, .btn / .btn-gold / .btn-outline, .section-kicker, .eyebrow,
+   .hero-actions, .service-link (color only is overridden on light cards),
+   .fleet-section and all .fleet-* markup, .nos-final-cta / .final-cta-*.
+
+   SECTION RHYTHM: every section carries clamp(72px, 8vw, 112px) vertical
+   padding so images and text never touch an adjacent section boundary —
+   the spacing lives INSIDE each section (lesson applied from Options
+   Itinéraires).
+
+   Scoped under: .page-a-propos-de-nous
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page tokens + dark canvas  (mirrors style.css line 4976)
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous {
+    --ap-dark: #15191c;
+    --ap-dark-soft: #1d2327;
+    --ap-gold: #b99a64;
+    --ap-gold-light: #d8c39a;
+    --ap-gold-deep: #806536;
+    --ap-cream: #f7f5f0;
+    background: #111618;
+    color: var(--text);
+    font-family: var(--font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   2. Header overlay on the dark hero  (mirrors style.css lines 4977-4982)
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.page-a-propos-de-nous .site-header.is-scrolled {
+    position: fixed;
+    background: rgba(21, 25, 28, .96);
+}
+.page-a-propos-de-nous .utility-bar {
+    background: rgba(255, 255, 255, .03);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.page-a-propos-de-nous .utility-list a,
+.page-a-propos-de-nous .utility-note,
+.page-a-propos-de-nous .nav-link {
+    color: rgba(255, 255, 255, .86);
+}
+.page-a-propos-de-nous .nav-link:hover,
+.page-a-propos-de-nous .nav-link:focus-visible,
+.page-a-propos-de-nous .nav-dropdown-toggle.is-active {
+    color: var(--gold-light);
+}
+.page-a-propos-de-nous .nav-toggle span {
+    background: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO  (mirrors style.css lines 4984-5001)
+   Media + overlay are position:absolute so they stack BEHIND the content.
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: end;
+    padding: 164px 0 84px;
+    background: #0f1418;
+    overflow: clip;
+}
+.page-a-propos-de-nous .ap-hero-media,
+.page-a-propos-de-nous .ap-hero-overlay {
+    position: absolute;
+    inset: 0;
+}
+.page-a-propos-de-nous .ap-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(.78) brightness(.5);
+}
+.page-a-propos-de-nous .ap-hero-overlay {
+    background:
+        linear-gradient(90deg, rgba(10, 14, 17, .88) 0%, rgba(10, 14, 17, .62) 42%, rgba(10, 14, 17, .35) 100%),
+        linear-gradient(180deg, rgba(10, 14, 17, .2) 0%, rgba(10, 14, 17, .1) 45%, rgba(10, 14, 17, .72) 100%);
+}
+.page-a-propos-de-nous .ap-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+/* Breadcrumb inside the hero */
+.page-a-propos-de-nous .ap-breadcrumb {
+    margin-bottom: 22px;
+}
+.page-a-propos-de-nous .ap-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: rgba(247, 245, 240, .72);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+}
+.page-a-propos-de-nous .ap-breadcrumb a {
+    color: rgba(247, 245, 240, .72);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(216, 195, 154, .4);
+    padding-bottom: 2px;
+}
+.page-a-propos-de-nous .ap-breadcrumb a:hover,
+.page-a-propos-de-nous .ap-breadcrumb a:focus-visible {
+    color: var(--ap-gold-light);
+    border-bottom-color: var(--ap-gold-light);
+}
+.page-a-propos-de-nous .ap-breadcrumb li[aria-current="page"] {
+    color: var(--ap-gold-light);
+}
+.page-a-propos-de-nous .ap-breadcrumb-sep {
+    margin-right: 8px;
+    color: rgba(216, 195, 154, .7);
+}
+
+/* Gold kicker inside the hero */
+.page-a-propos-de-nous .ap-hero .eyebrow {
+    margin-bottom: 18px;
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .28em;
+}
+.page-a-propos-de-nous .ap-hero .eyebrow-line {
+    display: none;
+}
+
+/* Oversized white serif H1 with gold highlight */
+.page-a-propos-de-nous .ap-hero-title {
+    max-width: 920px;
+    margin: 0;
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: clamp(54px, 7vw, 90px);
+    font-weight: 500;
+    line-height: .96;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+.page-a-propos-de-nous .ap-hero-title em {
+    color: var(--gold-light);
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Lead paragraph inside the hero */
+.page-a-propos-de-nous .ap-hero-lead {
+    max-width: 650px;
+    margin: 28px 0 0;
+    color: rgba(247, 245, 240, .84);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Hero CTAs */
+.page-a-propos-de-nous .ap-hero-actions {
+    gap: 14px;
+    margin-top: 34px;
+}
+.page-a-propos-de-nous .ap-hero-actions .btn {
+    min-height: 52px;
+}
+
+/* --------------------------------------------------------------------------
+   4. SECTION RHYTHM + BACKGROUNDS  (mirrors style.css lines 5003-5007)
+   One shared rhythm keeps every boundary generous and consistent; images
+   live inside the padding, never flush against an adjacent section.
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-intro,
+.page-a-propos-de-nous .ap-approach,
+.page-a-propos-de-nous .ap-services,
+.page-a-propos-de-nous .ap-booking,
+.page-a-propos-de-nous .ap-zones,
+.page-a-propos-de-nous .ap-why {
+    padding: clamp(72px, 8vw, 112px) 0;
+}
+.page-a-propos-de-nous .ap-intro {
+    background: #f7f4ef;
+}
+.page-a-propos-de-nous .ap-approach {
+    background: transparent; /* dark page canvas (#111618) shows through */
+}
+.page-a-propos-de-nous .ap-services,
+.page-a-propos-de-nous .ap-zones {
+    background: #fff;
+}
+.page-a-propos-de-nous .ap-booking {
+    background: var(--ap-dark-soft);
+    color: var(--warm-white);
+}
+.page-a-propos-de-nous .ap-why {
+    background: var(--ap-cream);
+}
+.page-a-propos-de-nous .section-kicker {
+    color: var(--ap-gold-deep);
+}
+.page-a-propos-de-nous .ap-approach .section-kicker,
+.page-a-propos-de-nous .ap-booking .section-kicker {
+    color: var(--ap-gold-light);
+}
+
+/* --------------------------------------------------------------------------
+   5. SHARED SECTION HEADS + TYPOGRAPHY  (mirrors style.css 5030-5047)
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-section-head {
+    max-width: 760px;
+    margin-bottom: clamp(36px, 4.5vw, 52px);
+}
+.page-a-propos-de-nous .ap-section-head .section-kicker,
+.page-a-propos-de-nous .ap-intro-head .section-kicker,
+.page-a-propos-de-nous .ap-approach-copy .section-kicker,
+.page-a-propos-de-nous .ap-booking-copy .section-kicker,
+.page-a-propos-de-nous .ap-zones-copy .section-kicker {
+    margin-bottom: 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .28em;
+}
+.page-a-propos-de-nous .ap-section-head p {
+    margin: 16px 0 0;
+    max-width: 64ch;
+}
+.page-a-propos-de-nous .ap-center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+.page-a-propos-de-nous .ap-center .section-kicker {
+    justify-content: center;
+}
+.page-a-propos-de-nous .ap-center .section-kicker::after {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: rgba(185, 154, 100, .55);
+}
+.page-a-propos-de-nous .ap-center p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-a-propos-de-nous .ap-intro h2,
+.page-a-propos-de-nous .ap-section-head h2,
+.page-a-propos-de-nous .ap-approach-copy h2,
+.page-a-propos-de-nous .ap-booking h2,
+.page-a-propos-de-nous .ap-zones-copy h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 3.8vw, 46px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    color: var(--charcoal);
+}
+.page-a-propos-de-nous .ap-intro h2 {
+    line-height: 1.08;
+}
+.page-a-propos-de-nous .ap-intro h2 em,
+.page-a-propos-de-nous .ap-section-head h2 em,
+.page-a-propos-de-nous .ap-zones-copy h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ap-gold-deep);
+}
+.page-a-propos-de-nous .ap-approach-copy h2,
+.page-a-propos-de-nous .ap-booking h2 {
+    color: var(--warm-white);
+}
+.page-a-propos-de-nous .ap-approach-copy h2 em,
+.page-a-propos-de-nous .ap-booking h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ap-gold-light);
+}
+.page-a-propos-de-nous .ap-intro-copy p,
+.page-a-propos-de-nous .ap-section-head p,
+.page-a-propos-de-nous .ap-zones-copy p {
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-a-propos-de-nous .ap-intro-copy a,
+.page-a-propos-de-nous .ap-section-head a,
+.page-a-propos-de-nous .ap-zones-copy a,
+.page-a-propos-de-nous .ap-services-note a,
+.page-a-propos-de-nous .ap-zones-note a {
+    color: var(--ap-gold-deep);
+    text-decoration: underline;
+    text-decoration-color: rgba(185, 154, 100, .45);
+    text-underline-offset: 3px;
+}
+.page-a-propos-de-nous .ap-intro-copy a:hover,
+.page-a-propos-de-nous .ap-section-head a:hover,
+.page-a-propos-de-nous .ap-zones-copy a:hover,
+.page-a-propos-de-nous .ap-services-note a:hover,
+.page-a-propos-de-nous .ap-zones-note a:hover {
+    color: var(--charcoal);
+    text-decoration-color: var(--ap-gold);
+}
+.page-a-propos-de-nous .ap-rule {
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin-top: 28px;
+    background: linear-gradient(90deg, var(--ap-gold), rgba(185, 154, 100, .2));
+}
+
+/* --------------------------------------------------------------------------
+   6. PRÉSENTATION — cream two-column intro (mirrors .tzr-intro)
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+}
+.page-a-propos-de-nous .ap-intro-head,
+.page-a-propos-de-nous .ap-intro-copy {
+    width: 100%;
+    min-width: 0;
+}
+.page-a-propos-de-nous .ap-intro-copy p {
+    margin: 0 0 18px;
+    max-width: 64ch;
+}
+.page-a-propos-de-nous .ap-intro-copy p:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Planning bullet points (mirrors .tzr-points) */
+.page-a-propos-de-nous .ap-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 28px 0 0;
+    padding: 22px 0 0;
+    list-style: none;
+    border-top: 1px solid rgba(185, 154, 100, .22);
+}
+.page-a-propos-de-nous .ap-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+.page-a-propos-de-nous .ap-point-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(185, 154, 100, .12);
+    color: var(--ap-gold-deep);
+    flex: 0 0 28px;
+}
+.page-a-propos-de-nous .ap-point-icon svg {
+    width: 15px;
+    height: 15px;
+}
+/* Safety net: no inline SVG in the points list may exceed 24px */
+.page-a-propos-de-nous .ap-points svg {
+    max-width: 24px;
+    max-height: 24px;
+    flex: 0 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   7. NOTRE APPROCHE — editorial image/text on the dark canvas
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-approach-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+    align-items: center;
+}
+.page-a-propos-de-nous .ap-approach-media {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 4 / 3;
+}
+.page-a-propos-de-nous .ap-approach-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: transform .6s var(--ease);
+}
+.page-a-propos-de-nous .ap-approach-media:hover img {
+    transform: scale(1.04);
+}
+.page-a-propos-de-nous .ap-approach-copy {
+    min-width: 0;
+}
+.page-a-propos-de-nous .ap-approach-copy p {
+    margin: 0 0 18px;
+    color: rgba(247, 245, 240, .8);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-a-propos-de-nous .ap-approach-list {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(216, 195, 154, .28);
+}
+.page-a-propos-de-nous .ap-approach-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    color: rgba(247, 245, 240, .75);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.85;
+}
+.page-a-propos-de-nous .ap-approach-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+.page-a-propos-de-nous .ap-approach-list li strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--warm-white);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+/* --------------------------------------------------------------------------
+   8. NOS SERVICES — responsive image cards (white section, bordered cards
+      follow the approved .tzr-departure-card treatment)
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+.page-a-propos-de-nous .ap-service-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid rgba(21, 25, 28, .08);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+}
+.page-a-propos-de-nous .ap-service-card:hover,
+.page-a-propos-de-nous .ap-service-card:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(185, 154, 100, .45);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .1);
+}
+.page-a-propos-de-nous .ap-service-media {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+.page-a-propos-de-nous .ap-service-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s var(--ease);
+}
+.page-a-propos-de-nous .ap-service-card:hover .ap-service-media img,
+.page-a-propos-de-nous .ap-service-card:focus-within .ap-service-media img {
+    transform: scale(1.05);
+}
+.page-a-propos-de-nous .ap-service-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px 22px 26px;
+}
+.page-a-propos-de-nous .ap-service-body h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(21px, 1.8vw, 24px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    color: var(--charcoal);
+}
+.page-a-propos-de-nous .ap-service-body p {
+    margin: 0 0 18px;
+    flex: 1;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.85;
+}
+/* The shared .service-link is tuned for dark backgrounds (gold-light);
+   on white cards it switches to the accessible gold-deep. */
+.page-a-propos-de-nous .ap-service-card .service-link {
+    color: var(--ap-gold-deep);
+    border-bottom-color: rgba(185, 154, 100, .45);
+}
+.page-a-propos-de-nous .ap-service-card .service-link:hover,
+.page-a-propos-de-nous .ap-service-card .service-link:focus-visible {
+    color: var(--charcoal);
+    border-bottom-color: var(--ap-gold);
+}
+.page-a-propos-de-nous .ap-services-note {
+    margin: 34px 0 0;
+    max-width: 76ch;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   9. RÉSERVATIONS — dark-soft booking pattern (mirrors .tzr-booking +
+      .tzr-step-list). The fleet section above is globally styled and needs
+      no page CSS.
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-booking-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+.page-a-propos-de-nous .ap-booking-copy {
+    min-width: 0;
+}
+.page-a-propos-de-nous .ap-booking-copy > p {
+    margin: 18px 0 26px;
+    max-width: 52ch;
+    color: rgba(247, 245, 240, .8);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-a-propos-de-nous .ap-booking-contact {
+    margin-top: 34px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(216, 195, 154, .28);
+}
+.page-a-propos-de-nous .ap-booking-kicker {
+    margin: 0 0 16px;
+    color: var(--ap-gold-light);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+}
+.page-a-propos-de-nous .ap-contact-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+.page-a-propos-de-nous .ap-contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: rgba(247, 245, 240, .85);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+}
+.page-a-propos-de-nous .ap-contact-list svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin-top: 3px;
+    color: var(--ap-gold-light);
+}
+.page-a-propos-de-nous .ap-contact-list a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.page-a-propos-de-nous .ap-contact-list a:hover,
+.page-a-propos-de-nous .ap-contact-list a:focus-visible {
+    color: var(--warm-white);
+    border-bottom-color: var(--ap-gold-light);
+}
+
+.page-a-propos-de-nous .ap-step-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid rgba(247, 245, 240, .12);
+}
+.page-a-propos-de-nous .ap-step-list li {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(247, 245, 240, .12);
+}
+.page-a-propos-de-nous .ap-step-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+.page-a-propos-de-nous .ap-step-list h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0 0 8px;
+    color: var(--warm-white);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1.45;
+    text-transform: uppercase;
+}
+.page-a-propos-de-nous .ap-step-num {
+    color: var(--ap-gold-light);
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+}
+.page-a-propos-de-nous .ap-step-list p {
+    margin: 0;
+    color: rgba(247, 245, 240, .78);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   10. ZONES DESSERVIES — editorial image/text on white
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-zones-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(32px, 4vw, 64px);
+    align-items: center;
+}
+.page-a-propos-de-nous .ap-zones-copy {
+    min-width: 0;
+}
+.page-a-propos-de-nous .ap-zones-copy p {
+    margin: 0 0 18px;
+    max-width: 64ch;
+}
+.page-a-propos-de-nous .ap-zones-copy p:last-of-type {
+    margin-bottom: 0;
+}
+.page-a-propos-de-nous .ap-zone-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(185, 154, 100, .28);
+}
+.page-a-propos-de-nous .ap-zone-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    border: 1px solid rgba(21, 25, 28, .16);
+    border-radius: 999px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-decoration: none;
+    transition: border-color .3s var(--ease), color .3s var(--ease), background .3s var(--ease);
+}
+.page-a-propos-de-nous .ap-zone-chip:hover {
+    border-color: var(--ap-gold);
+    background: rgba(185, 154, 100, .1);
+    color: var(--ap-gold-deep);
+}
+.page-a-propos-de-nous .ap-zone-chip:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+.page-a-propos-de-nous .ap-zones-note {
+    margin: 22px 0 0;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.85;
+}
+.page-a-propos-de-nous .ap-zones-media {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 4 / 3;
+}
+.page-a-propos-de-nous .ap-zones-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: transform .6s var(--ease);
+}
+.page-a-propos-de-nous .ap-zones-media:hover img {
+    transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   11. POURQUOI NOUS CHOISIR — cream section, white cards
+       (mirrors .tzr-why-grid / .tzr-why-card)
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+.page-a-propos-de-nous .ap-why-card {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid rgba(21, 25, 28, .08);
+    border-radius: 16px;
+    overflow: hidden;
+}
+.page-a-propos-de-nous .ap-why-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(185, 154, 100, .12);
+    color: var(--ap-gold-deep);
+    margin-bottom: 18px;
+}
+.page-a-propos-de-nous .ap-why-icon svg {
+    width: 20px;
+    height: 20px;
+}
+.page-a-propos-de-nous .ap-why-card h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    color: var(--charcoal);
+}
+.page-a-propos-de-nous .ap-why-card p {
+    margin: 0;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   12. FINAL CTA  (mirrors style.css .tzr-final-cta overrides)
+   The section already carries the shared .final-cta classes, so the global
+   padding schedule (96 / 84 / 72px) applies as-is.
+   -------------------------------------------------------------------------- */
+.page-a-propos-de-nous .ap-final-cta .final-cta-overlay {
+    background: linear-gradient(90deg, rgba(21, 25, 28, .86), rgba(21, 25, 28, .56));
+}
+.page-a-propos-de-nous .ap-final-cta .section-kicker {
+    color: var(--ap-gold-light);
+}
+.page-a-propos-de-nous .ap-final-cta-content h2 {
+    max-width: none;
+    color: var(--warm-white);
+}
+.page-a-propos-de-nous .ap-final-cta-content h2 em {
+    color: var(--ap-gold-light);
+    font-style: italic;
+    font-weight: 400;
+}
+.page-a-propos-de-nous .ap-final-cta-content p {
+    max-width: 680px;
+    width: 100%;
+    margin-inline: 0;
+    color: rgba(247, 245, 240, .86);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-a-propos-de-nous .ap-final-cta-content .final-cta-actions {
+    justify-content: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   13. RESPONSIVE  (mirrors style.css lines 5144-5147)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+    .page-a-propos-de-nous .ap-service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .page-a-propos-de-nous .ap-intro-grid,
+    .page-a-propos-de-nous .ap-approach-grid,
+    .page-a-propos-de-nous .ap-booking-grid,
+    .page-a-propos-de-nous .ap-zones-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-a-propos-de-nous .ap-why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .page-a-propos-de-nous .ap-approach-media,
+    .page-a-propos-de-nous .ap-zones-media {
+        max-width: 760px;
+    }
+}
+
+@media (max-width: 700px) {
+    .page-a-propos-de-nous .ap-hero {
+        min-height: auto;
+        padding: 148px 0 64px;
+    }
+    .page-a-propos-de-nous .ap-hero-title {
+        font-size: clamp(40px, 11vw, 54px);
+        line-height: .98;
+    }
+    .page-a-propos-de-nous .ap-breadcrumb {
+        margin-bottom: 18px;
+    }
+    .page-a-propos-de-nous .ap-breadcrumb ol {
+        font-size: 10px;
+        letter-spacing: .04em;
+    }
+    .page-a-propos-de-nous .ap-hero-lead,
+    .page-a-propos-de-nous .ap-intro-copy p,
+    .page-a-propos-de-nous .ap-section-head p,
+    .page-a-propos-de-nous .ap-zones-copy p,
+    .page-a-propos-de-nous .ap-approach-copy p,
+    .page-a-propos-de-nous .ap-booking-copy > p,
+    .page-a-propos-de-nous .ap-service-body p,
+    .page-a-propos-de-nous .ap-why-card p,
+    .page-a-propos-de-nous .ap-step-list p,
+    .page-a-propos-de-nous .ap-approach-list li,
+    .page-a-propos-de-nous .ap-final-cta-content p {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+    .page-a-propos-de-nous .ap-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .page-a-propos-de-nous .ap-hero-actions .btn,
+    .page-a-propos-de-nous .final-cta-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .page-a-propos-de-nous .ap-intro h2,
+    .page-a-propos-de-nous .ap-section-head h2,
+    .page-a-propos-de-nous .ap-zones-copy h2 {
+        font-size: clamp(28px, 8.2vw, 34px);
+    }
+    .page-a-propos-de-nous .ap-service-grid,
+    .page-a-propos-de-nous .ap-why-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-a-propos-de-nous .ap-step-list h3 {
+        align-items: flex-start;
+    }
+    .page-a-propos-de-nous .ap-step-num {
+        font-size: 30px;
+    }
+    .page-a-propos-de-nous .ap-zone-chip {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+    .page-a-propos-de-nous .ap-final-cta-content p {
+        max-width: 100%;
+    }
+    .page-a-propos-de-nous .ap-services-note,
+    .page-a-propos-de-nous .ap-zones-note {
+        font-size: 13.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-a-propos-de-nous .ap-service-card,
+    .page-a-propos-de-nous .ap-service-media img,
+    .page-a-propos-de-nous .ap-approach-media img,
+    .page-a-propos-de-nous .ap-zones-media img {
+        transition: none;
+        transform: none;
+    }
+}

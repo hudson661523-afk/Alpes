@@ -1,0 +1,1004 @@
+/* ==========================================================================
+   Contact — premium contact page
+   --------------------------------------------------------------------------
+   ARCHITECTURE SOURCE:
+   The owner-approved À propos (assets/css/pages/a-propos.css) and Zurich
+   (assets/css/style.css lines 4976-5147) declarations are re-used here,
+   re-prefixed to this page's body class. Nothing is invented: tokens, hero
+   layering, section rhythm, editorial grids, booking steps, FAQ accordion
+   and final-CTA treatment follow the two approved pages.
+
+   SHARED GLOBAL CLASSES intentionally NOT redefined here (they apply as-is):
+   .container, .btn / .btn-gold / .btn-outline / .btn-dark, .section-kicker,
+   .eyebrow, .hero-actions, .nos-final-cta / .final-cta-*, .skip-link.
+
+   SECTION RHYTHM: every section carries clamp(72px, 8vw, 112px) vertical
+   padding so images and text never touch an adjacent section boundary —
+   the spacing lives INSIDE each section.
+
+   SECTION RHYTHM / BACKGROUNDS:
+   hero (dark media) → methods (white) → prepare (cream) → booking (dark
+   canvas) → details (white) → zone (dark canvas) → faq (cream) → final CTA
+   (dark media) → footer (dark).
+
+   Scoped under: .page-contacter-nous
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page tokens + dark canvas  (mirrors a-propos.css section 1)
+   -------------------------------------------------------------------------- */
+.page-contacter-nous {
+    --ct-dark: #15191c;
+    --ct-dark-soft: #1d2327;
+    --ct-gold: #b99a64;
+    --ct-gold-light: #d8c39a;
+    --ct-gold-deep: #806536;
+    --ct-cream: #f7f5f0;
+    background: #111618;
+    color: var(--text);
+    font-family: var(--font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   2. Header overlay on the dark hero  (mirrors a-propos.css section 2)
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.page-contacter-nous .site-header.is-scrolled {
+    position: fixed;
+    background: rgba(21, 25, 28, .96);
+}
+.page-contacter-nous .utility-bar {
+    background: rgba(255, 255, 255, .03);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.page-contacter-nous .utility-list a,
+.page-contacter-nous .utility-note,
+.page-contacter-nous .nav-link {
+    color: rgba(255, 255, 255, .86);
+}
+.page-contacter-nous .nav-link:hover,
+.page-contacter-nous .nav-link:focus-visible,
+.page-contacter-nous .nav-dropdown-toggle.is-active {
+    color: var(--ct-gold-light);
+}
+.page-contacter-nous .nav-toggle span {
+    background: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO  (mirrors a-propos.css section 3)
+   Media + overlay are position:absolute so they stack BEHIND the content.
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: end;
+    padding: 164px 0 84px;
+    background: #0f1418;
+    overflow: clip;
+}
+.page-contacter-nous .ct-hero-media,
+.page-contacter-nous .ct-hero-overlay {
+    position: absolute;
+    inset: 0;
+}
+.page-contacter-nous .ct-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(.78) brightness(.5);
+}
+.page-contacter-nous .ct-hero-overlay {
+    background:
+        linear-gradient(90deg, rgba(10, 14, 17, .88) 0%, rgba(10, 14, 17, .62) 42%, rgba(10, 14, 17, .35) 100%),
+        linear-gradient(180deg, rgba(10, 14, 17, .2) 0%, rgba(10, 14, 17, .1) 45%, rgba(10, 14, 17, .72) 100%);
+}
+.page-contacter-nous .ct-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+/* Breadcrumb inside the hero */
+.page-contacter-nous .ct-breadcrumb {
+    margin-bottom: 22px;
+}
+.page-contacter-nous .ct-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: rgba(247, 245, 240, .72);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+}
+.page-contacter-nous .ct-breadcrumb a {
+    color: rgba(247, 245, 240, .72);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(216, 195, 154, .4);
+    padding-bottom: 2px;
+}
+.page-contacter-nous .ct-breadcrumb a:hover,
+.page-contacter-nous .ct-breadcrumb a:focus-visible {
+    color: var(--ct-gold-light);
+    border-bottom-color: var(--ct-gold-light);
+}
+.page-contacter-nous .ct-breadcrumb li[aria-current="page"] {
+    color: var(--ct-gold-light);
+}
+.page-contacter-nous .ct-breadcrumb-sep {
+    margin-right: 8px;
+    color: rgba(216, 195, 154, .7);
+}
+
+/* Gold kicker inside the hero */
+.page-contacter-nous .ct-hero .eyebrow {
+    margin-bottom: 18px;
+    color: var(--ct-gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .28em;
+}
+.page-contacter-nous .ct-hero .eyebrow-line {
+    display: none;
+}
+
+/* Oversized white serif H1 with gold highlight */
+.page-contacter-nous .ct-hero-title {
+    max-width: 940px;
+    margin: 0;
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: clamp(54px, 7vw, 90px);
+    font-weight: 500;
+    line-height: .96;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+.page-contacter-nous .ct-hero-title em {
+    color: var(--ct-gold-light);
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Lead paragraph inside the hero */
+.page-contacter-nous .ct-hero-lead {
+    max-width: 650px;
+    margin: 28px 0 0;
+    color: rgba(247, 245, 240, .84);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Hero CTAs */
+.page-contacter-nous .ct-hero-actions {
+    gap: 14px;
+    margin-top: 34px;
+}
+.page-contacter-nous .ct-hero-actions .btn {
+    min-height: 52px;
+}
+
+/* --------------------------------------------------------------------------
+   4. SECTION RHYTHM + BACKGROUNDS  (mirrors a-propos.css section 4)
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-methods,
+.page-contacter-nous .ct-prepare,
+.page-contacter-nous .ct-booking,
+.page-contacter-nous .ct-details,
+.page-contacter-nous .ct-zone,
+.page-contacter-nous .ct-faq {
+    padding: clamp(72px, 8vw, 112px) 0;
+}
+.page-contacter-nous .ct-methods,
+.page-contacter-nous .ct-details {
+    background: #fff;
+}
+.page-contacter-nous .ct-prepare,
+.page-contacter-nous .ct-faq {
+    background: var(--ct-cream);
+}
+.page-contacter-nous .ct-booking,
+.page-contacter-nous .ct-zone {
+    background: transparent; /* dark page canvas (#111618) shows through */
+    color: var(--warm-white);
+}
+.page-contacter-nous .ct-section-head .section-kicker,
+.page-contacter-nous .ct-prepare-copy .section-kicker,
+.page-contacter-nous .ct-details .section-kicker,
+.page-contacter-nous .ct-faq-head .section-kicker {
+    color: var(--ct-gold-deep);
+}
+.page-contacter-nous .ct-booking .section-kicker,
+.page-contacter-nous .ct-zone .section-kicker {
+    color: var(--ct-gold-light);
+}
+
+/* --------------------------------------------------------------------------
+   5. SHARED SECTION HEADS + TYPOGRAPHY  (mirrors a-propos.css section 5)
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-section-head {
+    max-width: 760px;
+    margin-bottom: clamp(36px, 4.5vw, 52px);
+}
+.page-contacter-nous .ct-section-head .section-kicker,
+.page-contacter-nous .ct-prepare-copy .section-kicker,
+.page-contacter-nous .ct-booking-copy .section-kicker,
+.page-contacter-nous .ct-zone-copy .section-kicker,
+.page-contacter-nous .ct-faq-head .section-kicker {
+    margin-bottom: 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .28em;
+}
+.page-contacter-nous .ct-section-head p {
+    margin: 16px 0 0;
+    max-width: 64ch;
+}
+
+.page-contacter-nous .ct-methods h2,
+.page-contacter-nous .ct-section-head h2,
+.page-contacter-nous .ct-prepare-copy h2,
+.page-contacter-nous .ct-booking h2,
+.page-contacter-nous .ct-details h2,
+.page-contacter-nous .ct-zone-copy h2,
+.page-contacter-nous .ct-faq-head h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 3.8vw, 46px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    color: var(--charcoal);
+}
+.page-contacter-nous .ct-methods h2 em,
+.page-contacter-nous .ct-section-head h2 em,
+.page-contacter-nous .ct-prepare-copy h2 em,
+.page-contacter-nous .ct-details h2 em,
+.page-contacter-nous .ct-faq-head h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ct-gold-deep);
+}
+.page-contacter-nous .ct-booking h2,
+.page-contacter-nous .ct-zone-copy h2 {
+    color: var(--warm-white);
+}
+.page-contacter-nous .ct-booking h2 em,
+.page-contacter-nous .ct-zone-copy h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ct-gold-light);
+}
+.page-contacter-nous .ct-section-head p,
+.page-contacter-nous .ct-prepare-copy > p,
+.page-contacter-nous .ct-details .ct-section-head p {
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-contacter-nous .ct-section-head a,
+.page-contacter-nous .ct-methods-note a,
+.page-contacter-nous .ct-prepare-copy a,
+.page-contacter-nous .ct-faq-item p a {
+    color: var(--ct-gold-deep);
+    text-decoration: underline;
+    text-decoration-color: rgba(185, 154, 100, .45);
+    text-underline-offset: 3px;
+}
+.page-contacter-nous .ct-section-head a:hover,
+.page-contacter-nous .ct-methods-note a:hover,
+.page-contacter-nous .ct-prepare-copy a:hover,
+.page-contacter-nous .ct-faq-item p a:hover {
+    color: var(--charcoal);
+    text-decoration-color: var(--ct-gold);
+}
+
+/* --------------------------------------------------------------------------
+   6. CONTACTEZ ALPES TRANSPORT — three direct contact methods (white)
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+.page-contacter-nous .ct-method-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 30px 28px 32px;
+    background: #fff;
+    border: 1px solid rgba(21, 25, 28, .1);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+}
+.page-contacter-nous .ct-method-card:hover,
+.page-contacter-nous .ct-method-card:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(185, 154, 100, .45);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .1);
+}
+.page-contacter-nous .ct-method-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(185, 154, 100, .12);
+    color: var(--ct-gold-deep);
+    margin-bottom: 20px;
+    flex: none;
+}
+.page-contacter-nous .ct-method-icon svg {
+    width: 22px;
+    height: 22px;
+}
+.page-contacter-nous .ct-method-card h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(21px, 1.8vw, 24px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    color: var(--charcoal);
+}
+.page-contacter-nous .ct-method-value {
+    display: block;
+    margin: 0 0 14px;
+    color: var(--charcoal);
+    font-family: var(--font-serif);
+    font-size: clamp(23px, 2vw, 29px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color .3s var(--ease);
+}
+.page-contacter-nous .ct-method-value:hover,
+.page-contacter-nous .ct-method-value:focus-visible {
+    color: var(--ct-gold-deep);
+}
+/* The e-mail address is the longest value: keep it on one line when possible */
+.page-contacter-nous .ct-method-value--email {
+    font-size: clamp(20px, 1.7vw, 26px);
+}
+.page-contacter-nous .ct-method-card p {
+    margin: 0 0 20px;
+    flex: 1;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.85;
+}
+.page-contacter-nous .ct-method-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ct-gold-deep);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color .3s var(--ease);
+}
+.page-contacter-nous .ct-method-action span {
+    display: inline-flex;
+}
+.page-contacter-nous .ct-method-action svg {
+    width: 16px;
+    height: 16px;
+    transition: transform .3s var(--ease);
+}
+.page-contacter-nous .ct-method-action:hover,
+.page-contacter-nous .ct-method-action:focus-visible {
+    color: var(--charcoal);
+}
+.page-contacter-nous .ct-method-action:hover svg {
+    transform: translateX(4px);
+}
+.page-contacter-nous .ct-methods-note {
+    margin: 34px 0 0;
+    max-width: 76ch;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   7. PRÉPARER VOTRE DEMANDE — editorial image + checklist (cream)
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-prepare-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 4vw, 64px);
+    align-items: center;
+}
+.page-contacter-nous .ct-prepare-media {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 4 / 3;
+}
+.page-contacter-nous .ct-prepare-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: transform .6s var(--ease);
+}
+.page-contacter-nous .ct-prepare-media:hover img {
+    transform: scale(1.04);
+}
+.page-contacter-nous .ct-prepare-copy {
+    min-width: 0;
+}
+.page-contacter-nous .ct-prepare-copy > p {
+    margin: 18px 0 0;
+    max-width: 64ch;
+}
+.page-contacter-nous .ct-check-list {
+    display: grid;
+    gap: 14px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.page-contacter-nous .ct-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+.page-contacter-nous .ct-check-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(185, 154, 100, .14);
+    color: var(--ct-gold-deep);
+    flex: 0 0 34px;
+}
+.page-contacter-nous .ct-check-icon svg {
+    width: 17px;
+    height: 17px;
+}
+.page-contacter-nous .ct-check-list li div {
+    min-width: 0;
+}
+.page-contacter-nous .ct-check-list strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    line-height: 1.5;
+}
+.page-contacter-nous .ct-check-list strong + span {
+    display: block;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.75;
+}
+.page-contacter-nous .ct-prepare-note {
+    margin: 26px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid rgba(185, 154, 100, .28);
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   8. RÉSERVATION ET ORGANISATION — dark canvas, steps + CTA
+       (mirrors .ap-booking / .ap-step-list)
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-booking-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+.page-contacter-nous .ct-booking-copy {
+    min-width: 0;
+}
+.page-contacter-nous .ct-booking-copy > p {
+    margin: 18px 0 26px;
+    max-width: 52ch;
+    color: rgba(247, 245, 240, .8);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-contacter-nous .ct-booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.page-contacter-nous .ct-booking-actions .btn {
+    min-height: 52px;
+}
+
+.page-contacter-nous .ct-step-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid rgba(247, 245, 240, .12);
+}
+.page-contacter-nous .ct-step-list li {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(247, 245, 240, .12);
+}
+.page-contacter-nous .ct-step-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+.page-contacter-nous .ct-step-list h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0 0 8px;
+    color: var(--warm-white);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1.45;
+    text-transform: uppercase;
+}
+.page-contacter-nous .ct-step-num {
+    color: var(--ct-gold-light);
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+}
+.page-contacter-nous .ct-step-list p {
+    margin: 0;
+    color: rgba(247, 245, 240, .78);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   9. COORDONNÉES — verified address, direct contact, business details
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+.page-contacter-nous .ct-detail-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 30px 28px 32px;
+    background: var(--ct-cream);
+    border: 1px solid rgba(21, 25, 28, .08);
+    border-radius: 16px;
+}
+.page-contacter-nous .ct-detail-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(185, 154, 100, .14);
+    color: var(--ct-gold-deep);
+    margin-bottom: 18px;
+    flex: none;
+}
+.page-contacter-nous .ct-detail-icon svg {
+    width: 20px;
+    height: 20px;
+}
+.page-contacter-nous .ct-detail-card h3 {
+    margin: 0 0 14px;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    color: var(--charcoal);
+}
+.page-contacter-nous .ct-address-card address {
+    margin: 0 0 4px;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-style: normal;
+    line-height: 1.8;
+}
+.page-contacter-nous .ct-maps-btn {
+    margin-top: 22px;
+    align-self: flex-start;
+}
+.page-contacter-nous .ct-detail-list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.page-contacter-nous .ct-detail-list li {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(21, 25, 28, .1);
+}
+.page-contacter-nous .ct-detail-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+.page-contacter-nous .ct-detail-label {
+    color: var(--ct-gold-deep);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.page-contacter-nous .ct-detail-list a,
+.page-contacter-nous .ct-detail-list li > span:last-child {
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.page-contacter-nous .ct-detail-list a {
+    transition: color .3s var(--ease);
+}
+.page-contacter-nous .ct-detail-list a:hover,
+.page-contacter-nous .ct-detail-list a:focus-visible {
+    color: var(--ct-gold-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   10. ZONE DESSERVIE — editorial image/text on the dark canvas
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-zone-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(32px, 4vw, 64px);
+    align-items: center;
+}
+.page-contacter-nous .ct-zone-copy {
+    min-width: 0;
+}
+.page-contacter-nous .ct-zone-copy p {
+    margin: 0 0 18px;
+    max-width: 64ch;
+    color: rgba(247, 245, 240, .8);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-contacter-nous .ct-zone-copy p:last-of-type {
+    margin-bottom: 0;
+}
+.page-contacter-nous .ct-zone-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(216, 195, 154, .28);
+}
+.page-contacter-nous .ct-zone-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 255, 255, .24);
+    border-radius: 999px;
+    color: rgba(247, 245, 240, .9);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-decoration: none;
+    transition: border-color .3s var(--ease), color .3s var(--ease), background .3s var(--ease);
+}
+.page-contacter-nous .ct-zone-chip:hover {
+    border-color: var(--ct-gold);
+    background: rgba(185, 154, 100, .12);
+    color: var(--ct-gold-light);
+}
+.page-contacter-nous .ct-zone-chip:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+.page-contacter-nous .ct-zone-note {
+    margin: 22px 0 0;
+    color: rgba(247, 245, 240, .66);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.85;
+}
+.page-contacter-nous .ct-zone-note a {
+    color: var(--ct-gold-light);
+    text-decoration: underline;
+    text-decoration-color: rgba(216, 195, 154, .45);
+    text-underline-offset: 3px;
+}
+.page-contacter-nous .ct-zone-note a:hover {
+    color: #fff;
+}
+.page-contacter-nous .ct-zone-media {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 3 / 2;
+}
+.page-contacter-nous .ct-zone-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: transform .6s var(--ease);
+}
+.page-contacter-nous .ct-zone-media:hover img {
+    transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   11. QUESTIONS FRÉQUENTES — native <details> accordion (mirrors .tzr-faq)
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+}
+.page-contacter-nous .ct-faq-head h2 {
+    max-width: none;
+}
+.page-contacter-nous .ct-faq-head p {
+    margin: 16px 0 0;
+    max-width: 42ch;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-contacter-nous .ct-faq-list {
+    border-top: 1px solid rgba(21, 25, 28, .12);
+}
+.page-contacter-nous .ct-faq-item {
+    border-bottom: 1px solid rgba(21, 25, 28, .12);
+}
+.page-contacter-nous .ct-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    padding: 22px 44px 22px 0;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.page-contacter-nous .ct-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+.page-contacter-nous .ct-faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 20px;
+    color: var(--ct-gold-deep);
+    font-size: 24px;
+    line-height: 1;
+}
+.page-contacter-nous .ct-faq-item[open] summary::after {
+    content: '–';
+}
+.page-contacter-nous .ct-faq-item summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+.page-contacter-nous .ct-faq-item p {
+    margin: 0 0 22px;
+    max-width: 68ch;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* --------------------------------------------------------------------------
+   12. FINAL CTA  (mirrors a-propos.css section 12)
+   -------------------------------------------------------------------------- */
+.page-contacter-nous .ct-final-cta .final-cta-overlay {
+    background: linear-gradient(90deg, rgba(21, 25, 28, .86), rgba(21, 25, 28, .56));
+}
+.page-contacter-nous .ct-final-cta .section-kicker {
+    color: var(--ct-gold-light);
+}
+.page-contacter-nous .ct-final-cta-content h2 {
+    max-width: none;
+    color: var(--warm-white);
+}
+.page-contacter-nous .ct-final-cta-content h2 em {
+    color: var(--ct-gold-light);
+    font-style: italic;
+    font-weight: 400;
+}
+.page-contacter-nous .ct-final-cta-content p {
+    max-width: 680px;
+    width: 100%;
+    margin-inline: 0;
+    color: rgba(247, 245, 240, .86);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-contacter-nous .ct-final-cta-content .final-cta-actions {
+    justify-content: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   13. RESPONSIVE  (mirrors a-propos.css section 13)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+    .page-contacter-nous .ct-method-grid,
+    .page-contacter-nous .ct-details-grid {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .page-contacter-nous .ct-prepare-grid,
+    .page-contacter-nous .ct-booking-grid,
+    .page-contacter-nous .ct-zone-grid,
+    .page-contacter-nous .ct-faq-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-contacter-nous .ct-method-grid,
+    .page-contacter-nous .ct-details-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-contacter-nous .ct-prepare-media,
+    .page-contacter-nous .ct-zone-media {
+        max-width: 760px;
+    }
+    .page-contacter-nous .ct-faq-head p {
+        max-width: 64ch;
+    }
+}
+
+@media (max-width: 700px) {
+    .page-contacter-nous .ct-hero {
+        min-height: auto;
+        padding: 148px 0 64px;
+    }
+    .page-contacter-nous .ct-hero-title {
+        font-size: clamp(40px, 11vw, 54px);
+        line-height: .98;
+    }
+    .page-contacter-nous .ct-breadcrumb {
+        margin-bottom: 18px;
+    }
+    .page-contacter-nous .ct-breadcrumb ol {
+        font-size: 10px;
+        letter-spacing: .04em;
+    }
+    .page-contacter-nous .ct-hero-lead,
+    .page-contacter-nous .ct-section-head p,
+    .page-contacter-nous .ct-prepare-copy > p,
+    .page-contacter-nous .ct-booking-copy > p,
+    .page-contacter-nous .ct-zone-copy p,
+    .page-contacter-nous .ct-method-card p,
+    .page-contacter-nous .ct-step-list p,
+    .page-contacter-nous .ct-faq-head p,
+    .page-contacter-nous .ct-faq-item p,
+    .page-contacter-nous .ct-final-cta-content p {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+    .page-contacter-nous .ct-hero-actions,
+    .page-contacter-nous .ct-booking-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .page-contacter-nous .ct-hero-actions .btn,
+    .page-contacter-nous .ct-booking-actions .btn,
+    .page-contacter-nous .ct-maps-btn,
+    .page-contacter-nous .final-cta-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .page-contacter-nous .ct-methods h2,
+    .page-contacter-nous .ct-section-head h2,
+    .page-contacter-nous .ct-prepare-copy h2,
+    .page-contacter-nous .ct-details h2,
+    .page-contacter-nous .ct-faq-head h2 {
+        font-size: clamp(28px, 8.2vw, 34px);
+    }
+    .page-contacter-nous .ct-method-value {
+        font-size: clamp(22px, 6vw, 27px);
+    }
+    .page-contacter-nous .ct-step-list h3 {
+        align-items: flex-start;
+    }
+    .page-contacter-nous .ct-step-num {
+        font-size: 30px;
+    }
+    .page-contacter-nous .ct-zone-chip {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+    .page-contacter-nous .ct-final-cta-content p {
+        max-width: 100%;
+    }
+    .page-contacter-nous .ct-methods-note,
+    .page-contacter-nous .ct-prepare-note,
+    .page-contacter-nous .ct-zone-note {
+        font-size: 13.5px;
+    }
+    .page-contacter-nous .ct-faq-item summary {
+        padding: 20px 34px 20px 0;
+        font-size: 15px;
+    }
+    .page-contacter-nous .ct-faq-item summary::after {
+        top: 18px;
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-contacter-nous .ct-method-card,
+    .page-contacter-nous .ct-method-action svg,
+    .page-contacter-nous .ct-prepare-media img,
+    .page-contacter-nous .ct-zone-media img {
+        transition: none;
+        transform: none;
+    }
+}

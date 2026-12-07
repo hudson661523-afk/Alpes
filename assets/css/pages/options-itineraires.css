@@ -516,6 +516,12 @@
 /* --------------------------------------------------------------------------
    8. FAQ  (mirrors style.css lines 5119-5128)
    -------------------------------------------------------------------------- */
+/* The shared section rhythm (clamp(72px,8vw,112px)) left an oversized white
+   band under the last question. Keep the full top rhythm, tighten only the
+   bottom so the FAQ closes cleanly above the final CTA. */
+.page-options-itineraires-turin-aoste-annecy-geneve .tzr-faq {
+    padding-bottom: clamp(64px, 5vw, 72px);
+}
 .page-options-itineraires-turin-aoste-annecy-geneve .tzr-faq-grid {
     display: grid;
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
@@ -570,6 +576,12 @@
 /* --------------------------------------------------------------------------
    9. FINAL CTA  (mirrors style.css lines 5137-5142)
    -------------------------------------------------------------------------- */
+/* This section carries no .final-cta class, so it collapsed to its natural
+   content height and the buttons sat flush against the footer. Apply the
+   approved final-cta padding schedule (style.css lines 2292/2363/2372). */
+.page-options-itineraires-turin-aoste-annecy-geneve .tzr-final-cta {
+    padding: 96px 0;
+}
 .page-options-itineraires-turin-aoste-annecy-geneve .tzr-final-cta .final-cta-overlay {
     background: linear-gradient(90deg, rgba(21, 25, 28, .86), rgba(21, 25, 28, .56));
 }
@@ -619,6 +631,9 @@
     .page-options-itineraires-turin-aoste-annecy-geneve .tzr-faq-grid {
         grid-template-columns: 1fr;
     }
+    .page-options-itineraires-turin-aoste-annecy-geneve .tzr-final-cta {
+        padding: 84px 0;
+    }
 }
 
 @media (max-width: 700px) {
@@ -659,6 +674,9 @@
     .page-options-itineraires-turin-aoste-annecy-geneve .tzr-intro h2,
     .page-options-itineraires-turin-aoste-annecy-geneve .tzr-faq-head h2 {
         font-size: clamp(28px, 8.2vw, 34px);
+    }
+    .page-options-itineraires-turin-aoste-annecy-geneve .tzr-final-cta {
+        padding: 72px 0;
     }
     .page-options-itineraires-turin-aoste-annecy-geneve .tzr-final-cta-content p {
         max-width: 100%;

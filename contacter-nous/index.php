@@ -100,8 +100,8 @@ $schemaExtra = [
                             <svg viewBox="0 0 24 24" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </span>
                         <h3>WhatsApp</h3>
-                        <a class="ct-method-value" href="<?= e($config['whatsapp']) ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                        <p>Au <?= e($config['phone']) ?> : envoyez votre itinéraire, vos horaires et vos bagages par message.</p>
+                        <a class="ct-method-value" href="<?= e($config['whatsapp']) ?>" target="_blank" rel="noopener noreferrer"><?= e($config['phone']) ?></a>
+                        <p>Décrivez votre itinéraire, vos horaires et vos bagages par message.</p>
                         <a class="ct-method-action" href="<?= e($config['whatsapp']) ?>" target="_blank" rel="noopener noreferrer">
                             Ouvrir WhatsApp
                             <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>

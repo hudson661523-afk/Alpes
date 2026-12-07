@@ -1,0 +1,832 @@
+/* =========================================================
+   Turin & Aoste destination page — page-scoped styles
+   Namespace: .page-turin-aoste-italie (body) + tai-*
+   Design reference: Zurich hero architecture + Options/À propos
+   editorial patterns. tokens from assets/css/style.css (:root).
+   ========================================================= */
+
+.page-turin-aoste-italie .tai-hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 172px 0 104px;
+    overflow: clip;
+    background: #0f1418;
+}
+
+.page-turin-aoste-italie .tai-hero-media,
+.page-turin-aoste-italie .tai-hero-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.page-turin-aoste-italie .tai-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(.8) brightness(.5);
+}
+
+.page-turin-aoste-italie .tai-hero-overlay {
+    background:
+        linear-gradient(90deg, rgba(10,14,17,.88) 0%, rgba(10,14,17,.55) 48%, rgba(10,14,17,.3) 100%),
+        linear-gradient(180deg, rgba(10,14,17,.55) 0%, rgba(10,14,17,.1) 42%, rgba(10,14,17,.72) 100%);
+}
+
+.page-turin-aoste-italie .tai-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Breadcrumb inside hero (Zurich pattern) */
+.page-turin-aoste-italie .tai-breadcrumb {
+    margin-bottom: 26px;
+}
+
+.page-turin-aoste-italie .tai-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(247,245,240,.72);
+}
+
+.page-turin-aoste-italie .tai-breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: 10px;
+    color: var(--gold, #b99a64);
+}
+
+.page-turin-aoste-italie .tai-breadcrumb a {
+    color: rgba(247,245,240,.72);
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.page-turin-aoste-italie .tai-breadcrumb a:hover,
+.page-turin-aoste-italie .tai-breadcrumb a:focus-visible {
+    color: var(--gold-light, #d8c39a);
+}
+
+.page-turin-aoste-italie .tai-breadcrumb [aria-current="page"] {
+    color: var(--gold-light, #d8c39a);
+}
+
+.page-turin-aoste-italie .tai-hero .section-kicker {
+    color: var(--gold-light, #d8c39a);
+    margin-bottom: 18px;
+}
+
+.page-turin-aoste-italie .tai-hero-title {
+    max-width: 13ch;
+    margin: 0 0 24px;
+    color: #fff;
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 500;
+    line-height: .98;
+    letter-spacing: -.02em;
+}
+
+.page-turin-aoste-italie .tai-hero-title em {
+    display: block;
+    color: var(--gold-light, #d8c39a);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.page-turin-aoste-italie .tai-hero-lead {
+    max-width: 680px;
+    margin: 0 0 34px;
+    color: rgba(247,245,240,.86);
+    font-size: clamp(15px, 1.4vw, 17px);
+    line-height: 1.85;
+}
+
+.page-turin-aoste-italie .tai-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Hero buttons on dark */
+.page-turin-aoste-italie .tai-hero .btn-outline {
+    color: #fff;
+    border-color: rgba(255,255,255,.55);
+}
+
+.page-turin-aoste-italie .tai-hero .btn-outline:hover,
+.page-turin-aoste-italie .tai-hero .btn-outline:focus-visible {
+    border-color: var(--gold-light, #d8c39a);
+    color: var(--gold-light, #d8c39a);
+}
+
+/* ---------------------------------------------------------
+   Intro — cream, two-column with facts panel
+   --------------------------------------------------------- */
+.page-turin-aoste-italie .tai-intro {
+    background: var(--warm-white, #f7f5f0);
+    padding: clamp(72px, 8vw, 116px) 0;
+}
+
+.page-turin-aoste-italie .tai-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 72px);
+    align-items: start;
+}
+
+.page-turin-aoste-italie .tai-intro-copy h2 {
+    margin: 0 0 22px;
+    color: var(--charcoal, #15191c);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(30px, 3.4vw, 44px);
+    font-weight: 500;
+    line-height: 1.12;
+}
+
+.page-turin-aoste-italie .tai-intro-copy p {
+    margin: 0 0 18px;
+    color: var(--slate-text, #4a5257);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.page-turin-aoste-italie .tai-intro-copy a {
+    color: var(--gold-deep, #9a7b45);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color .3s ease;
+}
+
+.page-turin-aoste-italie .tai-intro-copy a:hover,
+.page-turin-aoste-italie .tai-intro-copy a:focus-visible {
+    color: var(--charcoal, #15191c);
+}
+
+.page-turin-aoste-italie .tai-intro-facts {
+    background: var(--charcoal, #15191c);
+    border-radius: 16px;
+    padding: clamp(26px, 3vw, 38px);
+    box-shadow: 0 24px 60px rgba(21,25,28,.14);
+}
+
+.page-turin-aoste-italie .tai-intro-facts h3 {
+    margin: 0 0 18px;
+    color: var(--gold-light, #d8c39a);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.page-turin-aoste-italie .tai-facts-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+}
+
+.page-turin-aoste-italie .tai-facts-list li {
+    display: grid;
+    gap: 4px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.page-turin-aoste-italie .tai-facts-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.page-turin-aoste-italie .tai-facts-label {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold, #b99a64);
+}
+
+.page-turin-aoste-italie .tai-facts-value {
+    color: rgba(247,245,240,.9);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.page-turin-aoste-italie .tai-facts-value .service-link {
+    font-size: 14px;
+}
+
+/* ---------------------------------------------------------
+   Sections — alternating charcoal / cream
+   --------------------------------------------------------- */
+.page-turin-aoste-italie .tai-section {
+    padding: clamp(72px, 8vw, 124px) 0;
+}
+
+.page-turin-aoste-italie .tai-section--cream {
+    background: var(--warm-white, #f7f5f0);
+}
+
+.page-turin-aoste-italie .tai-section--charcoal {
+    background: var(--charcoal, #15191c);
+}
+
+.page-turin-aoste-italie .tai-section--dark {
+    background: var(--charcoal-soft, #1d2327);
+}
+
+.page-turin-aoste-italie .tai-section-head {
+    max-width: 820px;
+    margin: 0 0 clamp(38px, 5vw, 60px);
+}
+
+.page-turin-aoste-italie .tai-section-head h2 {
+    margin: 0 0 18px;
+    color: var(--charcoal, #15191c);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.page-turin-aoste-italie .tai-section-head p:not(.section-kicker) {
+    margin: 0;
+    color: var(--slate-text, #4a5257);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.page-turin-aoste-italie .tai-section-head--light h2 {
+    color: var(--white, #fff);
+}
+
+.page-turin-aoste-italie .tai-section-head--light p:not(.section-kicker) {
+    color: rgba(247,245,240,.78);
+}
+
+.page-turin-aoste-italie .tai-section--dark .section-kicker,
+.page-turin-aoste-italie .tai-section--charcoal .section-kicker {
+    color: var(--gold-light, #d8c39a);
+}
+
+/* ---------------------------------------------------------
+   Editorial two-column image/text
+   CRITICAL: media + body carry their own inner padding so
+   images never touch the section boundary.
+   --------------------------------------------------------- */
+.page-turin-aoste-italie .tai-editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding: clamp(34px, 4vw, 56px) 0;
+}
+
+.page-turin-aoste-italie .tai-editorial--clearance {
+    margin-top: clamp(34px, 4vw, 56px);
+    border-top: 1px solid rgba(21,25,28,.1);
+}
+
+.page-turin-aoste-italie .tai-editorial--reverse .tai-editorial-media {
+    order: 2;
+}
+
+.page-turin-aoste-italie .tai-editorial--reverse .tai-editorial-body {
+    order: 1;
+}
+
+.page-turin-aoste-italie .tai-editorial-media {
+    margin: 0;
+}
+
+.page-turin-aoste-italie .tai-editorial-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 22px 54px rgba(21,25,28,.16);
+}
+
+.page-turin-aoste-italie .tai-editorial-media figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--slate, #6b7278);
+}
+
+.page-turin-aoste-italie .tai-section--dark .tai-editorial-media figcaption {
+    color: rgba(247,245,240,.6);
+}
+
+.page-turin-aoste-italie .tai-editorial-body h3 {
+    margin: 0 0 16px;
+    color: var(--charcoal, #15191c);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.page-turin-aoste-italie .tai-section--dark .tai-editorial-body h3 {
+    color: var(--white, #fff);
+}
+
+.page-turin-aoste-italie .tai-editorial-body p {
+    margin: 0 0 16px;
+    color: var(--slate-text, #4a5257);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.page-turin-aoste-italie .tai-section--dark .tai-editorial-body p {
+    color: rgba(247,245,240,.78);
+}
+
+.page-turin-aoste-italie .tai-note {
+    padding: 16px 18px;
+    border-left: 2px solid var(--gold, #b99a64);
+    background: rgba(185,154,100,.08);
+    border-radius: 0 12px 12px 0;
+}
+
+.page-turin-aoste-italie .tai-editorial-body a {
+    color: var(--gold-deep, #9a7b45);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.page-turin-aoste-italie .tai-section--dark .tai-editorial-body a {
+    color: var(--gold-light, #d8c39a);
+}
+
+/* Lists */
+.page-turin-aoste-italie .tai-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 13px;
+}
+
+.page-turin-aoste-italie .tai-list li {
+    position: relative;
+    padding-left: 26px;
+    color: var(--slate-text, #4a5257);
+    font-size: 15.5px;
+    line-height: 1.8;
+}
+
+.page-turin-aoste-italie .tai-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: .72em;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--gold, #b99a64);
+    border-radius: 50%;
+}
+
+.page-turin-aoste-italie .tai-list strong {
+    color: var(--charcoal, #15191c);
+    font-weight: 700;
+}
+
+.page-turin-aoste-italie .tai-section--dark .tai-list li {
+    color: rgba(247,245,240,.78);
+}
+
+.page-turin-aoste-italie .tai-section--dark .tai-list strong {
+    color: var(--white, #fff);
+}
+
+/* ---------------------------------------------------------
+   Info cards
+   --------------------------------------------------------- */
+.page-turin-aoste-italie .tai-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.5vw, 30px);
+    margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.page-turin-aoste-italie .tai-card {
+    background: var(--white, #fff);
+    border: 1px solid rgba(21,25,28,.08);
+    border-radius: 16px;
+    padding: clamp(24px, 2.6vw, 34px);
+    box-shadow: 0 18px 44px rgba(21,25,28,.07);
+    transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.page-turin-aoste-italie .tai-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 56px rgba(21,25,28,.11);
+}
+
+.page-turin-aoste-italie .tai-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(185,154,100,.45);
+    border-radius: 50%;
+    color: var(--gold-deep, #9a7b45);
+}
+
+.page-turin-aoste-italie .tai-card-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.page-turin-aoste-italie .tai-card h3 {
+    margin: 0 0 10px;
+    color: var(--charcoal, #15191c);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.page-turin-aoste-italie .tai-card p {
+    margin: 0;
+    color: var(--slate-text, #4a5257);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ---------------------------------------------------------
+   Steps (dark section)
+   --------------------------------------------------------- */
+.page-turin-aoste-italie .tai-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 2.5vw, 30px);
+}
+
+.page-turin-aoste-italie .tai-step {
+    padding: clamp(22px, 2.4vw, 30px);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px;
+    background: rgba(255,255,255,.03);
+}
+
+.page-turin-aoste-italie .tai-step-num {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--gold, #b99a64);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 30px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.page-turin-aoste-italie .tai-step h3 {
+    margin: 0 0 10px;
+    color: var(--white, #fff);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.page-turin-aoste-italie .tai-step p {
+    margin: 0;
+    color: rgba(247,245,240,.74);
+    font-size: 14.5px;
+    line-height: 1.8;
+}
+
+/* Cross-links band */
+.page-turin-aoste-italie .tai-cross {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(24px, 4vw, 48px);
+    margin-top: clamp(34px, 4vw, 54px);
+    padding-top: clamp(30px, 3.5vw, 44px);
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.page-turin-aoste-italie .tai-cross-copy {
+    flex: 1 1 460px;
+    max-width: 720px;
+}
+
+.page-turin-aoste-italie .tai-cross-copy h3 {
+    margin: 0 0 12px;
+    color: var(--white, #fff);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 500;
+}
+
+.page-turin-aoste-italie .tai-cross-copy p {
+    margin: 0;
+    color: rgba(247,245,240,.78);
+    font-size: 15.5px;
+    line-height: 1.85;
+}
+
+.page-turin-aoste-italie .tai-cross-copy a {
+    color: var(--gold-light, #d8c39a);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.page-turin-aoste-italie .tai-cross-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.page-turin-aoste-italie .tai-cross .btn-outline {
+    color: #fff;
+    border-color: rgba(255,255,255,.5);
+}
+
+.page-turin-aoste-italie .tai-cross .btn-outline:hover,
+.page-turin-aoste-italie .tai-cross .btn-outline:focus-visible {
+    border-color: var(--gold-light, #d8c39a);
+    color: var(--gold-light, #d8c39a);
+}
+
+/* ---------------------------------------------------------
+   FAQ
+   --------------------------------------------------------- */
+.page-turin-aoste-italie .tai-faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+
+.page-turin-aoste-italie .tai-faq-intro h2 {
+    margin: 0 0 16px;
+    color: var(--charcoal, #15191c);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 500;
+    line-height: 1.12;
+}
+
+.page-turin-aoste-italie .tai-faq-intro p:not(.section-kicker) {
+    margin: 0;
+    color: var(--slate-text, #4a5257);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.page-turin-aoste-italie .tai-faq-list {
+    display: grid;
+    gap: 14px;
+}
+
+.page-turin-aoste-italie .tai-faq-item {
+    background: var(--white, #fff);
+    border: 1px solid rgba(21,25,28,.09);
+    border-radius: 14px;
+    padding: 4px 24px;
+    box-shadow: 0 14px 34px rgba(21,25,28,.05);
+}
+
+.page-turin-aoste-italie .tai-faq-item summary {
+    position: relative;
+    padding: 18px 34px 18px 0;
+    cursor: pointer;
+    list-style: none;
+    color: var(--charcoal, #15191c);
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.page-turin-aoste-italie .tai-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.page-turin-aoste-italie .tai-faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold-deep, #9a7b45);
+    font-family: var(--font-sans, Arial, sans-serif);
+    font-size: 22px;
+    font-weight: 400;
+    transition: transform .3s ease;
+}
+
+.page-turin-aoste-italie .tai-faq-item[open] summary::after {
+    content: '–';
+}
+
+.page-turin-aoste-italie .tai-faq-item p {
+    margin: 0;
+    padding: 0 0 20px;
+    color: var(--slate-text, #4a5257);
+    font-size: 15.5px;
+    line-height: 1.85;
+}
+
+/* ---------------------------------------------------------
+   Related destination cards (global .destination-card reused)
+   --------------------------------------------------------- */
+.page-turin-aoste-italie .tai-related .destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(22px, 2.6vw, 32px);
+}
+
+.page-turin-aoste-italie .tai-related .destination-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.page-turin-aoste-italie .tai-related .destination-card h3 {
+    color: #fff;
+}
+
+.page-turin-aoste-italie .tai-related .destination-card-region {
+    color: var(--gold-light, #d8c39a);
+}
+
+.page-turin-aoste-italie .tai-related .destination-card p {
+    color: rgba(247,245,240,.74);
+}
+
+/* ---------------------------------------------------------
+   Final CTA
+   --------------------------------------------------------- */
+.page-turin-aoste-italie .tai-final-cta {
+    position: relative;
+    isolation: isolate;
+}
+
+.page-turin-aoste-italie .tai-final-cta-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.page-turin-aoste-italie .tai-final-cta-bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.42) saturate(.85);
+}
+
+.page-turin-aoste-italie .tai-final-cta-content {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    padding: clamp(78px, 9vw, 128px) 0;
+}
+
+.page-turin-aoste-italie .tai-final-cta-content .section-kicker {
+    color: var(--gold-light, #d8c39a);
+    justify-content: center;
+}
+
+.page-turin-aoste-italie .tai-final-cta-content h2 {
+    margin: 0 0 18px;
+    color: #fff;
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.page-turin-aoste-italie .tai-final-cta-content p {
+    margin: 0 0 30px;
+    color: rgba(247,245,240,.84);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.page-turin-aoste-italie .tai-final-cta-content .final-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.page-turin-aoste-italie .tai-final-cta .btn-outline {
+    color: #fff;
+    border-color: rgba(255,255,255,.55);
+}
+
+.page-turin-aoste-italie .tai-final-cta .btn-outline:hover,
+.page-turin-aoste-italie .tai-final-cta .btn-outline:focus-visible {
+    border-color: var(--gold-light, #d8c39a);
+    color: var(--gold-light, #d8c39a);
+}
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+@media (max-width: 1100px) {
+    .page-turin-aoste-italie .tai-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-turin-aoste-italie .tai-cards,
+    .page-turin-aoste-italie .tai-related .destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .page-turin-aoste-italie .tai-intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-turin-aoste-italie .tai-faq-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-turin-aoste-italie .tai-editorial {
+        grid-template-columns: 1fr;
+        padding: clamp(30px, 5vw, 44px) 0;
+    }
+
+    .page-turin-aoste-italie .tai-editorial--reverse .tai-editorial-media,
+    .page-turin-aoste-italie .tai-editorial--reverse .tai-editorial-body {
+        order: initial;
+    }
+}
+
+@media (max-width: 700px) {
+    .page-turin-aoste-italie .tai-hero {
+        min-height: auto;
+        padding: 148px 0 64px;
+    }
+
+    .page-turin-aoste-italie .tai-hero-title {
+        font-size: clamp(38px, 11vw, 54px);
+    }
+
+    .page-turin-aoste-italie .tai-breadcrumb ol {
+        font-size: 10px;
+    }
+
+    .page-turin-aoste-italie .tai-hero-actions {
+        width: 100%;
+    }
+
+    .page-turin-aoste-italie .tai-hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .page-turin-aoste-italie .tai-cards,
+    .page-turin-aoste-italie .tai-steps,
+    .page-turin-aoste-italie .tai-related .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-turin-aoste-italie .tai-cross-cta {
+        width: 100%;
+    }
+
+    .page-turin-aoste-italie .tai-cross-cta .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .page-turin-aoste-italie .tai-final-cta-content .final-cta-actions {
+        flex-direction: column;
+    }
+
+    .page-turin-aoste-italie .tai-final-cta-content .final-cta-actions .btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .page-turin-aoste-italie .tai-card,
+    .page-turin-aoste-italie .tai-faq-item summary::after {
+        transition: none;
+    }
+}

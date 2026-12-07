@@ -42,8 +42,8 @@ $schemaExtra = [
             <div class="container tai-hero-content">
                 <nav class="tai-breadcrumb" aria-label="Fil d'Ariane">
                     <ol>
-                        <li><a href="<?= e(url('/')) ?>">Accueil</a></li>
-                        <li><a href="<?= e(url('/destinations/')) ?>">Destinations</a></li>
+                        <li><a href="/">Accueil</a></li>
+                        <li><a href="/destinations/">Destinations</a></li>
                         <li aria-current="page">Turin & Vallée d'Aoste</li>
                     </ol>
                 </nav>
@@ -64,7 +64,7 @@ $schemaExtra = [
                     <p class="section-kicker">Deux territoires, un même massif</p>
                     <h2 id="tai-intro-title">Un séjour transfrontalier depuis Chamonix-Mont-Blanc</h2>
                     <p>De l'autre côté du massif du Mont-Blanc, l'Italie déroule deux territoires complémentaires : le Piémont, autour de Turin, et la Vallée d'Aoste, la plus petite région administrative du pays, entièrement entourée de montagnes. Depuis Chamonix-Mont-Blanc, ces deux destinations s'enchaînent naturellement dans un même voyage, reliés entre eux par le tunnel du Mont-Blanc et les cols alpins.</p>
-                    <p>Ce guide Turin Aoste Italie se lit comme un carnet de voyage : découvrez la ville, ses quartiers et sa gastronomie, puis les villages et les paysages de la Vallée d'Aoste. Pour les trajets, consultez nos pages dédiées — <a href="<?= e(url('/transfert-turin-chamonix/')) ?>">transfert Turin–Chamonix</a> et <a href="<?= e(url('/options-itineraires-turin-aoste-annecy-geneve/')) ?>">itinéraires privés vers Turin, Aoste, Annecy et Genève</a> — ou passez directement à la réservation.</p>
+                    <p>Ce guide Turin Aoste Italie se lit comme un carnet de voyage : découvrez la ville, ses quartiers et sa gastronomie, puis les villages et les paysages de la Vallée d'Aoste. Pour les trajets, consultez nos pages dédiées — <a href="/transfert-turin-chamonix/">transfert Turin–Chamonix</a> et <a href="/options-itineraires-turin-aoste-annecy-geneve/">itinéraires privés vers Turin, Aoste, Annecy et Genève</a> — ou passez directement à la réservation.</p>
                 </div>
                 <aside class="tai-intro-facts" aria-label="Repères pratiques">
                     <h3>Repères</h3>
@@ -83,7 +83,7 @@ $schemaExtra = [
                         </li>
                         <li>
                             <span class="tai-facts-label">Depuis Chamonix</span>
-                            <span class="tai-facts-value"><a class="service-link" href="<?= e(url('/nos-services/')) ?>">Découvrir nos services de transport privé</a></span>
+                            <span class="tai-facts-value"><a class="service-link" href="/nos-services/">Découvrir nos services de transport privé</a></span>
                         </li>
                     </ul>
                 </aside>
@@ -131,7 +131,7 @@ $schemaExtra = [
                             <li>Les vins du Piémont, issus des collines environnantes, à découvrir dans les œnobars du centre.</li>
                             <li>Les pâtisseries et confiseries turinoises, héritages d'une tradition café bien vivante.</li>
                         </ul>
-                        <p class="tai-note">Vous préparez une journée d'affaires ou une escale à Turin ? <a href="<?= e(url('/voyages-daffaires/')) ?>">Nos voyages d'affaires</a> s'adaptent aux horaires de séjour et de rendez-vous.</p>
+                        <p class="tai-note">Vous préparez une journée d'affaires ou une escale à Turin ? <a href="/voyages-daffaires/">Nos voyages d'affaires</a> s'adaptent aux horaires de séjour et de rendez-vous.</p>
                     </div>
                 </div>
             </div>
@@ -224,11 +224,11 @@ $schemaExtra = [
                 <div class="tai-cross">
                     <div class="tai-cross-copy">
                         <h3>France, Suisse, Italie : vos autres liaisons</h3>
-                        <p>La région frontalière se traverse dans les trois sens. Prolongez votre itinéraire vers la <a href="<?= e(url('/transfert-geneve-chamonix/')) ?>">Suisse et l'aéroport de Genève</a>, la <a href="<?= e(url('/transfert-lyon-chamonix/')) ?>">région lyonnaise</a>, le <a href="<?= e(url('/transfert-milan-chamonix/')) ?>">nord de l'Italie</a> ou le <a href="<?= e(url('/transfert-zurich-chamonix/')) ?>">canton de Zurich</a>, avec la même organisation de trajet sur réservation.</p>
+                        <p>La région frontalière se traverse dans les trois sens. Prolongez votre itinéraire vers la <a href="/transfert-geneve-chamonix/">Suisse et l'aéroport de Genève</a>, la <a href="/transfert-lyon-chamonix/">région lyonnaise</a>, le <a href="/transfert-milan-chamonix/">nord de l'Italie</a> ou le <a href="/transfert-zurich-chamonix/">canton de Zurich</a>, avec la même organisation de trajet sur réservation.</p>
                     </div>
                     <div class="tai-cross-cta">
-                        <a class="btn btn-gold" href="<?= e(url('/options-itineraires-turin-aoste-annecy-geneve/')) ?>">Voir les itinéraires privés</a>
-                        <a class="btn btn-outline" href="<?= e(url('/transfert-turin-chamonix/')) ?>">Transfert Turin–Chamonix</a>
+                        <a class="btn btn-gold" href="/options-itineraires-turin-aoste-annecy-geneve/">Voir les itinéraires privés</a>
+                        <a class="btn btn-outline" href="/transfert-turin-chamonix/">Transfert Turin–Chamonix</a>
                     </div>
                 </div>
             </div>
@@ -284,7 +284,7 @@ $schemaExtra = [
                             <h3>Transfert Milan – Chamonix</h3>
                             <p class="destination-card-desc">Liaison vers la métropole lombarde, à prévoir sur réservation depuis la vallée.</p>
                             <div class="destination-card-links">
-                                <a class="service-link" href="<?= e(url('/transfert-milan-chamonix/')) ?>">Découvrir ce transfert</a>
+                                <a class="service-link" href="/transfert-milan-chamonix/">Découvrir ce transfert</a>
                             </div>
                         </div>
                     </article>
@@ -297,7 +297,7 @@ $schemaExtra = [
                             <h3>Transfert Genève – Chamonix</h3>
                             <p class="destination-card-desc">La plaque tournante transfrontalière la plus proche, en route vers l'Italie.</p>
                             <div class="destination-card-links">
-                                <a class="service-link" href="<?= e(url('/transfert-geneve-chamonix/')) ?>">Découvrir ce transfert</a>
+                                <a class="service-link" href="/transfert-geneve-chamonix/">Découvrir ce transfert</a>
                             </div>
                         </div>
                     </article>
@@ -310,7 +310,7 @@ $schemaExtra = [
                             <h3>Annecy & les étapes françaises</h3>
                             <p class="destination-card-desc">Prolongez l'itinéraire côté français, entre lac et vieille ville.</p>
                             <div class="destination-card-links">
-                                <a class="service-link" href="<?= e(url('/options-itineraires-turin-aoste-annecy-geneve/')) ?>">Voir les itinéraires</a>
+                                <a class="service-link" href="/options-itineraires-turin-aoste-annecy-geneve/">Voir les itinéraires</a>
                             </div>
                         </div>
                     </article>
@@ -330,7 +330,7 @@ $schemaExtra = [
                 <p>Réservez votre trajet privé depuis Chamonix vers Turin ou la Vallée d'Aoste et voyagez en continuant à profiter des paysages alpins.</p>
                 <div class="final-cta-actions">
                     <a class="btn btn-gold" href="https://alpestransport.fr/reserver-en-ligne/">Réserver en ligne</a>
-                    <a class="btn btn-outline" href="<?= e(url('/contacter-nous/')) ?>">Nous contacter</a>
+                    <a class="btn btn-outline" href="/contacter-nous/">Nous contacter</a>
                 </div>
             </div>
         </section>

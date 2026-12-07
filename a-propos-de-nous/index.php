@@ -81,7 +81,7 @@ $schemaExtra = [
                     <span class="ap-rule" aria-hidden="true"></span>
                 </div>
                 <div class="ap-intro-copy">
-                    <p>Cette page à propos d’Alpes Transport présente notre entreprise de transport : un service de taxi et de chauffeur privé basé dans la vallée de Chamonix-Mont-Blanc, au 15 Route des Combes. Nos chauffeurs multilingues accompagnent particuliers, professionnels, groupes et personnes à mobilité réduite.</p>
+                    <p>À propos Alpes Transport : un service de taxi et de chauffeur privé basé dans la vallée de Chamonix-Mont-Blanc, au 15 Route des Combes. Nos chauffeurs multilingues accompagnent particuliers, professionnels, groupes et personnes à mobilité réduite.</p>
                     <p>Nos transferts aéroport relient la vallée aux aéroports de Genève, Lyon, Milan et Zurich. Nous proposons également des trajets avec chauffeur privé, des excursions touristiques dans les Alpes et des véhicules pour vos mariages et événements — le tout sur réservation.</p>
                     <p>Chaque demande est étudiée à partir des informations transmises : point de départ, destination, date, horaire, passagers et bagages. La disponibilité est confirmée après cette étude, puis le tarif du trajet vous est communiqué.</p>
                     <ul class="ap-points" aria-label="Points clés du service">

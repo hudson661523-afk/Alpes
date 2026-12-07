@@ -93,7 +93,7 @@ $schemaExtra = [
         <!-- Découvrir Turin -->
         <section class="tai-section tai-section--dark" aria-labelledby="tai-turin-title">
             <div class="container">
-                <div class="tai-section-head">
+                <div class="tai-section-head tai-section-head--light">
                     <p class="section-kicker">1 · Ville de caractère</p>
                     <h2 id="tai-turin-title">Découvrir Turin</h2>
                     <p>Ancienne capitale du royaume de Sardaigne et première capitale de l'Italie unifiée, Turin se parcourt à pied, entre places royales, arcades et cafés historiques. La ville se découvre sans hâte : son centre est compact, sa gastronomie généreuse et sa vie culturelle dense.</p>

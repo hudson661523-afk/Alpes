@@ -423,6 +423,14 @@
     margin-right: auto;
 }
 
+/* Destination sections (Turin, Aoste, Annecy, Genève): the shared rhythm
+   list never covered .tzr-itinerary, so its text and image columns sat
+   flush on the cream/dark boundary. Keep a dark breathing zone INSIDE the
+   section — the page canvas (#111618) shows behind this padding. */
+.page-options-itineraires-turin-aoste-annecy-geneve .tzr-itinerary {
+    padding-top: clamp(64px, 6vw, 80px);
+}
+
 /* Alpine journey: the exact Zurich text + image grid */
 .page-options-itineraires-turin-aoste-annecy-geneve .tzr-alpine-journey {
     display: grid;
@@ -674,6 +682,9 @@
     .page-options-itineraires-turin-aoste-annecy-geneve .tzr-intro h2,
     .page-options-itineraires-turin-aoste-annecy-geneve .tzr-faq-head h2 {
         font-size: clamp(28px, 8.2vw, 34px);
+    }
+    .page-options-itineraires-turin-aoste-annecy-geneve .tzr-itinerary {
+        padding-top: 40px;
     }
     .page-options-itineraires-turin-aoste-annecy-geneve .tzr-final-cta {
         padding: 72px 0;

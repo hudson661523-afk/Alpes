@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Navigation — narrowly scoped active-state and sticky-header fixes.
+   Loaded after style.css from partials/head.php. Only these two rules:
+   1. Active item inside the Nos services / Destinations dropdowns.
+   2. /destinations/ header must stay visible while scrolling.
+   ========================================================================== */
+
+/* Active dropdown child: mirrors the existing gold hover treatment
+   (.nav-dropdown a:hover in style.css) so the current page reads clearly. */
+.nav-dropdown a.is-active,
+.nav-dropdown a[aria-current='page'] {
+  color: var(--gold-light);
+  background: rgba(185, 154, 100, .08);
+  border-left-color: var(--gold);
+}
+
+/* /destinations/ header: style.css sets this header to position:absolute
+   (over the hero) but, unlike the other premium pages, never switches it to
+   fixed when .is-scrolled is applied, so it scrolled out of view. Keep the
+   transparent gradient at the top of the page, then pin the header with the
+   standard solid background so links stay readable over content. */
+.page-destinations .site-header.is-scrolled {
+  position: fixed;
+  background: rgba(21, 25, 28, .97);
+}

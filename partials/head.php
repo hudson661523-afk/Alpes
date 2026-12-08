@@ -116,6 +116,7 @@ $schema = [
 <link rel="preload" as="image" href="<?= e($preloadImage) ?>" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('css/navigation.css')) ?>">
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 <script src="<?= e(asset('js/location-providers.js')) ?>" defer></script>
 <script src="<?= e(asset('js/location-autocomplete.js')) ?>" defer></script>

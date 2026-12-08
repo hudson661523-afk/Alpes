@@ -1,7 +1,61 @@
 <?php
 $config = site_config();
-$activeNav = isset($activeNav) && is_string($activeNav) ? $activeNav : 'home';
-$homeHref = $activeNav === 'home' ? '#accueil' : '/';
+
+/*
+ * Central active-navigation state.
+ * Priority: exact current URL inside a dropdown -> unambiguous top-level page
+ * (home / about / contact / services overview) -> page-declared $activeNav
+ * fallback for URLs not present in a dropdown -> no highlight.
+ * Exactly one top-level item can be active, and aria-current="page" is only
+ * ever set on the link that is genuinely the current page (never on a parent
+ * dropdown button).
+ */
+$currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$currentPath = '/' . trim($currentPath, '/');
+if ($currentPath !== '/') {
+    $currentPath .= '/';
+}
+$declaredNav = isset($activeNav) && is_string($activeNav) && $activeNav !== '' ? $activeNav : '';
+$isHome = $currentPath === '/';
+$isServicesOverview = $currentPath === '/nos-services/';
+$isAbout = $currentPath === $config['about_url'];
+$isContact = $currentPath === $config['contact_url'];
+
+$activeChildUrl = '';
+$activeChildGroup = '';
+foreach ($config['services'] as $service) {
+    if ($service['url'] === $currentPath) {
+        $activeChildUrl = $service['url'];
+        $activeChildGroup = 'services';
+        break;
+    }
+}
+if ($activeChildGroup === '') {
+    foreach ($config['destinations'] as $destination) {
+        if ($destination['url'] === $currentPath) {
+            $activeChildUrl = $destination['url'];
+            $activeChildGroup = 'destinations';
+            break;
+        }
+    }
+}
+
+if ($activeChildGroup !== '') {
+    $activeNav = $activeChildGroup;
+} elseif ($isHome) {
+    $activeNav = 'home';
+} elseif ($isAbout) {
+    $activeNav = 'about';
+} elseif ($isContact) {
+    $activeNav = 'contact';
+} elseif ($isServicesOverview) {
+    $activeNav = 'services';
+} elseif ($declaredNav !== '') {
+    $activeNav = $declaredNav;
+} else {
+    $activeNav = '';
+}
+$homeHref = $isHome ? '#accueil' : '/';
 ?>
 <header class="site-header" id="site-header">
     <div class="utility-bar">
@@ -46,35 +100,37 @@ $homeHref = $activeNav === 'home' ? '#accueil' : '/';
         </button>
 
         <nav class="primary-nav" id="primary-navigation" aria-label="Navigation principale">
-            <a class="nav-link<?= $activeNav === 'home' ? ' is-active' : '' ?>" href="<?= e($homeHref) ?>"<?= $activeNav === 'home' ? ' aria-current="page"' : '' ?>>Accueil</a>
+            <a class="nav-link<?= $activeNav === 'home' ? ' is-active' : '' ?>" href="<?= e($homeHref) ?>"<?= $isHome ? ' aria-current="page"' : '' ?>>Accueil</a>
 
             <div class="nav-item">
-                <button class="nav-link nav-dropdown-toggle<?= $activeNav === 'services' ? ' is-active' : '' ?>" type="button" aria-expanded="false" aria-controls="services-dropdown"<?= $activeNav === 'services' ? ' aria-current="page"' : '' ?>>
+                <button class="nav-link nav-dropdown-toggle<?= $activeNav === 'services' ? ' is-active' : '' ?>" type="button" aria-expanded="false" aria-controls="services-dropdown">
                     Nos services
                     <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                 </button>
                 <div class="nav-dropdown" id="services-dropdown">
-                    <a class="dropdown-heading" href="/nos-services/"<?= $activeNav === 'services' ? ' aria-current="page"' : '' ?>>Toutes les prestations</a>
+                    <a class="dropdown-heading" href="/nos-services/"<?= $isServicesOverview ? ' aria-current="page"' : '' ?>>Toutes les prestations</a>
                     <?php foreach ($config['services'] as $service): ?>
-                        <a href="<?= e($service['url']) ?>"><?= e($service['label']) ?></a>
+                        <?php $isCurrentService = $currentPath === $service['url']; ?>
+                        <a href="<?= e($service['url']) ?>"<?php if ($isCurrentService): ?> class="is-active" aria-current="page"<?php endif; ?>><?= e($service['label']) ?></a>
                     <?php endforeach; ?>
                 </div>
             </div>
 
             <div class="nav-item">
-                <button class="nav-link nav-dropdown-toggle<?= $activeNav === 'destinations' ? ' is-active' : '' ?>" type="button" aria-expanded="false" aria-controls="destinations-dropdown"<?= $activeNav === 'destinations' ? ' aria-current="page"' : '' ?>>
+                <button class="nav-link nav-dropdown-toggle<?= $activeNav === 'destinations' ? ' is-active' : '' ?>" type="button" aria-expanded="false" aria-controls="destinations-dropdown">
                     Destinations
                     <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                 </button>
                 <div class="nav-dropdown" id="destinations-dropdown">
                     <?php foreach ($config['destinations'] as $destination): ?>
-                        <a href="<?= e($destination['url']) ?>"<?= $activeNav === 'destinations' && $destination['url'] === '/destinations/' ? ' aria-current="page"' : '' ?>><?= e($destination['label']) ?></a>
+                        <?php $isCurrentDestination = $currentPath === $destination['url']; ?>
+                        <a href="<?= e($destination['url']) ?>"<?php if ($isCurrentDestination): ?> class="is-active" aria-current="page"<?php endif; ?>><?= e($destination['label']) ?></a>
                     <?php endforeach; ?>
                 </div>
             </div>
 
-            <a class="nav-link" href="<?= e($config['about_url']) ?>">À propos</a>
-            <a class="nav-link" href="<?= e($config['contact_url']) ?>">Contact</a>
+            <a class="nav-link<?= $activeNav === 'about' ? ' is-active' : '' ?>" href="<?= e($config['about_url']) ?>"<?= $isAbout ? ' aria-current="page"' : '' ?>>À propos</a>
+            <a class="nav-link<?= $activeNav === 'contact' ? ' is-active' : '' ?>" href="<?= e($config['contact_url']) ?>"<?= $isContact ? ' aria-current="page"' : '' ?>>Contact</a>
 
             <a class="btn btn-gold nav-cta" href="<?= e($config['booking_url']) ?>" target="_blank" rel="noopener noreferrer">
                 Réserver

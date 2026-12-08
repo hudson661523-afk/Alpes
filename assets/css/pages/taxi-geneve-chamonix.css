@@ -1,0 +1,887 @@
+/* ==========================================================================
+   TAXI GENÈVE CHAMONIX — page scoped stylesheet
+   --------------------------------------------------------------------------
+   The approved reference page (/transfert-zurich-chamonix/) defines every one
+   of its rules in assets/css/style.css body-class prefixed, e.g.
+       .page-transfert-zurich-chamonix .tzr-hero { ... }
+   This page uses <body class="page-taxi-geneve-chamonix">, so NONE of those
+   rules match its markup. The declarations below are the EXACT working Zurich
+   declarations, re-prefixed to this page's body class and to this page's
+   txg-* component names (same structure, same values — nothing invented).
+
+   Shared generic rules (.container, .btn, .eyebrow, .section-kicker,
+   .fleet-section, .fleet-card, .final-cta, .nos-final-cta, .service-link)
+   are intentionally NOT redefined here — they already apply globally.
+
+   Loaded AFTER assets/css/style.css via a per-page <link> in <head>.
+   Scoped under: .page-taxi-geneve-chamonix
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page tokens + dark canvas  (mirrors style.css line 4976)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix {
+    --txg-dark: #15191c;
+    --txg-dark-soft: #1d2327;
+    --txg-gold: #b99a64;
+    --txg-gold-light: #d8c39a;
+    --txg-gold-deep: #806536;
+    --txg-cream: #f7f5f0;
+    background: #111618;
+    color: var(--text);
+    font-family: var(--font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   2. Header overlay on the dark hero  (mirrors style.css lines 4977-4982)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.page-taxi-geneve-chamonix .site-header.is-scrolled {
+    position: fixed;
+    background: rgba(21, 25, 28, .96);
+}
+.page-taxi-geneve-chamonix .utility-bar {
+    background: rgba(255, 255, 255, .03);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.page-taxi-geneve-chamonix .utility-list a,
+.page-taxi-geneve-chamonix .utility-note,
+.page-taxi-geneve-chamonix .nav-link {
+    color: rgba(255, 255, 255, .86);
+}
+.page-taxi-geneve-chamonix .nav-link:hover,
+.page-taxi-geneve-chamonix .nav-link:focus-visible,
+.page-taxi-geneve-chamonix .nav-dropdown-toggle.is-active {
+    color: var(--gold-light);
+}
+.page-taxi-geneve-chamonix .nav-toggle span {
+    background: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO  (mirrors style.css lines 4984-5001)
+   Media and overlay are position:absolute so they stack BEHIND the content.
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: end;
+    padding: 164px 0 84px;
+    background: #0f1418;
+    overflow: clip;
+}
+.page-taxi-geneve-chamonix .txg-hero-media,
+.page-taxi-geneve-chamonix .txg-hero-overlay {
+    position: absolute;
+    inset: 0;
+}
+.page-taxi-geneve-chamonix .txg-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(.78) brightness(.5);
+}
+.page-taxi-geneve-chamonix .txg-hero-overlay {
+    background:
+        linear-gradient(90deg, rgba(10, 14, 17, .88) 0%, rgba(10, 14, 17, .62) 42%, rgba(10, 14, 17, .35) 100%),
+        linear-gradient(180deg, rgba(10, 14, 17, .2) 0%, rgba(10, 14, 17, .1) 45%, rgba(10, 14, 17, .72) 100%);
+}
+.page-taxi-geneve-chamonix .txg-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+/* Breadcrumb inside the hero (mirrors style.css lines 4989-4994) */
+.page-taxi-geneve-chamonix .txg-breadcrumb {
+    margin-bottom: 22px;
+}
+.page-taxi-geneve-chamonix .txg-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: rgba(247, 245, 240, .72);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+}
+.page-taxi-geneve-chamonix .txg-breadcrumb a {
+    color: rgba(247, 245, 240, .72);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(216, 195, 154, .4);
+    padding-bottom: 2px;
+}
+.page-taxi-geneve-chamonix .txg-breadcrumb a:hover,
+.page-taxi-geneve-chamonix .txg-breadcrumb a:focus-visible {
+    color: var(--txg-gold-light);
+    border-bottom-color: var(--txg-gold-light);
+}
+.page-taxi-geneve-chamonix .txg-breadcrumb li[aria-current="page"] {
+    color: var(--txg-gold-light);
+}
+.page-taxi-geneve-chamonix .txg-breadcrumb-sep {
+    margin-right: 8px;
+    color: rgba(216, 195, 154, .7);
+}
+
+/* Hero eyebrow / title / lead / actions (mirrors style.css lines 4995-5001) */
+.page-taxi-geneve-chamonix .txg-hero .eyebrow {
+    margin-bottom: 18px;
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .28em;
+}
+.page-taxi-geneve-chamonix .txg-hero .eyebrow-line {
+    display: none;
+}
+.page-taxi-geneve-chamonix .txg-hero-title {
+    max-width: 900px;
+    margin: 0;
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: clamp(54px, 7vw, 90px);
+    font-weight: 500;
+    line-height: .94;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+.page-taxi-geneve-chamonix .txg-hero-title em {
+    color: var(--gold-light);
+    font-style: italic;
+    font-weight: 400;
+}
+.page-taxi-geneve-chamonix .txg-hero-lead {
+    max-width: 650px;
+    margin: 28px 0 0;
+    color: rgba(247, 245, 240, .84);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-taxi-geneve-chamonix .txg-hero-actions {
+    gap: 14px;
+    margin-top: 34px;
+}
+.page-taxi-geneve-chamonix .txg-hero-actions .btn {
+    min-height: 52px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Section rhythm  (mirrors style.css lines 5003-5007)
+   Alternating cream / white bands around the shared dark fleet section.
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-intro,
+.page-taxi-geneve-chamonix .txg-pickup,
+.page-taxi-geneve-chamonix .txg-departures,
+.page-taxi-geneve-chamonix .txg-steps,
+.page-taxi-geneve-chamonix .txg-crossborder,
+.page-taxi-geneve-chamonix .txg-faq,
+.page-taxi-geneve-chamonix .txg-related {
+    padding: clamp(72px, 8vw, 112px) 0;
+}
+.page-taxi-geneve-chamonix .txg-intro,
+.page-taxi-geneve-chamonix .txg-departures,
+.page-taxi-geneve-chamonix .txg-crossborder,
+.page-taxi-geneve-chamonix .txg-related {
+    background: var(--txg-cream);
+}
+.page-taxi-geneve-chamonix .txg-pickup,
+.page-taxi-geneve-chamonix .txg-steps,
+.page-taxi-geneve-chamonix .txg-faq {
+    background: #fff;
+}
+/* Kicker spacing for every section band (the shared kicker has margin-bottom:0;
+   the fleet heading keeps its own rhythm via the rule below). */
+.page-taxi-geneve-chamonix .section-kicker {
+    margin-bottom: 18px;
+}
+.page-taxi-geneve-chamonix .fleet-heading .section-kicker {
+    margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Shared heading / paragraph / link system  (mirrors style.css 5012-5022)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-intro h2,
+.page-taxi-geneve-chamonix .txg-section-head h2,
+.page-taxi-geneve-chamonix .txg-departures-copy h2,
+.page-taxi-geneve-chamonix .txg-steps-copy h2,
+.page-taxi-geneve-chamonix .txg-alpine-copy h2,
+.page-taxi-geneve-chamonix .txg-faq-head h2,
+.page-taxi-geneve-chamonix .txg-related h2,
+.page-taxi-geneve-chamonix .txg-final-cta h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 3.8vw, 46px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    color: var(--charcoal);
+}
+.page-taxi-geneve-chamonix .txg-intro h2 {
+    max-width: none;
+    line-height: 1.08;
+}
+.page-taxi-geneve-chamonix .txg-intro h2 em,
+.page-taxi-geneve-chamonix .txg-section-head h2 em,
+.page-taxi-geneve-chamonix .txg-departures-copy h2 em,
+.page-taxi-geneve-chamonix .txg-steps-copy h2 em,
+.page-taxi-geneve-chamonix .txg-alpine-copy h2 em,
+.page-taxi-geneve-chamonix .txg-faq-head h2 em,
+.page-taxi-geneve-chamonix .txg-related h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--txg-gold-deep);
+}
+.page-taxi-geneve-chamonix .txg-final-cta h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--txg-gold-light);
+}
+.page-taxi-geneve-chamonix .txg-rule {
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin-top: 28px;
+    background: linear-gradient(90deg, var(--txg-gold), rgba(185, 154, 100, .2));
+}
+.page-taxi-geneve-chamonix .txg-intro-head,
+.page-taxi-geneve-chamonix .txg-intro-copy {
+    width: 100%;
+    min-width: 0;
+}
+.page-taxi-geneve-chamonix .txg-intro-copy p,
+.page-taxi-geneve-chamonix .txg-section-head p,
+.page-taxi-geneve-chamonix .txg-departures-copy p,
+.page-taxi-geneve-chamonix .txg-steps-copy p,
+.page-taxi-geneve-chamonix .txg-alpine-copy p,
+.page-taxi-geneve-chamonix .txg-faq-head p,
+.page-taxi-geneve-chamonix .txg-faq-item p,
+.page-taxi-geneve-chamonix .txg-card-body p:not(.txg-card-label) {
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-taxi-geneve-chamonix .txg-intro-copy p {
+    margin: 0 0 18px;
+    max-width: 64ch;
+}
+.page-taxi-geneve-chamonix .txg-intro-copy p:last-child {
+    margin-bottom: 0;
+}
+.page-taxi-geneve-chamonix .txg-intro-copy p a,
+.page-taxi-geneve-chamonix .txg-section-head p a,
+.page-taxi-geneve-chamonix .txg-departures-copy p a,
+.page-taxi-geneve-chamonix .txg-alpine-copy p a,
+.page-taxi-geneve-chamonix .txg-card-body p a {
+    color: var(--txg-gold-deep);
+    text-decoration: underline;
+    text-decoration-color: rgba(185, 154, 100, .45);
+    text-underline-offset: 3px;
+}
+.page-taxi-geneve-chamonix .txg-intro-copy p a:hover,
+.page-taxi-geneve-chamonix .txg-section-head p a:hover,
+.page-taxi-geneve-chamonix .txg-departures-copy p a:hover,
+.page-taxi-geneve-chamonix .txg-alpine-copy p a:hover,
+.page-taxi-geneve-chamonix .txg-card-body p a:hover {
+    color: var(--charcoal);
+    text-decoration-color: var(--txg-gold);
+}
+
+/* Intro key points (mirrors style.css lines 5023-5028) */
+.page-taxi-geneve-chamonix .txg-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 0;
+    padding: 22px 0 0;
+    list-style: none;
+    border-top: 1px solid rgba(185, 154, 100, .22);
+}
+.page-taxi-geneve-chamonix .txg-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+.page-taxi-geneve-chamonix .txg-point-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    border-radius: 50%;
+    background: rgba(185, 154, 100, .12);
+    color: var(--txg-gold-deep);
+}
+.page-taxi-geneve-chamonix .txg-point-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Section heads  (mirrors style.css line 5030-5031)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-section-head {
+    max-width: 760px;
+    margin-bottom: clamp(36px, 4.5vw, 52px);
+}
+.page-taxi-geneve-chamonix .txg-section-head p {
+    margin: 16px 0 0;
+    max-width: 64ch;
+}
+
+/* --------------------------------------------------------------------------
+   7. Intro two-column band  (mirrors style.css lines 5010-5011)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+}
+.page-taxi-geneve-chamonix .txg-intro .section-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .28em;
+}
+
+/* --------------------------------------------------------------------------
+   8. Pickup cards  (departure-card pattern, style.css lines 5036-5047)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-pickup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+.page-taxi-geneve-chamonix .txg-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid rgba(21, 25, 28, .08);
+    border-radius: 16px;
+    overflow: hidden;
+}
+.page-taxi-geneve-chamonix .txg-card-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    margin: 0;
+    line-height: 0;
+}
+.page-taxi-geneve-chamonix .txg-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s var(--ease);
+}
+.page-taxi-geneve-chamonix .txg-card:hover .txg-card-media img {
+    transform: scale(1.05);
+}
+.page-taxi-geneve-chamonix .txg-card-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 1;
+    padding: 8px 12px;
+    background: rgba(10, 15, 19, .55);
+    border: 1px solid rgba(185, 154, 100, .35);
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    backdrop-filter: blur(8px);
+}
+.page-taxi-geneve-chamonix .txg-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 28px;
+}
+.page-taxi-geneve-chamonix .txg-card-label {
+    margin: 0 0 10px;
+    color: var(--txg-gold-deep);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.page-taxi-geneve-chamonix .txg-card-body h3 {
+    margin: 0 0 12px;
+    color: var(--charcoal);
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+}
+.page-taxi-geneve-chamonix .txg-card-body p:not(.txg-card-label) {
+    margin: 0 0 18px;
+}
+.page-taxi-geneve-chamonix .txg-card-body ul {
+    margin: auto 0 0;
+    padding: 20px 0 0;
+    list-style: none;
+    border-top: 1px solid rgba(185, 154, 100, .22);
+    display: grid;
+    gap: 10px;
+}
+.page-taxi-geneve-chamonix .txg-card-body ul li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+.page-taxi-geneve-chamonix .txg-card-body ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: .75em;
+    width: 10px;
+    height: 1px;
+    background: var(--txg-gold);
+}
+
+/* --------------------------------------------------------------------------
+   9. Departures band  (arrival-grid pattern, style.css lines 5049-5055)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-departures-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+}
+.page-taxi-geneve-chamonix .txg-departures-copy p {
+    margin: 0 0 18px;
+    max-width: 62ch;
+}
+.page-taxi-geneve-chamonix .txg-departures-media {
+    margin: 0;
+    line-height: 0;
+}
+.page-taxi-geneve-chamonix .txg-departures-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    aspect-ratio: 4 / 3;
+}
+.page-taxi-geneve-chamonix .txg-departures-media figcaption {
+    margin-top: 12px;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.7;
+}
+.page-taxi-geneve-chamonix .txg-villages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(185, 154, 100, .22);
+}
+.page-taxi-geneve-chamonix .txg-villages span {
+    padding: 8px 14px;
+    background: #fff;
+    border: 1px solid rgba(21, 25, 28, .14);
+    border-radius: 999px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+/* --------------------------------------------------------------------------
+   10. Steps band  (booking-grid pattern, style.css lines 5062-5073,
+       re-tuned for the light band instead of the dark booking panel)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-steps-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+}
+.page-taxi-geneve-chamonix .txg-steps-copy .btn {
+    margin-top: 26px;
+}
+.page-taxi-geneve-chamonix .txg-step-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+}
+.page-taxi-geneve-chamonix .txg-step-list li {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(21, 25, 28, .12);
+}
+.page-taxi-geneve-chamonix .txg-step-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+.page-taxi-geneve-chamonix .txg-step-list h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0 0 8px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1.45;
+    text-transform: uppercase;
+}
+.page-taxi-geneve-chamonix .txg-step-num {
+    color: var(--txg-gold-deep);
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+}
+.page-taxi-geneve-chamonix .txg-step-list p {
+    margin: 0;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   11. Cross-border band  (alpine-journey + info-card patterns,
+       style.css lines 5086-5117)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-alpine-journey {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 48px;
+}
+.page-taxi-geneve-chamonix .txg-alpine-copy p {
+    margin: 0 0 18px;
+    max-width: 64ch;
+}
+.page-taxi-geneve-chamonix .txg-alpine-media {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    line-height: 0;
+}
+.page-taxi-geneve-chamonix .txg-alpine-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 16 / 10;
+}
+.page-taxi-geneve-chamonix .txg-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+.page-taxi-geneve-chamonix .txg-info-card {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid rgba(21, 25, 28, .08);
+    border-radius: 16px;
+}
+.page-taxi-geneve-chamonix .txg-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(185, 154, 100, .12);
+    color: var(--txg-gold-deep);
+    flex: 0 0 42px;
+}
+.page-taxi-geneve-chamonix .txg-info-icon svg {
+    width: 20px;
+    height: 20px;
+}
+.page-taxi-geneve-chamonix .txg-info-card h3 {
+    margin: 16px 0 12px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+.page-taxi-geneve-chamonix .txg-info-card p {
+    margin: 0;
+    color: var(--slate-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   12. FAQ  (mirrors style.css lines 5119-5128)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+}
+.page-taxi-geneve-chamonix .txg-faq-head h2 {
+    max-width: none;
+}
+.page-taxi-geneve-chamonix .txg-faq-head p {
+    margin: 16px 0 0;
+    max-width: 46ch;
+}
+.page-taxi-geneve-chamonix .txg-faq-list {
+    border-top: 1px solid rgba(21, 25, 28, .12);
+}
+.page-taxi-geneve-chamonix .txg-faq-item {
+    border-bottom: 1px solid rgba(21, 25, 28, .12);
+}
+.page-taxi-geneve-chamonix .txg-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    padding: 22px 44px 22px 0;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.page-taxi-geneve-chamonix .txg-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+.page-taxi-geneve-chamonix .txg-faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 20px;
+    color: var(--txg-gold-deep);
+    font-size: 24px;
+    line-height: 1;
+}
+.page-taxi-geneve-chamonix .txg-faq-item[open] summary::after {
+    content: '–';
+}
+.page-taxi-geneve-chamonix .txg-faq-item summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+.page-taxi-geneve-chamonix .txg-faq-item p {
+    margin: 0 0 22px;
+    max-width: 68ch;
+}
+
+/* --------------------------------------------------------------------------
+   13. Related pages  (mirrors style.css lines 5130-5135)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-related-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 40px;
+}
+.page-taxi-geneve-chamonix .txg-related h2 {
+    font-size: clamp(28px, 3vw, 38px);
+}
+.page-taxi-geneve-chamonix .txg-related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    justify-content: flex-end;
+}
+.page-taxi-geneve-chamonix .txg-related-links .service-link {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--txg-gold-deep);
+    border-bottom-color: rgba(128, 101, 54, .45);
+}
+.page-taxi-geneve-chamonix .txg-related-links .service-link:hover,
+.page-taxi-geneve-chamonix .txg-related-links .service-link:focus-visible {
+    color: var(--charcoal);
+    border-bottom-color: var(--txg-gold-deep);
+}
+.page-taxi-geneve-chamonix .txg-related-links .service-link span {
+    color: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   14. Final CTA  (mirrors style.css lines 5137-5142)
+   -------------------------------------------------------------------------- */
+.page-taxi-geneve-chamonix .txg-final-cta .final-cta-overlay {
+    background: linear-gradient(90deg, rgba(21, 25, 28, .86), rgba(21, 25, 28, .56));
+}
+.page-taxi-geneve-chamonix .txg-final-cta .section-kicker {
+    color: var(--txg-gold-light);
+}
+.page-taxi-geneve-chamonix .txg-final-cta-content h2 {
+    max-width: none;
+    color: var(--warm-white);
+}
+.page-taxi-geneve-chamonix .txg-final-cta-content p {
+    max-width: 680px;
+    width: 100%;
+    margin-inline: 0;
+    color: rgba(247, 245, 240, .86);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-taxi-geneve-chamonix .txg-final-cta-content .final-cta-actions {
+    justify-content: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   15. Responsive  (mirrors style.css lines 5144-5146)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+    .page-taxi-geneve-chamonix .txg-pickup-grid,
+    .page-taxi-geneve-chamonix .txg-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .page-taxi-geneve-chamonix .txg-intro-grid,
+    .page-taxi-geneve-chamonix .txg-departures-grid,
+    .page-taxi-geneve-chamonix .txg-steps-grid,
+    .page-taxi-geneve-chamonix .txg-faq-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-taxi-geneve-chamonix .txg-alpine-journey {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .page-taxi-geneve-chamonix .txg-alpine-journey figure {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin-inline: 0;
+    }
+    .page-taxi-geneve-chamonix .txg-related-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .page-taxi-geneve-chamonix .txg-related-links {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-taxi-geneve-chamonix .txg-alpine-media {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 700px) {
+    .page-taxi-geneve-chamonix .txg-hero {
+        min-height: auto;
+        padding: 148px 0 64px;
+    }
+    .page-taxi-geneve-chamonix .txg-hero-title {
+        font-size: clamp(40px, 11vw, 54px);
+        line-height: .98;
+    }
+    .page-taxi-geneve-chamonix .txg-breadcrumb {
+        margin-bottom: 18px;
+    }
+    .page-taxi-geneve-chamonix .txg-breadcrumb ol {
+        font-size: 10px;
+        letter-spacing: .04em;
+    }
+    .page-taxi-geneve-chamonix .txg-hero-lead,
+    .page-taxi-geneve-chamonix .txg-intro-copy p,
+    .page-taxi-geneve-chamonix .txg-section-head p,
+    .page-taxi-geneve-chamonix .txg-departures-copy p,
+    .page-taxi-geneve-chamonix .txg-steps-copy p,
+    .page-taxi-geneve-chamonix .txg-alpine-copy p,
+    .page-taxi-geneve-chamonix .txg-card-body p:not(.txg-card-label),
+    .page-taxi-geneve-chamonix .txg-info-card p,
+    .page-taxi-geneve-chamonix .txg-step-list p,
+    .page-taxi-geneve-chamonix .txg-faq-item p,
+    .page-taxi-geneve-chamonix .txg-final-cta-content p {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+    .page-taxi-geneve-chamonix .txg-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .page-taxi-geneve-chamonix .txg-pickup-grid,
+    .page-taxi-geneve-chamonix .txg-info-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-taxi-geneve-chamonix .txg-intro h2,
+    .page-taxi-geneve-chamonix .txg-faq-head h2 {
+        font-size: clamp(28px, 8.2vw, 34px);
+    }
+    .page-taxi-geneve-chamonix .txg-final-cta-content p {
+        max-width: 100%;
+    }
+    .page-taxi-geneve-chamonix .txg-hero-actions .btn,
+    .page-taxi-geneve-chamonix .txg-steps-copy .btn,
+    .page-taxi-geneve-chamonix .final-cta-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .page-taxi-geneve-chamonix .txg-step-list h3 {
+        align-items: flex-start;
+    }
+    .page-taxi-geneve-chamonix .txg-step-num {
+        font-size: 30px;
+    }
+    .page-taxi-geneve-chamonix .txg-faq-item summary {
+        padding: 20px 30px 20px 0;
+        font-size: 14px;
+    }
+    .page-taxi-geneve-chamonix .txg-villages {
+        gap: 8px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   16. Reduced motion  (mirrors style.css line 5147)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .page-taxi-geneve-chamonix .txg-card-media img,
+    .page-taxi-geneve-chamonix .txg-alpine-media img {
+        transition: none;
+        transform: none;
+    }
+}

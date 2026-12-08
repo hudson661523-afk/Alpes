@@ -278,9 +278,9 @@ $schemaExtra = [
                     <article class="destination-card">
                         <div class="destination-card-media">
                             <img src="<?= e(asset('images/alpes-destination-milan.webp')) ?>" alt="Dôme de Milan, monument emblématique de la capitale lombarde" width="1448" height="1086" loading="lazy" decoding="async">
+                            <span class="destination-card-region">Lombardie · Italie</span>
                         </div>
                         <div class="destination-card-body">
-                            <p class="destination-card-region">Lombardie · Italie</p>
                             <h3>Transfert Milan – Chamonix</h3>
                             <p class="destination-card-desc">Liaison vers la métropole lombarde, à prévoir sur réservation depuis la vallée.</p>
                             <div class="destination-card-links">
@@ -291,9 +291,9 @@ $schemaExtra = [
                     <article class="destination-card">
                         <div class="destination-card-media">
                             <img src="<?= e(asset('images/alpes-destination-geneve-aeroport.webp')) ?>" alt="Genève et son aéroport, plaque tournante transfrontalière" width="1448" height="1086" loading="lazy" decoding="async">
+                            <span class="destination-card-region">Suisse · Genève</span>
                         </div>
                         <div class="destination-card-body">
-                            <p class="destination-card-region">Suisse · Genève</p>
                             <h3>Transfert Genève – Chamonix</h3>
                             <p class="destination-card-desc">La plaque tournante transfrontalière la plus proche, en route vers l'Italie.</p>
                             <div class="destination-card-links">
@@ -304,9 +304,9 @@ $schemaExtra = [
                     <article class="destination-card">
                         <div class="destination-card-media">
                             <img src="<?= e(asset('images/alpes-destination-annecy.webp')) ?>" alt="Lac d'Annecy et sa vieille ville, étape française de l'itinéraire" width="1448" height="1086" loading="lazy" decoding="async">
+                            <span class="destination-card-region">France · Haute-Savoie</span>
                         </div>
                         <div class="destination-card-body">
-                            <p class="destination-card-region">France · Haute-Savoie</p>
                             <h3>Annecy & les étapes françaises</h3>
                             <p class="destination-card-desc">Prolongez l'itinéraire côté français, entre lac et vieille ville.</p>
                             <div class="destination-card-links">

@@ -21,42 +21,22 @@ $isServicesOverview = $currentPath === '/nos-services/';
 $isAbout = $currentPath === $config['about_url'];
 $isContact = $currentPath === $config['contact_url'];
 
-$activeChildUrl = '';
-$activeChildGroup = '';
-foreach ($config['services'] as $service) {
-    if ($service['url'] === $currentPath) {
-        $activeChildUrl = $service['url'];
-        $activeChildGroup = 'services';
-        break;
-    }
+// Language selector state
+$currentLang = 'fr'; // default to French
+if (isset($_GET['lang'])) {
+    $currentLang = $_GET['lang'];
 }
-if ($activeChildGroup === '') {
-    foreach ($config['destinations'] as $destination) {
-        if ($destination['url'] === $currentPath) {
-            $activeChildUrl = $destination['url'];
-            $activeChildGroup = 'destinations';
-            break;
-        }
-    }
-}
-
-if ($activeChildGroup !== '') {
-    $activeNav = $activeChildGroup;
-} elseif ($isHome) {
-    $activeNav = 'home';
-} elseif ($isAbout) {
-    $activeNav = 'about';
-} elseif ($isContact) {
-    $activeNav = 'contact';
-} elseif ($isServicesOverview) {
-    $activeNav = 'services';
-} elseif ($declaredNav !== '') {
-    $activeNav = $declaredNav;
-} else {
-    $activeNav = '';
-}
-$homeHref = $isHome ? '#accueil' : '/';
+$supportedLangs = [
+    'ar'  => ['name' => 'Arabic',   'flag' => '🇸🇦', 'google' => 'ar'],
+    'zh-CN' => ['name' => 'Chinese (Simplified)', 'flag' => '🇨🇳', 'google' => 'zh-CN'],
+    'nl'  => ['name' => 'Dutch',   'flag' => '🇳🇱', 'google' => 'nl'],
+    'en'  => ['name' => 'English', 'flag' => '🇬🇧', 'google' => 'en'],
+    'de'  => ['name' => 'German', 'flag' => '🇩🇪', 'google' => 'de'],
+    'fr'  => ['name' => 'French', 'flag' => '🇫🇷', 'google' => 'fr'],
+];
+$currentLangInfo = $supportedLangs[$currentLang] ?? $supportedLangs['fr'];
 ?>
+
 <header class="site-header" id="site-header">
     <div class="utility-bar">
         <div class="container utility-inner">
@@ -80,7 +60,25 @@ $homeHref = $isHome ? '#accueil' : '/';
                     </a>
                 </li>
             </ul>
-            <p class="utility-note">Chamonix · 24h/24 sur réservation</p>
+            <p class="utility-note">Chamonix · 24h/26 sur réservation</p>
+
+            <!-- Language selector -->
+            <div class="lang-selector">
+                <button class="lang-selector-btn" aria-haspopup="dialog" aria-label="Sélectionner une langue">
+                    <span class="lang-flag"><?= $currentLangInfo['flag'] ?></span>
+                    <span class="lang-name"><?= $currentLangInfo['name'] ?></span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                </button>
+                <div class="lang-dropdown" role="dialog" aria-modal="false" aria-label="Sélectionner une langue">
+                    <?php foreach ($supportedLangs as $code => $lang): ?>
+                        <button class="lang-dropdown-item<?= $code === $currentLang ? ' lang-dropdown-item-selected' : '' ?>" type="button" data-lang="<?= $code ?>">
+                            <span class="lang-flag"><?= $lang['flag'] ?></span>
+                            <span class="lang-name"><?= $lang['name'] ?></span>
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -139,3 +137,174 @@ $homeHref = $isHome ? '#accueil' : '/';
         </nav>
     </div>
 </header>
+
+<script>
+(function() {
+    'use strict';
+
+    // Language selector functionality
+    const langBtn = document.querySelector('.lang-selector-btn');
+    const langDropdown = document.querySelector('.lang-dropdown');
+    const langItems = document.querySelectorAll('.lang-dropdown-item');
+
+    if (!langBtn || !langDropdown || !langItems.length) return;
+
+    // Close dropdown on outside click
+    function closeDropdown() {
+        langBtn.setAttribute('aria-expanded', 'false');
+        langDropdown.hidden = true;
+        document.body.style.overflow = '';
+    }
+
+    // Open/close dropdown
+    langBtn.addEventListener('click', function(e) {
+        const isOpen = langBtn.getAttribute('aria-expanded') === 'true';
+        langBtn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+        langDropdown.hidden = isOpen;
+        if (!isOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Handle language selection
+    langItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const langCode = this.getAttribute('data-lang');
+            if (langCode === 'fr') {
+                // French: return to original page, no redirect
+                window.location.href = window.location.pathname + window.location.search;
+            } else {
+                // Other languages: use Google Translate free website view
+                const currentUrl = encodeURIComponent(window.location.pathname + window.location.href.replace(window.location.origin + '/', '/'));
+                const googleUrl = 'https://translate.google.com/translate?sl=fr&tl=' + langCode + '&u=' + currentUrl;
+                window.location.href = googleUrl;
+            }
+            closeDropdown();
+        });
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeDropdown();
+        }
+    });
+})();
+</script>
+
+<style>
+/* Language selector — scoped to utility bar */
+.lang-selector {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 12px;
+}
+.lang-selector-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    padding: 6px 12px;
+    background: var(--white);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 20px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s var(--ease), border-color .2s var(--ease);
+    white-space: nowrap;
+}
+.lang-selector-btn:hover {
+    background: rgba(255, 255, 255, .5);
+    border-color: var(--gold);
+}
+.lang-selector-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+.lang-flag {
+    margin-right: 6px;
+    font-size: 1.2em;
+}
+.lang-name {
+    white-space: nowrap;
+}
+.lang-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    margin-top: 8px;
+    background: var(--white);
+    border: 1px solid rgba(21, 25, 28, .3);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+    padding: 12px 0;
+    list-style: none;
+    margin: 0;
+    z-index: 100;
+    row-gap: 12px;
+    display: grid;
+}
+.lang-dropdown[hidden] {
+    display: none !important;
+}
+.lang-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s var(--ease);
+    border-radius: 8px;
+    white-space: nowrap;
+}
+.lang-dropdown-item:hover,
+.lang-dropdown-item:focus-visible {
+    background: rgba(185, 154, 100, .12);
+}
+.lang-dropdown-item-selected {
+    background: rgba(185, 154, 100, .24);
+    color: var(--gold-deep);
+}
+.lang-dropdown-item-selected:hover {
+    background: rgba(185, 154, 100, .32);
+}
+.lang-dropdown-item .lang-flag {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+.lang-dropdown-item .lang-name {
+    white-space: nowrap;
+}
+
+/* Mobile: language selector compact, no overflow */
+@media (max-width: 767px) {
+    .lang-selector {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .lang-selector-btn {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+    .lang-dropdown {
+        left: unset;
+        right: 0;
+        margin-top: 4px;
+    }
+}
+</style>

@@ -55,7 +55,7 @@ return [
     // page exists on staging yet, so it keeps the verified production URL.
     'footer_destinations' => [
         ['label' => 'Transfert Genève – Chamonix', 'url' => '/transfert-geneve-chamonix/'],
-        ['label' => 'Taxi Genève – Chamonix', 'url' => 'https://alpestransport.fr/taxi-geneve-chamonix/'],
+        ['label' => 'Taxi Genève – Chamonix', 'url' => '/taxi-geneve-chamonix/'],
         ['label' => 'Transfert Lyon – Chamonix', 'url' => '/transfert-lyon-chamonix/'],
         ['label' => 'Transfert Chambéry – Chamonix', 'url' => '/transfert-chambery-chamonix/'],
         ['label' => 'Transfert Zurich – Chamonix', 'url' => '/transfert-zurich-chamonix/'],

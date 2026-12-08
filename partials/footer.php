@@ -76,7 +76,7 @@ $socialIcons = [
                 <h2 class="footer-heading" id="footer-services-title">Nos Services</h2>
                 <ul class="footer-links">
                     <?php foreach ($config['services'] as $service): ?>
-                        <li><a href="<?= e($service['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($service['label']) ?></a></li>
+                        <li><a href="<?= e($service['url']) ?>"><?= e($service['label']) ?></a></li>
                     <?php endforeach; ?>
                 </ul>
             </nav>
@@ -85,7 +85,8 @@ $socialIcons = [
                 <h2 class="footer-heading" id="footer-destinations-title">Destinations</h2>
                 <ul class="footer-links">
                     <?php foreach ($config['footer_destinations'] as $destination): ?>
-                        <li><a href="<?= e($destination['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($destination['label']) ?></a></li>
+                        <?php $isExternalDestination = strncmp($destination['url'], 'http', 4) === 0; ?>
+                        <li><a href="<?= e($destination['url']) ?>"<?= $isExternalDestination ? ' target="_blank" rel="noopener noreferrer"' : '' ?>><?= e($destination['label']) ?></a></li>
                     <?php endforeach; ?>
                 </ul>
             </nav>

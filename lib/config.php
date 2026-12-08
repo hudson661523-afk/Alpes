@@ -27,7 +27,9 @@ return [
     'about_url'   => '/a-propos-de-nous/',
     'contact_url' => '/contacter-nous/',
     'itineraries_url' => '/options-itineraires-turin-aoste-annecy-geneve/',
-    'cookie_policy_url' => '/cookie-policy-eu/',
+    // Temporary fallback: no staging page exists yet. Points to the verified
+    // production page until /cookie-policy-eu/ is built on staging.
+    'cookie_policy_url' => 'https://alpestransport.fr/cookie-policy-eu/',
 
     'services' => [
         ['label' => 'Transferts Aéroport', 'url' => '/transferts-aeroport/'],
@@ -48,13 +50,16 @@ return [
         ['label' => 'Tous les itinéraires', 'url' => '/options-itineraires-turin-aoste-annecy-geneve/'],
     ],
 
+    // Footer destinations use root-relative URLs for pages that exist on
+    // staging. The Taxi entry is a temporary fallback: no /taxi-geneve-chamonix/
+    // page exists on staging yet, so it keeps the verified production URL.
     'footer_destinations' => [
-        ['label' => 'Transfert Genève – Chamonix', 'url' => 'https://alpestransport.fr/transfert-geneve-chamonix/'],
+        ['label' => 'Transfert Genève – Chamonix', 'url' => '/transfert-geneve-chamonix/'],
         ['label' => 'Taxi Genève – Chamonix', 'url' => 'https://alpestransport.fr/taxi-geneve-chamonix/'],
-        ['label' => 'Transfert Lyon – Chamonix', 'url' => 'https://alpestransport.fr/transfert-lyon-chamonix/'],
-        ['label' => 'Transfert Chambéry – Chamonix', 'url' => 'https://alpestransport.fr/transfert-chambery-chamonix/'],
-        ['label' => 'Transfert Zurich – Chamonix', 'url' => 'https://alpestransport.fr/transfert-zurich-chamonix/'],
-        ['label' => 'Transfert Milan – Chamonix', 'url' => 'https://alpestransport.fr/transfert-milan-chamonix/'],
+        ['label' => 'Transfert Lyon – Chamonix', 'url' => '/transfert-lyon-chamonix/'],
+        ['label' => 'Transfert Chambéry – Chamonix', 'url' => '/transfert-chambery-chamonix/'],
+        ['label' => 'Transfert Zurich – Chamonix', 'url' => '/transfert-zurich-chamonix/'],
+        ['label' => 'Transfert Milan – Chamonix', 'url' => '/transfert-milan-chamonix/'],
     ],
 
     'socials' => [

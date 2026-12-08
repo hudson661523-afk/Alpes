@@ -85,6 +85,10 @@ $isContact = $currentPath === $config['contact_url'];
         <nav class="primary-nav" id="primary-navigation" aria-label="Navigation principale">
             <a class="nav-link<?= $activeNav === 'home' ? ' is-active' : '' ?>" href="<?= e($homeHref) ?>"<?= $isHome ? ' aria-current="page"' : '' ?>>Accueil</a>
 
+            <a class="nav-link<?= $isAbout ? ' is-active' : '' ?>" href="<?= e($config['about_url']) ?>"<?= $isAbout ? ' aria-current="page"' : '' ?>>À propos</a>
+
+            <a class="nav-link<?= $isContact ? ' is-active' : '' ?>" href="<?= e($config['contact_url']) ?>"<?= $isContact ? ' aria-current="page"' : '' ?>>Contact</a>
+
             <div class="nav-item">
                 <button class="nav-link nav-dropdown-toggle<?= $activeNav === 'services' ? ' is-active' : '' ?>" type="button" aria-expanded="false" aria-controls="services-dropdown">
                     Nos services

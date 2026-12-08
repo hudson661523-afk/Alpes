@@ -25,6 +25,7 @@ $schemaExtra = [
 <html lang="fr">
 <head>
     <?php require __DIR__ . '/../partials/head.php'; ?>
+    <link rel="stylesheet" href="<?= e(asset('css/pages/voyages-daffaires.css')) ?>">
 </head>
 <body class="page-voyages-daffaires">
     <a class="skip-link" href="#main">Aller au contenu</a>
@@ -37,6 +38,12 @@ $schemaExtra = [
             </div>
             <div class="vda-hero-overlay" aria-hidden="true"></div>
             <div class="container vda-hero-content">
+                <nav class="vda-breadcrumb" aria-label="Fil d’Ariane">
+                    <ol>
+                        <li><a href="/">Accueil</a></li>
+                        <li aria-current="page"><span class="vda-breadcrumb-sep" aria-hidden="true">→</span> Voyages d’affaires</li>
+                    </ol>
+                </nav>
                 <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>AFFAIRES &amp; TRAJETS PRIVÉS</p>
                 <h1 class="vda-hero-title" id="vda-hero-title">Voyages d’affaires Chamonix</h1>
                 <p class="vda-hero-lead">Alpes Transport organise vos voyages d’affaires Chamonix sur réservation, depuis la vallée de Chamonix et dans la région alpine. Un trajet privé, discret et organisé selon votre programme professionnel.</p>

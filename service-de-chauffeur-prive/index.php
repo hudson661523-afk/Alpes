@@ -25,6 +25,7 @@ $schemaExtra = [
 <html lang="fr">
 <head>
     <?php require __DIR__ . '/../partials/head.php'; ?>
+    <link rel="stylesheet" href="<?= e(asset('css/pages/service-chauffeur-prive.css')) ?>">
 </head>
 <body class="page-service-chauffeur-prive">
     <a class="skip-link" href="#main">Aller au contenu</a>
@@ -37,6 +38,12 @@ $schemaExtra = [
             </div>
             <div class="scp-hero-overlay" aria-hidden="true"></div>
             <div class="container scp-hero-content">
+                <nav class="scp-breadcrumb" aria-label="Fil d’Ariane">
+                    <ol>
+                        <li><a href="/">Accueil</a></li>
+                        <li aria-current="page"><span class="scp-breadcrumb-sep" aria-hidden="true">→</span> Service de chauffeur privé</li>
+                    </ol>
+                </nav>
                 <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>CHAUFFEUR PRIVÉ À CHAMONIX</p>
                 <h1 class="scp-hero-title" id="scp-hero-title">Service de chauffeur privé <em>à Chamonix</em></h1>
                 <p class="scp-hero-lead">Pour vos déplacements sur mesure depuis Chamonix-Mont-Blanc, Alpes Transport propose un accompagnement privé sur réservation. Rendez-vous professionnels, visites, événements ou trajets personnalisés : votre trajet est organisé selon vos besoins.</p>

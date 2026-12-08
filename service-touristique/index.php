@@ -25,6 +25,7 @@ $schemaExtra = [
 <html lang="fr">
 <head>
     <?php require __DIR__ . '/../partials/head.php'; ?>
+    <link rel="stylesheet" href="<?= e(asset('css/pages/service-touristique.css')) ?>">
 </head>
 <body class="page-service-touristique">
     <a class="skip-link" href="#main">Aller au contenu</a>
@@ -37,6 +38,12 @@ $schemaExtra = [
             </div>
             <div class="st-hero-overlay" aria-hidden="true"></div>
             <div class="container st-hero-content">
+                <nav class="st-breadcrumb" aria-label="Fil d’Ariane">
+                    <ol>
+                        <li><a href="/">Accueil</a></li>
+                        <li aria-current="page"><span class="st-breadcrumb-sep" aria-hidden="true">→</span> Service touristique</li>
+                    </ol>
+                </nav>
                 <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>TOURISME &amp; TRAJETS PRIVÉS</p>
                 <h1 class="st-hero-title" id="st-hero-title">Service touristique <em>Chamonix</em></h1>
                 <p class="st-hero-lead">Depuis Chamonix-Mont-Blanc, Alpes Transport organise vos déplacements touristiques sur réservation : visites, sorties et trajets privés dans la vallée et dans les Alpes, selon le programme que vous souhaitez préparer.</p>

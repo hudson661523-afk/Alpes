@@ -1,0 +1,85 @@
+/* =====================================================
+   VOYAGES D'AFFAIRES — hero + breadcrumb
+   Standardized on the approved reference:
+   /transfert-zurich-chamonix/ (tzr-hero)
+   Loaded after assets/css/style.css; every rule is
+   scoped to .page-voyages-daffaires.
+   ===================================================== */
+
+/* Hero: approved Zurich minimum-height + spacing system
+   (style.css used a shorter clamp(560px,72vh,760px) hero). */
+.page-voyages-daffaires .vda-hero {
+  min-height: 88vh;
+  padding: 164px 0 84px;
+}
+
+/* Hero content spans the full container so the text block
+   starts at the left gutter like the reference, instead of
+   a centered 920px column. Titles/leads keep their own
+   max-widths for readable line lengths. */
+.page-voyages-daffaires .vda-hero-content {
+  max-width: none;
+  width: 100%;
+}
+.page-voyages-daffaires .vda-hero-title {
+  max-width: 900px;
+}
+
+/* Premium background-image framing (approved reference treatment). */
+.page-voyages-daffaires .vda-hero-media img {
+  filter: saturate(.78) brightness(.5);
+}
+
+/* Breadcrumb — same structure and styling as the approved
+   tzr/pme breadcrumbs. The current page is text, not a link. */
+.page-voyages-daffaires .vda-breadcrumb {
+  margin-bottom: 22px;
+}
+.page-voyages-daffaires .vda-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(247, 245, 240, .72);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.page-voyages-daffaires .vda-breadcrumb a {
+  color: rgba(247, 245, 240, .72);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(216, 195, 154, .4);
+  padding-bottom: 2px;
+}
+.page-voyages-daffaires .vda-breadcrumb a:hover,
+.page-voyages-daffaires .vda-breadcrumb a:focus-visible {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+}
+.page-voyages-daffaires .vda-breadcrumb li[aria-current="page"] {
+  color: var(--gold-light);
+}
+.page-voyages-daffaires .vda-breadcrumb-sep {
+  margin-right: 8px;
+  color: rgba(216, 195, 154, .7);
+}
+
+/* Mobile / small tablet — mirrors the approved reference
+   (max-width:700px block in style.css for tzr-hero). */
+@media (max-width: 700px) {
+  .page-voyages-daffaires .vda-hero {
+    min-height: auto;
+    padding: 148px 0 64px;
+  }
+  .page-voyages-daffaires .vda-breadcrumb {
+    margin-bottom: 18px;
+  }
+  .page-voyages-daffaires .vda-breadcrumb ol {
+    font-size: 10px;
+    letter-spacing: .04em;
+  }
+}

@@ -1,0 +1,85 @@
+/* =====================================================
+   SERVICE DE CHAUFFEUR PRIVÉ — hero + breadcrumb
+   Standardized on the approved reference:
+   /transfert-zurich-chamonix/ (tzr-hero)
+   Loaded after assets/css/style.css; every rule is
+   scoped to .page-service-chauffeur-prive.
+   ===================================================== */
+
+/* Hero: approved Zurich minimum-height + spacing system
+   (style.css used a shorter clamp(560px,72vh,760px) hero). */
+.page-service-chauffeur-prive .scp-hero {
+  min-height: 88vh;
+  padding: 164px 0 84px;
+}
+
+/* Hero content spans the full container so the text block
+   starts at the left gutter like the reference, instead of
+   a centered 920px column. Titles/leads keep their own
+   max-widths for readable line lengths. */
+.page-service-chauffeur-prive .scp-hero-content {
+  max-width: none;
+  width: 100%;
+}
+.page-service-chauffeur-prive .scp-hero-title {
+  max-width: 900px;
+}
+
+/* Premium background-image framing (approved reference treatment). */
+.page-service-chauffeur-prive .scp-hero-media img {
+  filter: saturate(.78) brightness(.5);
+}
+
+/* Breadcrumb — same structure and styling as the approved
+   tzr/pme breadcrumbs. The current page is text, not a link. */
+.page-service-chauffeur-prive .scp-breadcrumb {
+  margin-bottom: 22px;
+}
+.page-service-chauffeur-prive .scp-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(247, 245, 240, .72);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.page-service-chauffeur-prive .scp-breadcrumb a {
+  color: rgba(247, 245, 240, .72);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(216, 195, 154, .4);
+  padding-bottom: 2px;
+}
+.page-service-chauffeur-prive .scp-breadcrumb a:hover,
+.page-service-chauffeur-prive .scp-breadcrumb a:focus-visible {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+}
+.page-service-chauffeur-prive .scp-breadcrumb li[aria-current="page"] {
+  color: var(--gold-light);
+}
+.page-service-chauffeur-prive .scp-breadcrumb-sep {
+  margin-right: 8px;
+  color: rgba(216, 195, 154, .7);
+}
+
+/* Mobile / small tablet — mirrors the approved reference
+   (max-width:700px block in style.css for tzr-hero). */
+@media (max-width: 700px) {
+  .page-service-chauffeur-prive .scp-hero {
+    min-height: auto;
+    padding: 148px 0 64px;
+  }
+  .page-service-chauffeur-prive .scp-breadcrumb {
+    margin-bottom: 18px;
+  }
+  .page-service-chauffeur-prive .scp-breadcrumb ol {
+    font-size: 10px;
+    letter-spacing: .04em;
+  }
+}

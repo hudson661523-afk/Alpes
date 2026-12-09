@@ -1,0 +1,1361 @@
+/* ==========================================================================
+   Chauffeur privé Genève – Chamonix · page-scoped stylesheet
+   --------------------------------------------------------------------------
+   Loaded after assets/css/style.css and assets/css/navigation.css through a
+   per-page <link> in the page head. Every rule is scoped under
+   .page-chauffeur-prive-geneve-chamonix and the cpg-* component namespace.
+
+   Design direction: "Carnet de route transfrontalier" — a light editorial
+   route dossier (warm-white hero, gold-framed photography, floating charcoal
+   route ticket, one signature charcoal route band, comparison rows) instead
+   of the dark photo heroes used by /taxi-prive-chamonix/,
+   /taxi-geneve-chamonix/ and /transfert-geneve-chamonix/.
+
+   Shared generic rules (.container, .btn, .btn-gold, .btn-outline,
+   .section-kicker, .eyebrow, .hero-actions, .skip-link) are NOT redefined
+   globally here; only scoped overrides that a light background requires.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page tokens and canvas
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix {
+    --cpg-ink: #15191c;
+    --cpg-ink-soft: #1d2327;
+    --cpg-gold: #b99a64;
+    --cpg-gold-light: #d8c39a;
+    --cpg-gold-deep: #806536;
+    --cpg-cream: #f7f5f0;
+    --cpg-paper: #ffffff;
+    --cpg-body: #4a565e;
+    --cpg-line: rgba(21, 25, 28, .12);
+    --cpg-line-soft: rgba(21, 25, 28, .07);
+    background: var(--cpg-cream);
+    color: var(--text);
+    font-family: var(--font-sans);
+}
+
+/* Solid charcoal navigation bar so the white nav text stays readable over a
+   warm-white hero. This is what makes the light hero possible. */
+.page-chauffeur-prive-geneve-chamonix .site-header {
+    background: var(--cpg-ink);
+    border-bottom: 1px solid rgba(185, 154, 100, .26);
+    box-shadow: 0 12px 34px rgba(10, 14, 17, .18);
+}
+.page-chauffeur-prive-geneve-chamonix .site-header.is-scrolled {
+    background: rgba(21, 25, 28, .97);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+.page-chauffeur-prive-geneve-chamonix .utility-bar {
+    background: rgba(9, 15, 18, .45);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+/* Accessible focus ring for every interactive element on the page. */
+.page-chauffeur-prive-geneve-chamonix a:focus-visible,
+.page-chauffeur-prive-geneve-chamonix summary:focus-visible,
+.page-chauffeur-prive-geneve-chamonix button:focus-visible {
+    outline: 2px solid var(--cpg-gold);
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Shared section rhythm + typography
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-section {
+    padding: clamp(64px, 7.5vw, 116px) 0;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-section h2,
+.page-chauffeur-prive-geneve-chamonix .cpg-route h2,
+.page-chauffeur-prive-geneve-chamonix .cpg-arrival h2,
+.page-chauffeur-prive-geneve-chamonix .cpg-final h2 {
+    margin: 16px 0 18px;
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 3.4vw, 46px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--cpg-ink);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-section h2 em,
+.page-chauffeur-prive-geneve-chamonix .cpg-arrival h2 em {
+    color: var(--cpg-gold-deep);
+    font-style: italic;
+    font-weight: 400;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route h2 em,
+.page-chauffeur-prive-geneve-chamonix .cpg-final h2 em {
+    color: var(--cpg-gold-light);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-section h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 1.7vw, 25px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    color: var(--cpg-ink);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-body-p {
+    margin: 0 0 16px;
+    color: var(--cpg-body);
+    font-size: 16px;
+    line-height: 1.85;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-intro-copy p,
+.page-chauffeur-prive-geneve-chamonix .cpg-section-head > p,
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-body p,
+.page-chauffeur-prive-geneve-chamonix .cpg-arrival-copy p,
+.page-chauffeur-prive-geneve-chamonix .cpg-prep-intro p,
+.page-chauffeur-prive-geneve-chamonix .cpg-step p,
+.page-chauffeur-prive-geneve-chamonix .cpg-use p {
+    margin: 0 0 16px;
+    color: var(--cpg-body);
+    font-size: 16px;
+    line-height: 1.85;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-intro-copy p:last-child,
+.page-chauffeur-prive-geneve-chamonix .cpg-step p:last-child,
+.page-chauffeur-prive-geneve-chamonix .cpg-use p:last-child {
+    margin-bottom: 0;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-section a:not(.btn),
+.page-chauffeur-prive-geneve-chamonix .cpg-route a {
+    color: var(--cpg-gold-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: color .25s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-section a:not(.btn):hover,
+.page-chauffeur-prive-geneve-chamonix .cpg-route a:hover {
+    color: var(--cpg-ink);
+}
+
+/* Section heading block */
+.page-chauffeur-prive-geneve-chamonix .cpg-section-head {
+    max-width: 760px;
+    margin-bottom: clamp(36px, 4.5vw, 58px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-section-head > p {
+    max-width: 62ch;
+    margin-bottom: 0;
+}
+
+/* Arrow links */
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-link,
+.page-chauffeur-prive-geneve-chamonix .cpg-inline-link,
+.page-chauffeur-prive-geneve-chamonix .cpg-use-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    color: var(--cpg-gold-deep);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color .25s var(--ease), gap .25s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-link svg,
+.page-chauffeur-prive-geneve-chamonix .cpg-inline-link svg,
+.page-chauffeur-prive-geneve-chamonix .cpg-use-link svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    transition: transform .25s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-link:hover,
+.page-chauffeur-prive-geneve-chamonix .cpg-inline-link:hover,
+.page-chauffeur-prive-geneve-chamonix .cpg-use-link:hover {
+    color: var(--cpg-ink);
+    text-decoration: none;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-link:hover svg,
+.page-chauffeur-prive-geneve-chamonix .cpg-inline-link:hover svg,
+.page-chauffeur-prive-geneve-chamonix .cpg-use-link:hover svg {
+    transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero — light editorial composition
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-hero {
+    position: relative;
+    overflow: clip;
+    padding: clamp(144px, 15vw, 190px) 0 clamp(56px, 6.5vw, 96px);
+    background:
+        radial-gradient(70% 80% at 100% 0%, rgba(185, 154, 100, .13) 0%, rgba(185, 154, 100, 0) 55%),
+        var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    align-items: center;
+    gap: clamp(34px, 5vw, 78px);
+}
+
+/* Breadcrumb */
+.page-chauffeur-prive-geneve-chamonix .cpg-breadcrumb {
+    margin-bottom: 26px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--cpg-body);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-breadcrumb a {
+    color: var(--cpg-body);
+    text-decoration: none;
+    transition: color .25s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-breadcrumb a:hover {
+    color: var(--cpg-gold-deep);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-breadcrumb-sep {
+    margin-right: 8px;
+    color: var(--cpg-gold);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-breadcrumb [aria-current="page"] {
+    color: var(--cpg-ink);
+}
+
+/* Kicker / eyebrow on the light canvas */
+.page-chauffeur-prive-geneve-chamonix .cpg-hero .eyebrow {
+    color: var(--cpg-gold-deep);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero .eyebrow-line {
+    background: var(--cpg-gold);
+}
+
+/* Hero heading */
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-title {
+    margin: 22px 0 24px;
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 4.6vw, 60px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    color: var(--cpg-ink);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-title em {
+    display: block;
+    color: var(--cpg-gold-deep);
+    font-style: italic;
+    font-weight: 400;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-lead {
+    max-width: 54ch;
+    margin: 0;
+    color: var(--cpg-body);
+    font-size: clamp(15px, 1.15vw, 17px);
+    line-height: 1.92;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-actions {
+    margin-top: 34px;
+}
+/* .btn-outline ships white-on-transparent for dark heroes: invert it here. */
+.page-chauffeur-prive-geneve-chamonix .cpg-hero .btn-outline,
+.page-chauffeur-prive-geneve-chamonix .cpg-prep .btn-outline {
+    border-color: rgba(21, 25, 28, .32);
+    color: var(--cpg-ink);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero .btn-outline:hover,
+.page-chauffeur-prive-geneve-chamonix .cpg-hero .btn-outline:focus-visible,
+.page-chauffeur-prive-geneve-chamonix .cpg-prep .btn-outline:hover,
+.page-chauffeur-prive-geneve-chamonix .cpg-prep .btn-outline:focus-visible {
+    border-color: var(--cpg-gold);
+    color: var(--cpg-gold-deep);
+    background: rgba(185, 154, 100, .08);
+}
+
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 0;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--cpg-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-facts li {
+    display: flex;
+    align-items: center;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-facts li + li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin: 0 16px;
+    border-radius: 50%;
+    background: var(--cpg-gold);
+}
+
+/* Hero visual — gold-framed photograph + floating route ticket */
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-visual {
+    position: relative;
+    min-width: 0;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-media {
+    position: relative;
+    margin: 0;
+    padding: 10px;
+    background: var(--cpg-paper);
+    border: 1px solid rgba(185, 154, 100, .55);
+    box-shadow: 0 34px 70px rgba(10, 14, 17, .16);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-hero-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    object-position: 50% 46%;
+}
+
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket {
+    position: absolute;
+    left: clamp(-34px, -2.4vw, -18px);
+    bottom: clamp(-38px, -3vw, -24px);
+    width: min(330px, 76%);
+    padding: 20px 24px 18px;
+    background: var(--cpg-ink);
+    border: 1px solid rgba(185, 154, 100, .38);
+    box-shadow: 0 26px 54px rgba(10, 14, 17, .3);
+    color: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 2px;
+    background: var(--cpg-gold);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket-kicker {
+    margin: 0 0 14px;
+    color: var(--cpg-gold-light);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket-route {
+    display: grid;
+    grid-template-columns: auto 34px auto;
+    align-items: center;
+    gap: 10px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket-place {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket-place-end {
+    align-items: flex-end;
+    text-align: right;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket-code {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket-sub {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(247, 245, 240, .6);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket-arrow {
+    color: var(--cpg-gold);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket-arrow svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-ticket-foot {
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    color: rgba(247, 245, 240, .62);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   4. Route band — signature charcoal timeline
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-route {
+    position: relative;
+    overflow: clip;
+    padding: clamp(66px, 7.5vw, 112px) 0 clamp(58px, 6.5vw, 96px);
+    background:
+        radial-gradient(80% 120% at 0% 0%, rgba(185, 154, 100, .14) 0%, rgba(185, 154, 100, 0) 48%),
+        var(--cpg-ink);
+    color: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route .section-kicker {
+    color: var(--cpg-gold-light);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-head {
+    max-width: 720px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route h2 {
+    color: var(--cpg-cream);
+    margin: 16px 0 18px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-head p {
+    max-width: 60ch;
+    margin: 0;
+    color: rgba(247, 245, 240, .74);
+    font-size: 16px;
+    line-height: 1.85;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 3vw, 40px);
+    margin: clamp(44px, 5vw, 64px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-track::before {
+    content: "";
+    position: absolute;
+    top: 26px;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed rgba(185, 154, 100, .45);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-stop {
+    position: relative;
+    padding-top: 70px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-num {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(185, 154, 100, .62);
+    border-radius: 50%;
+    background: var(--cpg-ink);
+    color: var(--cpg-gold-light);
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-country {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--cpg-gold-light);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-stop h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: clamp(21px, 1.8vw, 26px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-stop p {
+    margin: 0;
+    color: rgba(247, 245, 240, .72);
+    font-size: 14.5px;
+    line-height: 1.8;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-stop a {
+    color: var(--cpg-gold-light);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-stop a:hover {
+    color: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-route-note {
+    margin: clamp(32px, 4vw, 48px) 0 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    color: rgba(247, 245, 240, .56);
+    font-size: 12.5px;
+    line-height: 1.8;
+    letter-spacing: .01em;
+}
+
+/* --------------------------------------------------------------------------
+   5. Introduction
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-intro {
+    background: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    align-items: center;
+    gap: clamp(34px, 5vw, 76px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-points {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-points li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cpg-ink);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-point-icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border: 1px solid rgba(185, 154, 100, .55);
+    border-radius: 50%;
+    color: var(--cpg-gold-deep);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-point-icon svg {
+    width: 14px;
+    height: 14px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-intro-media {
+    margin: 0;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-intro-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 30px 60px rgba(10, 14, 17, .14);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-intro-media figcaption {
+    margin-top: 14px;
+    color: var(--cpg-body);
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: .02em;
+}
+
+/* --------------------------------------------------------------------------
+   6. Pickup locations
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup {
+    background: var(--cpg-paper);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: clamp(20px, 2.6vw, 30px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--cpg-cream);
+    border: 1px solid var(--cpg-line-soft);
+    border-radius: 14px;
+    transition: transform .3s var(--ease), border-color .3s var(--ease),
+                box-shadow .3s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(185, 154, 100, .4);
+    box-shadow: 0 24px 48px rgba(10, 14, 17, .1);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    padding: clamp(22px, 2.4vw, 30px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-label {
+    margin: 0;
+    color: var(--cpg-gold-deep);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-body h3 {
+    margin: 0;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-body p {
+    margin: 0 0 4px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-link {
+    margin-top: auto;
+    padding-top: 6px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-pickup-card--feature {
+    border-color: rgba(185, 154, 100, .42);
+    box-shadow: 0 18px 40px rgba(10, 14, 17, .08);
+}
+
+/* --------------------------------------------------------------------------
+   7. Arrival in the valley
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-arrival {
+    padding: clamp(64px, 7.5vw, 116px) 0;
+    background: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-arrival-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(34px, 5vw, 76px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-arrival-media {
+    margin: 0;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-arrival-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 30px 60px rgba(10, 14, 17, .16);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-arrival-copy h2 {
+    margin-top: 16px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-arrival-copy h3 {
+    margin: 26px 0 8px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-villages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 22px;
+    margin: 18px 0 26px;
+    padding: 0;
+    list-style: none;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-villages li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cpg-ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-villages svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: var(--cpg-gold-deep);
+}
+
+/* --------------------------------------------------------------------------
+   8. Preparing the booking
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-prep {
+    background: var(--cpg-paper);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-prep-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(34px, 5vw, 72px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-prep-intro {
+    position: sticky;
+    top: 132px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-prep-intro h2 {
+    margin-top: 16px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-prep-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 26px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid rgba(185, 154, 100, .4);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-step {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 18px;
+    padding: 0 0 30px 26px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-step:last-child {
+    padding-bottom: 0;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-step-num {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--cpg-gold);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-step h3 {
+    margin: 0 0 6px;
+    font-size: clamp(19px, 1.6vw, 23px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-step p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   9. Fleet comparison rows
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-fleet {
+    background: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-fleet-list {
+    border-top: 1px solid var(--cpg-line);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle {
+    display: grid;
+    grid-template-columns: clamp(150px, 17vw, 220px) minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: clamp(18px, 2.8vw, 40px);
+    padding: clamp(22px, 2.6vw, 32px) 0;
+    border-bottom: 1px solid var(--cpg-line);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle-media {
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--cpg-paper);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform .55s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle:hover .cpg-vehicle-media img {
+    transform: scale(1.04);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle-body h3 {
+    margin: 0 0 8px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle-body p {
+    margin: 0;
+    max-width: 46ch;
+    color: var(--cpg-body);
+    font-size: 14.5px;
+    line-height: 1.8;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle-specs {
+    display: flex;
+    gap: clamp(18px, 2vw, 30px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle-specs li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle-specs span {
+    color: var(--cpg-body);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle-specs strong {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--cpg-gold-deep);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-vehicle-cta {
+    justify-self: end;
+    min-height: 48px;
+    padding: 13px 20px;
+    white-space: nowrap;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-fleet-note {
+    margin: 24px 0 0;
+    color: var(--cpg-body);
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   10. Use cases
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-uses {
+    background: var(--cpg-paper);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-uses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: clamp(18px, 2.2vw, 26px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-use {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 2.6vw, 32px);
+    background: var(--cpg-cream);
+    border: 1px solid var(--cpg-line-soft);
+    border-top: 2px solid transparent;
+    border-radius: 12px;
+    transition: transform .3s var(--ease), border-color .3s var(--ease),
+                box-shadow .3s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-use:hover {
+    transform: translateY(-4px);
+    border-top-color: var(--cpg-gold);
+    box-shadow: 0 22px 44px rgba(10, 14, 17, .09);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-use-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-use-num {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cpg-gold);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-use-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(185, 154, 100, .42);
+    border-radius: 50%;
+    color: var(--cpg-gold-deep);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-use-icon svg {
+    width: 21px;
+    height: 21px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-use h3 {
+    margin: 0 0 8px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-use p {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    line-height: 1.8;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-use-link {
+    margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   11. FAQ
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-faq {
+    background: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: clamp(34px, 5vw, 72px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-head {
+    position: sticky;
+    top: 132px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-head h2 {
+    margin-top: 16px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-head > p {
+    color: var(--cpg-body);
+    font-size: 15px;
+    line-height: 1.8;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-contact {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--cpg-line);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-contact p {
+    margin: 0 0 10px;
+    color: var(--cpg-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-contact a {
+    display: block;
+    color: var(--cpg-ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .25s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-contact a + a {
+    margin-top: 8px;
+    color: var(--cpg-gold-deep);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-contact a:hover {
+    color: var(--cpg-gold-deep);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-list {
+    border-top: 1px solid var(--cpg-line);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-item {
+    border-bottom: 1px solid var(--cpg-line);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    cursor: pointer;
+    list-style: none;
+    color: var(--cpg-ink);
+    font-size: clamp(15px, 1.2vw, 17px);
+    font-weight: 700;
+    line-height: 1.5;
+    transition: color .25s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-item summary:hover {
+    color: var(--cpg-gold-deep);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border: 1px solid rgba(185, 154, 100, .45);
+    border-radius: 50%;
+    color: var(--cpg-gold-deep);
+    transition: transform .3s var(--ease), background .3s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-icon svg {
+    width: 15px;
+    height: 15px;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-item[open] .cpg-faq-icon {
+    transform: rotate(45deg);
+    background: rgba(185, 154, 100, .12);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-faq-item p {
+    margin: 0 0 24px;
+    padding-right: 48px;
+    color: var(--cpg-body);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   12. Related routes and destinations
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-related {
+    background: var(--cpg-paper);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-related-head {
+    margin-bottom: clamp(30px, 3.5vw, 44px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3.5vw, 52px);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-related-col h3 {
+    margin: 0 0 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--cpg-line);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--cpg-gold-deep);
+    font-family: var(--font-sans);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-related-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-related-col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cpg-ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .25s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-related-col a::before {
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: var(--cpg-gold);
+    transition: width .25s var(--ease);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-related-col a:hover {
+    color: var(--cpg-gold-deep);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-related-col a:hover::before {
+    width: 26px;
+}
+
+/* --------------------------------------------------------------------------
+   13. Final booking CTA
+   -------------------------------------------------------------------------- */
+.page-chauffeur-prive-geneve-chamonix .cpg-final {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: clip;
+    min-height: min(64vh, 620px);
+    padding: clamp(72px, 9vw, 132px) 0;
+    background: var(--cpg-ink);
+    color: var(--cpg-cream);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-final-media,
+.page-chauffeur-prive-geneve-chamonix .cpg-final-overlay {
+    position: absolute;
+    inset: 0;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-final-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: saturate(.78) brightness(.52);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-final-overlay {
+    background:
+        linear-gradient(180deg, rgba(10, 14, 17, .55) 0%, rgba(10, 14, 17, .42) 42%, rgba(10, 14, 17, .82) 100%),
+        radial-gradient(90% 90% at 50% 30%, rgba(10, 14, 17, .1) 0%, rgba(10, 14, 17, .55) 100%);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-final-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    text-align: center;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-final .section-kicker {
+    justify-content: center;
+    color: var(--cpg-gold-light);
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-final h2 {
+    margin: 18px auto 20px;
+    color: var(--cpg-cream);
+    max-width: 18ch;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-final-content p {
+    max-width: 60ch;
+    margin: 0 auto;
+    color: rgba(247, 245, 240, .82);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.page-chauffeur-prive-geneve-chamonix .cpg-final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 34px;
+}
+
+/* --------------------------------------------------------------------------
+   14. Reveal motion — subtle, opt-out aware
+   -------------------------------------------------------------------------- */
+@keyframes cpg-rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-copy {
+        animation: cpg-rise .8s var(--ease) both;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-visual {
+        animation: cpg-rise .9s .1s var(--ease) both;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-chauffeur-prive-geneve-chamonix *,
+    .page-chauffeur-prive-geneve-chamonix *::before,
+    .page-chauffeur-prive-geneve-chamonix *::after {
+        animation-duration: .001ms !important;
+        transition-duration: .001ms !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   15. Responsive — tablet
+   -------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+    .page-chauffeur-prive-geneve-chamonix .cpg-vehicle {
+        grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+        align-items: center;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-vehicle-specs {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        gap: 34px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-vehicle-specs li {
+        text-align: left;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-vehicle-cta {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
+@media (max-width: 900px) {
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-grid,
+    .page-chauffeur-prive-geneve-chamonix .cpg-intro-grid,
+    .page-chauffeur-prive-geneve-chamonix .cpg-arrival-grid,
+    .page-chauffeur-prive-geneve-chamonix .cpg-prep-grid,
+    .page-chauffeur-prive-geneve-chamonix .cpg-faq-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-prep-intro,
+    .page-chauffeur-prive-geneve-chamonix .cpg-faq-head {
+        position: static;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero {
+        padding-top: clamp(132px, 18vw, 164px);
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-visual {
+        order: 2;
+        max-width: 620px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-ticket {
+        left: 12px;
+        right: auto;
+        bottom: 12px;
+        width: min(330px, calc(100% - 24px));
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-media img {
+        aspect-ratio: 16 / 10;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-arrival-media {
+        order: 2;
+        max-width: 620px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-arrival-media img {
+        aspect-ratio: 16 / 11;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-intro-media img {
+        aspect-ratio: 16 / 10;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-faq-head {
+        margin-bottom: 8px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-route-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 32px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-route-track::before {
+        display: none;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* --------------------------------------------------------------------------
+   16. Responsive — mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 620px) {
+    .page-chauffeur-prive-geneve-chamonix .cpg-breadcrumb {
+        margin-bottom: 20px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-facts {
+        gap: 8px 0;
+        font-size: 10px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-facts li + li::before {
+        margin: 0 11px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-actions {
+        gap: 12px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-actions .btn {
+        flex: 1 1 100%;
+    }
+    /* Route ticket stays inside the image frame on mobile. */
+    .page-chauffeur-prive-geneve-chamonix .cpg-ticket {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        padding: 16px 18px 14px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-ticket-code {
+        font-size: 15px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-media {
+        padding: 7px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-hero-media img {
+        aspect-ratio: 4 / 3;
+    }
+
+    /* Vertical route timeline */
+    .page-chauffeur-prive-geneve-chamonix .cpg-route-track {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding-left: 0;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-route-stop {
+        padding: 0 0 28px 74px;
+        min-height: 70px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-route-stop:last-child {
+        padding-bottom: 0;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-route-stop::before {
+        content: "";
+        position: absolute;
+        left: 25px;
+        top: 56px;
+        bottom: -2px;
+        border-left: 1px dashed rgba(185, 154, 100, .4);
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-route-stop:last-child::before {
+        display: none;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-route-num {
+        top: 0;
+        left: 0;
+    }
+
+    .page-chauffeur-prive-geneve-chamonix .cpg-villages {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-chauffeur-prive-geneve-chamonix .cpg-step {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 14px;
+        padding: 0 0 26px 18px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-step-num {
+        font-size: 28px;
+    }
+
+    .page-chauffeur-prive-geneve-chamonix .cpg-vehicle {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 24px 0;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-vehicle-media img {
+        aspect-ratio: 16 / 10;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-vehicle-specs,
+    .page-chauffeur-prive-geneve-chamonix .cpg-vehicle-cta {
+        grid-column: auto;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-vehicle-cta {
+        width: 100%;
+    }
+
+    .page-chauffeur-prive-geneve-chamonix .cpg-faq-item summary {
+        padding: 18px 0;
+        font-size: 15px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-faq-item p {
+        padding-right: 0;
+    }
+
+    .page-chauffeur-prive-geneve-chamonix .cpg-related-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+
+    .page-chauffeur-prive-geneve-chamonix .cpg-final-actions .btn {
+        flex: 1 1 100%;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-final h2 {
+        max-width: 100%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   17. Very small screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 380px) {
+    .page-chauffeur-prive-geneve-chamonix .cpg-ticket-route {
+        grid-template-columns: auto 20px auto;
+        gap: 7px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-ticket-code {
+        font-size: 13px;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-ticket-sub {
+        font-size: 8px;
+        letter-spacing: .06em;
+    }
+    .page-chauffeur-prive-geneve-chamonix .cpg-ticket-kicker,
+    .page-chauffeur-prive-geneve-chamonix .cpg-ticket-foot {
+        font-size: 8.5px;
+        letter-spacing: .12em;
+    }
+}

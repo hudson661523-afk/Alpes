@@ -58,22 +58,24 @@
 }
 .page-taxi-prive-chamonix .tpc-hero-media {
     position: absolute;
-    inset: 0 0 0 44%;
+    inset: 0;
 }
 .page-taxi-prive-chamonix .tpc-hero-media img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
-    filter: saturate(.76) brightness(.58);
+    object-position: 58% 44%;
+    filter: saturate(.86) brightness(.78);
 }
+/* Full-bleed mountain image with a balanced left-to-right scrim so the copy
+   stays readable while the valley remains visible across the whole hero. */
 .page-taxi-prive-chamonix .tpc-hero-shade {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(90deg, #0d1215 0%, rgba(13, 18, 21, .94) 33%, rgba(13, 18, 21, .58) 55%, rgba(13, 18, 21, .18) 100%),
-        linear-gradient(180deg, rgba(13, 18, 21, .55) 0%, rgba(13, 18, 21, 0) 32%, rgba(13, 18, 21, .62) 100%);
+        linear-gradient(90deg, rgba(13, 18, 21, .66) 0%, rgba(13, 18, 21, .6) 24%, rgba(13, 18, 21, .48) 50%, rgba(13, 18, 21, .33) 76%, rgba(13, 18, 21, .2) 100%),
+        linear-gradient(180deg, rgba(13, 18, 21, .44) 0%, rgba(13, 18, 21, 0) 28%, rgba(13, 18, 21, .12) 62%, rgba(13, 18, 21, .62) 100%);
 }
 .page-taxi-prive-chamonix .tpc-hero-inner {
     position: relative;
@@ -103,14 +105,14 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    color: rgba(247, 245, 240, .72);
+    color: rgba(247, 245, 240, .9);
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: .08em;
 }
 .page-taxi-prive-chamonix .tpc-breadcrumb a {
-    color: rgba(247, 245, 240, .72);
+    color: rgba(247, 245, 240, .9);
     text-decoration: none;
     border-bottom: 1px solid rgba(216, 195, 154, .4);
     padding-bottom: 2px;
@@ -181,7 +183,7 @@
 .page-taxi-prive-chamonix .tpc-hero-facts li {
     position: relative;
     padding-left: 16px;
-    color: rgba(247, 245, 240, .8);
+    color: rgba(247, 245, 240, .88);
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 600;
@@ -339,9 +341,17 @@
     background: var(--tpc-cream);
 }
 .page-taxi-prive-chamonix .tpc-services,
-.page-taxi-prive-chamonix .tpc-fleet,
 .page-taxi-prive-chamonix .tpc-faq {
     background: var(--tpc-paper);
+}
+/* Fleet keeps the established charcoal-and-gold band from .fleet-section:
+   dark gradient, warm-white text and gold accents, scoped to this page. */
+.page-taxi-prive-chamonix .tpc-fleet {
+    background:
+        radial-gradient(900px 420px at 10% 0%, rgba(185, 154, 100, .12), transparent 60%),
+        radial-gradient(700px 360px at 90% 100%, rgba(86, 120, 140, .14), transparent 55%),
+        linear-gradient(180deg, #131a1f 0%, #0f1519 100%);
+    color: var(--warm-white);
 }
 .page-taxi-prive-chamonix .tpc-local,
 .page-taxi-prive-chamonix .tpc-why {
@@ -402,6 +412,20 @@
 .page-taxi-prive-chamonix .tpc-why-head h2 em,
 .page-taxi-prive-chamonix .tpc-final h2 em {
     color: var(--tpc-gold-light);
+}
+
+/* Fleet band typography on charcoal */
+.page-taxi-prive-chamonix .tpc-fleet .section-kicker {
+    color: var(--tpc-gold-light);
+}
+.page-taxi-prive-chamonix .tpc-fleet h2 {
+    color: var(--warm-white);
+}
+.page-taxi-prive-chamonix .tpc-fleet h2 em {
+    color: var(--tpc-gold-light);
+}
+.page-taxi-prive-chamonix .tpc-fleet .tpc-section-head p {
+    color: rgba(247, 245, 240, .76);
 }
 
 .page-taxi-prive-chamonix .tpc-rule {
@@ -537,13 +561,18 @@
     border-radius: 16px;
     pointer-events: none;
 }
+/* The markup carries height="1086"; height:auto is required so the aspect
+   ratio applies and the image no longer renders at intrinsic size. */
 .page-taxi-prive-chamonix .tpc-intro-media img {
     position: relative;
     z-index: 1;
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: auto;
+    aspect-ratio: 7 / 6;
+    max-height: 500px;
     object-fit: cover;
+    object-position: 50% 48%;
     border-radius: 16px;
 }
 .page-taxi-prive-chamonix .tpc-intro-media figcaption {
@@ -677,8 +706,11 @@
     z-index: 1;
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: auto;
+    aspect-ratio: 7 / 6;
+    max-height: 500px;
     object-fit: cover;
+    object-position: 50% 45%;
     border-radius: 16px;
 }
 .page-taxi-prive-chamonix .tpc-local-media figcaption {
@@ -852,20 +884,22 @@
 .page-taxi-prive-chamonix .tpc-vehicle {
     display: flex;
     flex-direction: column;
-    background: var(--tpc-paper);
-    border: 1px solid var(--tpc-line);
+    background: rgba(21, 28, 32, .92);
+    border: 1px solid rgba(185, 154, 100, .22);
     border-radius: 16px;
     overflow: hidden;
-    transition: border-color .35s var(--ease), box-shadow .35s var(--ease);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+    transition: border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
 }
 .page-taxi-prive-chamonix .tpc-vehicle:hover {
-    border-color: rgba(185, 154, 100, .45);
-    box-shadow: 0 20px 46px rgba(21, 25, 28, .08);
+    border-color: rgba(216, 195, 154, .44);
+    box-shadow: 0 24px 52px rgba(0, 0, 0, .34);
+    transform: translateY(-4px);
 }
 .page-taxi-prive-chamonix .tpc-vehicle-media {
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: var(--tpc-cream);
+    background: rgba(255, 255, 255, .04);
 }
 .page-taxi-prive-chamonix .tpc-vehicle-media img {
     display: block;
@@ -885,7 +919,7 @@
 }
 .page-taxi-prive-chamonix .tpc-vehicle-body h3 {
     margin: 0 0 10px;
-    color: var(--charcoal);
+    color: var(--warm-white);
     font-family: var(--font-serif);
     font-size: clamp(23px, 2vw, 27px);
     font-weight: 500;
@@ -894,7 +928,7 @@
 }
 .page-taxi-prive-chamonix .tpc-vehicle-body p {
     margin: 0 0 20px;
-    color: var(--slate-text);
+    color: rgba(247, 245, 240, .74);
     font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.8;
@@ -908,11 +942,12 @@
 }
 .page-taxi-prive-chamonix .tpc-vehicle-specs div {
     padding: 10px 12px;
-    background: var(--tpc-cream);
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(185, 154, 100, .2);
     border-radius: 10px;
 }
 .page-taxi-prive-chamonix .tpc-vehicle-specs dt {
-    color: var(--tpc-gold-deep);
+    color: var(--tpc-gold-light);
     font-family: var(--font-sans);
     font-size: 9px;
     font-weight: 800;
@@ -921,7 +956,7 @@
 }
 .page-taxi-prive-chamonix .tpc-vehicle-specs dd {
     margin: 4px 0 0;
-    color: var(--charcoal);
+    color: var(--warm-white);
     font-family: var(--font-serif);
     font-size: 26px;
     font-weight: 500;
@@ -932,13 +967,13 @@
     align-items: center;
     gap: 10px;
     align-self: flex-start;
-    color: var(--tpc-gold-deep);
+    color: var(--tpc-gold-light);
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: .04em;
     text-decoration: none;
-    border-bottom: 1px solid rgba(128, 101, 54, .4);
+    border-bottom: 1px solid rgba(216, 195, 154, .45);
     padding-bottom: 6px;
 }
 .page-taxi-prive-chamonix .tpc-vehicle-link svg {
@@ -947,12 +982,12 @@
 }
 .page-taxi-prive-chamonix .tpc-vehicle-link:hover,
 .page-taxi-prive-chamonix .tpc-vehicle-link:focus-visible {
-    color: var(--charcoal);
-    border-bottom-color: var(--tpc-gold-deep);
+    color: #fff;
+    border-bottom-color: var(--tpc-gold-light);
 }
 .page-taxi-prive-chamonix .tpc-fleet-note {
     margin: 22px 0 0;
-    color: var(--slate);
+    color: rgba(247, 245, 240, .52);
     font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.7;
@@ -1291,8 +1326,8 @@
     }
     .page-taxi-prive-chamonix .tpc-hero-shade {
         background:
-            linear-gradient(90deg, rgba(13, 18, 21, .96) 0%, rgba(13, 18, 21, .82) 58%, rgba(13, 18, 21, .62) 100%),
-            linear-gradient(180deg, rgba(13, 18, 21, .5) 0%, rgba(13, 18, 21, .25) 38%, rgba(13, 18, 21, .82) 100%);
+            linear-gradient(90deg, rgba(13, 18, 21, .72) 0%, rgba(13, 18, 21, .62) 58%, rgba(13, 18, 21, .48) 100%),
+            linear-gradient(180deg, rgba(13, 18, 21, .4) 0%, rgba(13, 18, 21, .18) 38%, rgba(13, 18, 21, .74) 100%);
     }
     .page-taxi-prive-chamonix .tpc-hero-inner {
         grid-template-columns: minmax(0, 1fr);
@@ -1337,8 +1372,10 @@
     .page-taxi-prive-chamonix .tpc-local-media::after {
         inset: 12px 0 -12px 12px;
     }
+    .page-taxi-prive-chamonix .tpc-intro-media img,
     .page-taxi-prive-chamonix .tpc-local-media img {
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 3 / 2;
+        max-height: 440px;
     }
     .page-taxi-prive-chamonix .tpc-fleet-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1419,6 +1456,12 @@
         font-size: 15px;
         line-height: 1.85;
     }
+    .page-taxi-prive-chamonix .tpc-intro-media img,
+    .page-taxi-prive-chamonix .tpc-local-media img {
+        aspect-ratio: 5 / 4;
+        max-height: 320px;
+    }
+
     .page-taxi-prive-chamonix .tpc-points {
         gap: 10px 16px;
     }
@@ -1501,6 +1544,9 @@
    16. Reduced motion
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+    .page-taxi-prive-chamonix .tpc-vehicle:hover {
+        transform: none;
+    }
     .page-taxi-prive-chamonix .tpc-service,
     .page-taxi-prive-chamonix .tpc-service::before,
     .page-taxi-prive-chamonix .tpc-airport,

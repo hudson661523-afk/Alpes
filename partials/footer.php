@@ -103,3 +103,60 @@ $socialIcons = [
         </div>
     </div>
 </footer>
+
+<?php /* Official GTranslate engine. The site's own charcoal/gold selector in the
+   header is the visible control; this hidden mount only exists so the widget
+   can initialize and expose window.doGTranslate(). */ ?>
+<div class="gtranslate_wrapper gt-engine-mount" aria-hidden="true"></div>
+<script>
+window.gtranslateSettings = {
+    default_language: "fr",
+    languages: ["fr", "en", "de", "nl", "ar", "zh-CN"],
+    wrapper_selector: ".gtranslate_wrapper",
+    url_structure: "none",
+    detect_browser_language: false
+};
+(function () {
+    'use strict';
+
+    /*
+     * Engine loading order that fixes the vendor's first-click
+     * "Uncaught ReferenceError: __GT is not defined".
+     *
+     * dropdown.js treats any existing window.gt_translate_script element as a
+     * ready engine and calls back immediately, even if lib.min.js has not
+     * executed yet. Loading lib.min.js first, registering it only after it has
+     * run, and requesting dropdown.js only then removes that race for good.
+     * This is not a retry timer: dropdown.js is never requested before the
+     * engine is genuinely available.
+     */
+    function loadWidget() {
+        var widget = document.createElement('script');
+        widget.src = 'https://cdn.gtranslate.net/widgets/latest/dropdown.js';
+        widget.id = 'gt-widget';
+        widget.onload = function () {
+            window.gtWidgetReady = true;
+            window.dispatchEvent(new Event('gt:widget-ready'));
+        };
+        widget.onerror = function () {
+            // Translation unavailable: keep the site usable and leave the
+            // selector showing the current language.
+            window.gtWidgetReady = false;
+        };
+        document.body.appendChild(widget);
+    }
+
+    var engine = document.createElement('script');
+    engine.src = 'https://cdn.gtranslate.net/widgets/latest/lib.min.js';
+    engine.id = 'gt-engine';
+    engine.onload = function () {
+        // lib.min.js has executed at this point, so __GT exists.
+        window.gt_translate_script = engine;
+        loadWidget();
+    };
+    engine.onerror = function () {
+        window.gtWidgetReady = false;
+    };
+    document.body.appendChild(engine);
+})();
+</script>

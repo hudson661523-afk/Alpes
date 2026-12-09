@@ -2,6 +2,28 @@
 $config = site_config();
 
 /*
+ * Language selector data.
+ * These were previously undefined, which left the selector trigger and the
+ * dropdown empty and produced the header logo link href="".
+ * Codes must stay in sync with window.gtranslateSettings in partials/footer.php.
+ */
+$supportedLangs = [
+    'fr'    => ['flag' => '🇫🇷', 'name' => 'Français'],
+    'en'    => ['flag' => '🇬🇧', 'name' => 'English'],
+    'de'    => ['flag' => '🇩🇪', 'name' => 'Deutsch'],
+    'nl'    => ['flag' => '🇳🇱', 'name' => 'Nederlands'],
+    'ar'    => ['flag' => '🇸🇦', 'name' => 'العربية'],
+    'zh-CN' => ['flag' => '🇨🇳', 'name' => '中文（简体）'],
+];
+$currentLang = 'fr';
+$currentLangInfo = $supportedLangs[$currentLang];
+
+/* Pages may set these before including the header; keep safe defaults so
+   pages that do not set them still render correctly. */
+$activeNav = isset($activeNav) && is_string($activeNav) ? $activeNav : '';
+$homeHref = isset($homeHref) && is_string($homeHref) && $homeHref !== '' ? $homeHref : '/';
+
+/*
  * Central active-navigation state.
  * Priority: exact current URL inside a dropdown -> unambiguous top-level page
  * (home / about / contact / services overview) -> page-declared $activeNav
@@ -47,18 +69,20 @@ $isContact = $currentPath === $config['contact_url'];
             </ul>
             <p class="utility-note">Chamonix · 24h/26 sur réservation</p>
 
-            <!-- Language selector: dark trigger, gold states, no broken external translation -->
-            <div class="lang-selector">
-                <button class="lang-selector-btn" aria-haspopup="dialog" aria-label="Sélectionner une langue" aria-expanded="false">
-                    <span class="lang-flag"><?= $currentLangInfo['flag'] ?></span>
-                    <span class="lang-name"><?= $currentLangInfo['name'] ?></span>
+            <!-- Language selector: site-owned charcoal/gold control, driven by the
+                 official GTranslate engine mounted in the footer. -->
+            <div class="lang-selector notranslate" translate="no" data-current-lang="<?= e($currentLang) ?>">
+                <button class="lang-selector-btn" type="button" aria-haspopup="dialog" aria-label="Sélectionner une langue" aria-expanded="false">
+                    <span class="lang-flag"><?= e($currentLangInfo['flag']) ?></span>
+                    <span class="lang-name"><?= e($currentLangInfo['name']) ?></span>
                     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                 </button>
                 <div class="lang-dropdown" role="dialog" aria-modal="false" aria-label="Sélectionner une langue" style="display: none;">
                     <?php foreach ($supportedLangs as $code => $lang): ?>
-                        <button class="lang-dropdown-item<?= $code === $currentLang ? ' lang-dropdown-item-selected' : '' ?>" type="button" data-lang="<?= $code ?>">
-                            <span class="lang-flag"><?= $lang['flag'] ?></span>
-                            <span class="lang-name"><?= $lang['name'] ?></span>
+                        <?php $isCurrentLang = $code === $currentLang; ?>
+                        <button class="lang-dropdown-item<?= $isCurrentLang ? ' lang-dropdown-item-selected' : '' ?>" type="button" data-lang="<?= e($code) ?>" aria-pressed="<?= $isCurrentLang ? 'true' : 'false' ?>">
+                            <span class="lang-flag"><?= e($lang['flag']) ?></span>
+                            <span class="lang-name"><?= e($lang['name']) ?></span>
                         </button>
                     <?php endforeach; ?>
                 </div>
@@ -128,92 +152,140 @@ $isContact = $currentPath === $config['contact_url'];
 (function() {
     'use strict';
 
-    // Language selector functionality — compact, premium, no broken external translation
-    const langBtn = document.querySelector('.lang-selector-btn');
-    const langDropdown = document.querySelector('.lang-dropdown');
+    /*
+     * Language selector — drives the official GTranslate widget.
+     *
+     * The visible control is the site's own charcoal/gold selector. It calls
+     * window.doGTranslate(), exposed by dropdown.js, which is loaded only after
+     * lib.min.js has executed (see partials/footer.php). That order is the fix
+     * for the vendor's first-click "Uncaught ReferenceError: __GT is not
+     * defined": the widget never sees a script element whose engine is still
+     * loading. No retry timer and no second click are involved.
+     */
+    const selector = document.querySelector('.lang-selector');
+    if (!selector) return;
 
+    const langBtn = selector.querySelector('.lang-selector-btn');
+    const langDropdown = selector.querySelector('.lang-dropdown');
     if (!langBtn || !langDropdown) return;
 
-    // Initialize: dropdown hidden by default
-    langDropdown.style.display = 'none';
-    langBtn.setAttribute('aria-expanded', 'false');
+    const flagEl = langBtn.querySelector('.lang-flag');
+    const nameEl = langBtn.querySelector('.lang-name');
+    const langItems = Array.from(selector.querySelectorAll('.lang-dropdown-item'));
 
-    // Close dropdown helper
-    function closeDropdown() {
-        langBtn.setAttribute('aria-expanded', 'false');
-        langDropdown.style.display = 'none';
-        langBtn.focus();
-        document.body.style.overflow = '';
+    // Rendered from the same PHP array as the markup, so the UI cannot drift
+    // from the options the GTranslate widget was configured with.
+    const LANG_NAMES = <?= json_encode(array_map(static fn ($lang) => $lang['name'], $supportedLangs), JSON_UNESCAPED_UNICODE) ?>;
+    const LANG_FLAGS = <?= json_encode(array_map(static fn ($lang) => $lang['flag'], $supportedLangs), JSON_UNESCAPED_UNICODE) ?>;
+
+    function setTrigger(code) {
+        if (!LANG_NAMES[code]) return;
+        if (flagEl) flagEl.textContent = LANG_FLAGS[code];
+        if (nameEl) nameEl.textContent = LANG_NAMES[code];
+        selector.setAttribute('data-current-lang', code);
+        langItems.forEach(function (item) {
+            const isCurrent = item.getAttribute('data-lang') === code;
+            item.classList.toggle('lang-dropdown-item-selected', isCurrent);
+            item.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        });
     }
 
-    // Open/close dropdown on button click
-    langBtn.addEventListener('click', function(e) {
+    function applyLanguage(code) {
+        if (!LANG_NAMES[code]) return;
+        setTrigger(code);
+
+        if (typeof window.doGTranslate === 'function') {
+            // The widget's own entry point. fr|fr restores the original French.
+            window.doGTranslate('fr|' + code);
+            return;
+        }
+
+        // Widget script has not executed yet (very early click). Wait for the
+        // one readiness event the footer dispatches after dropdown.js loads.
+        window.addEventListener('gt:widget-ready', function () {
+            if (typeof window.doGTranslate === 'function') {
+                window.doGTranslate('fr|' + code);
+            }
+            setTrigger(code);
+        }, { once: true });
+    }
+
+    // The engine restores the last language from localStorage on load; make the
+    // trigger reflect that immediately instead of showing French until a click.
+    (function syncStoredLanguage() {
+        let code = 'fr';
+        try {
+            const stored = JSON.parse(localStorage.getItem('__GT_TRANSLATE_LANGS'));
+            if (stored && stored.tgtLang && LANG_NAMES[stored.tgtLang]) {
+                code = stored.tgtLang;
+            }
+        } catch (error) {}
+        setTrigger(code);
+    })();
+
+    function closeDropdown(returnFocus) {
+        langBtn.setAttribute('aria-expanded', 'false');
+        langDropdown.style.display = 'none';
+        document.body.style.overflow = '';
+        if (returnFocus) langBtn.focus();
+    }
+
+    langBtn.addEventListener('click', function() {
         const isOpen = langBtn.getAttribute('aria-expanded') === 'true';
         if (isOpen) {
-            // Second click on trigger: close
-            closeDropdown();
-        } else {
-            // Open dropdown
-            langDropdown.style.display = 'block';
-            langBtn.setAttribute('aria-expanded', 'true');
-            // Position: try left-aligned, fallback to right-aligned if needed
-            const rect = langBtn.getBoundingClientRect();
-            const dropdownRect = langDropdown.getBoundingClientRect;
-            const width = dropdownRect.width || langDropdown.offsetWidth;
-            const height = dropdownRect.height || langDropdown.offsetHeight;
-
-            // Check if dropdown would overflow right viewport
-            const viewportWidth = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
-            if (rect.left + width > viewportWidth) {
-                langDropdown.style.left = 'auto';
-                langDropdown.style.right = '0';
-            } else {
-                langDropdown.style.left = '0';
-                langDropdown.style.right = 'auto';
-            }
-
-            // Prevent body scrolling when dropdown is open
-            document.body.style.overflow = 'hidden';
-            // Set focus to first item
-            const firstItem = langDropdown.querySelector('.lang-dropdown-item');
-            if (firstItem) firstItem.focus();
+            closeDropdown(true);
+            return;
         }
+
+        langDropdown.style.display = 'block';
+        langBtn.setAttribute('aria-expanded', 'true');
+
+        const rect = langBtn.getBoundingClientRect();
+        const width = langDropdown.offsetWidth;
+        const viewportWidth = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+        if (rect.left + width > viewportWidth) {
+            langDropdown.style.left = 'auto';
+            langDropdown.style.right = '0';
+        } else {
+            langDropdown.style.left = '0';
+            langDropdown.style.right = 'auto';
+        }
+
+        document.body.style.overflow = 'hidden';
+        const selected = langDropdown.querySelector('.lang-dropdown-item-selected') || langDropdown.querySelector('.lang-dropdown-item');
+        if (selected) selected.focus();
     });
 
-    // Handle language selection
-    const langItems = document.querySelectorAll('.lang-dropdown-item');
-    langItems.forEach(item => {
-        item.addEventListener('click', function() {
-            const langCode = this.getAttribute('data-lang');
-            // Close dropdown on selection
-            closeDropdown();
-            // French: return to original page, no external translation
-            if (langCode === 'fr') {
-                window.location.href = window.location.pathname + window.location.search;
-            }
-            // Other languages: note — no external translation via this selector
-            // (Google Translate free widget unreliable; placeholder for future compliant solution)
+    langItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+            const code = this.getAttribute('data-lang');
+            if (!LANG_NAMES[code]) return;
+            closeDropdown(true);
+            applyLanguage(code);
         });
     });
 
-    // Close on Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            closeDropdown();
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && langBtn.getAttribute('aria-expanded') === 'true') {
+            closeDropdown(true);
         }
     });
 
-    // Close on outside click
-    document.addEventListener('click', function(e) {
-        const isClickInside = langBtn.contains(e.target) || langDropdown.contains(e.target);
-        if (!isClickInside) {
-            closeDropdown();
+    document.addEventListener('click', function (event) {
+        if (!langBtn.contains(event.target) && !langDropdown.contains(event.target)) {
+            closeDropdown(false);
         }
     });
 })();
 </script>
 
 <style>
+/* Official GTranslate mount: present for the widget, never visible or focusable.
+   The site selector above is the only language control. */
+.gt-engine-mount {
+    display: none;
+}
+
 /* Language selector — premium dark theme matching header design system */
 .lang-selector {
     position: relative;
@@ -249,6 +321,12 @@ $isContact = $currentPath === $config['contact_url'];
     outline: 2px solid var(--gold);
     outline-offset: 2px;
 }
+/* The trigger's children set their own gold colour, which would otherwise
+   stay gold on the gold hover background. Scope the inversion to them. */
+.lang-selector-btn:hover .lang-flag,
+.lang-selector-btn:hover .lang-name {
+    color: var(--charcoal);
+}
 .lang-flag {
     margin-right: 4px;
     font-size: 1em;
@@ -280,7 +358,11 @@ $isContact = $currentPath === $config['contact_url'];
     display: flex;
     align-items: center;
     gap: 6px;
+    width: 100%;
     padding: 6px 10px;
+    background: transparent;
+    border: 0;
+    text-align: left;
     color: var(--gold);
     font-family: var(--font-sans);
     font-size: 12px;

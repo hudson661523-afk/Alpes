@@ -51,7 +51,7 @@ $destinations = [
         'description' => 'Pour rejoindre un hôtel, une gare ou un rendez-vous professionnel au centre de Genève, Alpes Transport organise votre trajet privé depuis Chamonix. Profitez d’un transport sur réservation adapté à votre destination dans la ville.',
         'link' => 'https://alpestransport.fr/transfert-geneve-chamonix/',
         'link_label' => 'Découvrir le trajet Genève – Chamonix',
-        'secondary_link' => 'https://alpestransport.fr/geneve-suisse/',
+        'secondary_link' => '/geneve-suisse/',
         'secondary_label' => 'Explorer Genève',
     ],
     [

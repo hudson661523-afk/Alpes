@@ -1,0 +1,11 @@
+﻿/* ==========================================
+   TRANSFERTS AEROPORT - page-scoped fixes
+   Scoped to .page-transferts-aeroport
+   ========================================== */
+
+/* Center the centered heading blocks within the full container width.
+   Root cause: .ta-heading has max-width:760px but no auto margins, so the
+   centered variant was left-anchored on desktop/tablet. */
+.page-transferts-aeroport .ta-heading.ta-heading-center {
+  margin-inline: auto;
+}

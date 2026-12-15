@@ -25,6 +25,7 @@ $schemaExtra = [
 <html lang="fr">
 <head>
     <?php require __DIR__ . '/../partials/head.php'; ?>
+    <link rel="stylesheet" href="<?= e(asset('css/pages/transferts-aeroport.css')) ?>">
 </head>
 <body class="page-transferts-aeroport">
     <a class="skip-link" href="#main">Aller au contenu</a>
